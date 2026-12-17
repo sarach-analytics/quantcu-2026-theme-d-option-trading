@@ -1,0 +1,27 @@
+{
+  "downloaded_at_utc": "2026-12-16 08:40:35 UTC",
+  "source": "Yahoo Finance Chart API v8 (https://query1.finance.yahoo.com/v8/finance/chart/)",
+  "symbols": {
+    "SPY": "SPDR S&P 500 ETF Trust — ใช้ adj_close (ปรับเงินปันผลและแตกหุ้นแล้ว) สำหรับผลตอบแทน Buy-and-Hold และใช้ close สำหรับราคาเทรด/Strike ออปชัน",
+    "^GSPC": "S&P 500 Index — ดัชนีอ้างอิง (Price Index)",
+    "^VIX": "CBOE Volatility Index — ค่า Implied Volatility 30 วันของออปชัน S&P 500 (หน่วย % ต่อปี)",
+    "^IRX": "US 13-Week Treasury Bill Yield — อัตราดอกเบี้ยไร้ความเสี่ยง r (ใช้ ffill เฉพาะวันหยุดตลาดพันธบัตร ไม่ใช้ bfill)"
+  },
+  "row_count": 3005,
+  "first_date": "2015-01-02",
+  "last_date": "2026-12-14",
+  "missing_values_after_clean": {
+    "date": 0,
+    "spy_close": 0,
+    "spy_adj_close": 0,
+    "spx_close": 0,
+    "vix_close": 0,
+    "irx_yield_pct": 0,
+    "spy_ret": 1,
+    "spy_log_ret": 1,
+    "rv_21d": 21,
+    "iv_vix": 0,
+    "rf_rate": 0,
+    "vrp": 21
+  }
+}
