@@ -2,7 +2,8 @@
 
 **ผู้จัดทำ:** Sarach (Aou) — ทำเดี่ยว (Individual)  
 **หัวข้อ:** การเก็บเกี่ยว Volatility Risk Premium ด้วย Short Iron Butterfly แบบ Adaptive Delta-Band Hedge บนดัชนี S&P 500 (`SPY`, `^GSPC`, `^VIX`, `^IRX`, ปี 2015–2026)  
-**รายงานฉบับสมบูรณ์:** [`report/QuantCU_2026_Final_Project_Theme_D_v7_QuantCU_Theme.pdf`](report/QuantCU_2026_Final_Project_Theme_D_v7_QuantCU_Theme.pdf)
+**รายงานฉบับสมบูรณ์ (Institutional Research PDF · 12 หน้า):** [`report/QuantCU_2026_Final_Project_Theme_D_Final.pdf`](report/QuantCU_2026_Final_Project_Theme_D_Final.pdf)  
+**สไลด์พรีเซนต์ 10 นาที:** [`report/QuantCU_2026_Theme_D_Presentation_Research.pdf`](report/QuantCU_2026_Theme_D_Presentation_Research.pdf) · [`report/QuantCU_2026_Theme_D_Interactive_Deck.html`](report/QuantCU_2026_Theme_D_Interactive_Deck.html)
 
 ---
 
@@ -23,12 +24,13 @@
 
 ## โครงสร้างโปรเจกต์
 
-- `src/download_data.py` — ดาวน์โหลดข้อมูลราคารายวันจาก Yahoo Finance Chart API v8 (`SPY`, `^GSPC`, `^VIX`, `^IRX`) พร้อมบันทึก metadata
+- `src/download_data.py` — ดาวน์โหลดข้อมูลราคารายวันจาก Yahoo Finance (`SPY`, `^GSPC`, `^VIX`, `^IRX`) พร้อมบันทึก metadata
 - `src/options_math.py` — เขียนจากสูตรเอง 2 Method หลักโดยไม่เรียก `scipy`: (1) Black–Scholes–Merton Pricing & Analytical Greeks และ (2) Implied Volatility Solver (Newton–Raphson + Bisection Fallback) พร้อมชุดตรวจ Put–Call Parity, CRR Binomial Tree (500 ขั้น) และ Antithetic Monte Carlo (200,000 เส้นทาง)
 - `src/backtest_engine.py` — ฟังก์ชันหลักสำหรับการวัดผลตอบแทน/ความเสี่ยง, DSR และพารามิเตอร์ต้นทุน
 - `src/run_iterations_v2.py` — รันครบ 16 Configurations ในช่วง Train (2 โครงสร้าง × 4 วิธี Delta Hedge × 2 กฎเข้า) เลือกผู้ชนะอันดับ 1 ไปรันครั้งเดียวในช่วง Test พร้อมทดสอบ Look-Ahead, DSR, ต้นทุน 2×/จุดคุ้มทุน, Risk Limit/Kill Rule, 3 ช่วงวิกฤต และแยก P&L ตาม Greeks
-- `src/generate_charts_quantcu.py` — สร้างกราฟ 6 รูปลง `outputs/quantcu_fig1..6.png`
-- `src/build_report_v7_quantcu.py` — สร้างรายงาน PDF ฟอนต์ TH Sarabun New 14 pt ระยะบรรทัด 1.15 ลง `report/QuantCU_2026_Final_Project_Theme_D_v7_QuantCU_Theme.pdf`
+- `src/generate_charts_research.py` — สร้างกราฟชุดวิจัย 6 รูปลง `outputs/res_fig1..6.png`
+- `src/build_report_final.py` — สร้างรายงาน PDF แนว Institutional Quant Research (`IBM Plex Sans Thai` + `IBM Plex Mono`) ลง `report/QuantCU_2026_Final_Project_Theme_D_Final.pdf`
+- `src/build_interactive_deck.py` — สร้าง Interactive Web Presentation Dashboard ลง `report/QuantCU_2026_Theme_D_Interactive_Deck.html`
 
 ---
 

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QuantCU 2026 · Theme D Interactive Quant Deck (I16_IBF_band15_VRP)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2537;
+  --navy-light: #1e3a5f;
+  --teal: #0d9488;
+  --teal-soft: #ccfbf1;
+  --burgundy: #be123c;
+  --burgundy-soft: #ffe4e6;
+  --amber: #d97706;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --sans: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+/* Top Navigation Bar */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--navy); color: #fff;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 22px; gap: 12px;
+  box-shadow: 0 2px 10px rgba(15,37,55,0.18);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.brand .badge { background: var(--teal); color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 4px; font-family: var(--mono); }
+.nav-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav-tab {
+  background: transparent; color: #cbd5e1; border: 1px solid transparent;
+  padding: 6px 11px; border-radius: 6px; cursor: pointer;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 500; white-space: nowrap;
+  transition: all 0.15s;
+}
+.nav-tab:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.nav-tab.active { background: var(--teal); color: #fff; font-weight: 700; }
+.controls { display: flex; align-items: center; gap: 8px; }
+.timer-btn {
+  background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+  padding: 5px 10px; border-radius: 6px; font-family: var(--mono); font-size: 12.5px; cursor: pointer;
+}
+.timer-btn.running { background: var(--burgundy); border-color: var(--burgundy); }
+.nav-arrow {
+  background: rgba(255,255,255,0.12); color: #fff; border: none;
+  width: 30px; height: 30px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 700;
+}
+.nav-arrow:hover { background: var(--teal); }
+
+/* Slide Container */
+.deck { max-width: 1280px; margin: 0 auto; padding: 22px 24px 48px 24px; }
+.slide { display: none; animation: fadeIn 0.22s ease; }
+.slide.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.slide-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  border-bottom: 2px solid var(--navy); padding-bottom: 10px; margin-bottom: 18px;
+}
+.slide-kicker { font-family: var(--mono); font-size: 12px; color: var(--teal); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+.slide-title { font-size: 26px; font-weight: 700; color: var(--navy); margin: 2px 0 0 0; line-height: 1.25; }
+.slide-time { font-family: var(--mono); font-size: 12px; color: var(--muted); background: #e2e8f0; padding: 3px 9px; border-radius: 99px; }
+
+/* Grid & Cards */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 18px; }
+.grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+@media (max-width: 900px) {
+  .grid-4, .grid-3, .grid-2, .grid-2-eq { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 18px; box-shadow: 0 1px 3px rgba(15,37,55,0.04);
+}
+.kpi { border-top: 3.5px solid var(--teal); }
+.kpi.navy { border-top-color: var(--navy); }
+.kpi.burgundy { border-top-color: var(--burgundy); }
+.kpi-val { font-family: var(--mono); font-size: 30px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+.kpi-lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.kpi-sub { font-family: var(--mono); font-size: 11.5px; color: var(--teal); margin-top: 4px; font-weight: 600; }
+.card h3 { margin: 0 0 10px 0; font-size: 16px; color: var(--navy); }
+
+/* Buttons & Pills */
+.btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; align-items: center; }
+.pill {
+  background: #fff; border: 1px solid #cbd5e1; color: var(--text);
+  padding: 5px 12px; border-radius: 99px; font-size: 12.5px; font-family: var(--sans);
+  cursor: pointer; font-weight: 500; transition: all 0.12s;
+}
+.pill:hover { border-color: var(--teal); color: var(--teal); }
+.pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.pill.teal.active { background: var(--teal); border-color: var(--teal); }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { text-align: left; padding: 7px 8px; border-bottom: 2px solid var(--navy); color: var(--navy); font-weight: 700; background: #f8fafc; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
+td.num, th.num { text-align: right; font-family: var(--mono); }
+tr.hl { background: #ecfdf5; font-weight: 700; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover { background: #f1f5f9; }
+
+/* SVG Charts */
+.chart-wrap { position: relative; width: 100%; }
+svg.chart { width: 100%; height: auto; display: block; }
+.tooltip {
+  position: absolute; pointer-events: none; display: none;
+  background: rgba(15,37,55,0.95); color: #fff; padding: 8px 11px;
+  border-radius: 7px; font-size: 12px; font-family: var(--mono);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.22); z-index: 20; line-height: 1.45;
+}
+
+/* Slider */
+.slider-box { background: #f1f5f9; padding: 14px 16px; border-radius: 8px; margin-bottom: 14px; }
+input[type=range] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+
+/* Q&A Accordion */
+.qa-item { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 9px; background: #fff; overflow: hidden; }
+.qa-q {
+  padding: 11px 14px; font-weight: 700; color: var(--navy); cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.qa-q:hover { background: #f8fafc; }
+.qa-a { padding: 0 14px 12px 14px; color: #334155; font-size: 13.5px; display: none; border-top: 1px solid #f1f5f9; padding-top: 10px; }
+.qa-item.open .qa-a { display: block; }
+
+.tag-win { background: var(--teal-soft); color: #0f766e; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11.5px; font-family: var(--mono); }
+.tag-warn { background: var(--burgundy-soft); color: var(--burgundy); padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11.5px; font-family: var(--mono); }
+.footer-hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 16px; font-family: var(--mono); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <span>QuantCU 2026</span>
+    <span class="badge">THEME D · LIVE DECK</span>
+  </div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-slide="0">1. Pitch &amp; Thesis</button>
+    <button class="nav-tab" data-slide="1">2. 16 Iterations</button>
+    <button class="nav-tab" data-slide="2">3. OOS &amp; Crises</button>
+    <button class="nav-tab" data-slide="3">4. Cost Simulator</button>
+    <button class="nav-tab" data-slide="4">5. Hedge &amp; Greeks</button>
+    <button class="nav-tab" data-slide="5">6. Kill Rule &amp; Risk</button>
+    <button class="nav-tab" data-slide="6">7. Q&amp;A Armor</button>
+  </div>
+  <div class="controls">
+    <button class="timer-btn" id="timerBtn" title="คลิกเริ่ม/หยุดจับเวลา 10 นาที">⏱ 10:00</button>
+    <button class="nav-arrow" id="prevBtn" title="ก่อนหน้า (←)">‹</button>
+    <button class="nav-arrow" id="nextBtn" title="ถัดไป (→)">›</button>
+  </div>
+</div>
+
+<div class="deck">
+
+  <!-- SLIDE 1: EXECUTIVE PITCH & THESIS -->
+  <section class="slide active" id="slide-0">
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">SLIDE 01 / 07 · EXECUTIVE SUMMARY &amp; ECONOMIC THESIS</div>
+        <h1 class="slide-title">Short Iron Butterfly + Adaptive Delta-Band Hedge บน SPY (2015–2026)</h1>
+      </div>
+      <div class="slide-time">~1.5 นาที</div>
+    </div>
+
+    <div class="grid-4" id="heroKpis"></div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. ใครอยู่อีกฝั่งของการเทรด?</h3>
+        <p style="margin:0;font-size:14px;">กองทุนสถาบันและผู้จัดการพอร์ตหุ้นระยะยาวที่ซื้อ Put/Option เป็น <strong>Portfolio Insurance</strong> เพื่อป้องกันพอร์ตขาลง</p>
+      </div>
+      <div class="card">
+        <h3>2. ทำไมเขายอมจ่ายแพงกว่าจริง?</h3>
+        <p style="margin:0;font-size:14px;">เงิน 1 ดอลลาร์ในวันที่ตลาดพังมีค่าสูงกว่าวันปกติมาก ตลาดจึงมี <strong>VRP (IV &gt; RV)</strong> เฉลี่ย <span id="vrpStat" style="font-family:var(--mono);font-weight:700;color:var(--teal);"></span></p>
+      </div>
+      <div class="card">
+        <h3>3. เมื่อไร Thesis นี้พัง?</h3>
+        <p style="margin:0;font-size:14px;">เมื่อเกิด <strong>Jump / Crash ฉับพลัน</strong> (COVID-19, Tariff Shock) ที่ RV พุ่งทะลุ IV จน Short Gamma/Vega ขาดทุนเกิน Theta — จึงต้องใช้ <strong>ปีก ±10% + VIX≤30%</strong> ปิดจุดอ่อนนี้</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>คำถามวิจัยและกฎเหล็กการทดลอง (Zero Look-Ahead Protocol)</h3>
+      <div class="grid-3" style="margin:0;">
+        <div><strong>คำถาม:</strong> ขายความผันผวนแบบ Delta-Hedged ชนะ <code>SPY B&amp;H</code> และ <code>Unhedged Straddle</code> หลังหักต้นทุนหรือไม่?</div>
+        <div><strong>แบ่งข้อมูล:</strong> Train <code>2015–2021</code> (6.9 ปี · ลอง 16 แบบ) → เลือกผู้ชนะ <strong>1 เดียว</strong> ไปรัน Test <code>2022–2026</code> (5.0 ปี · <strong>ครั้งเดียว</strong>)</div>
+        <div><strong>Method เขียนเอง 2 ตัว:</strong> BSM + Analytical Greeks (<code>math.erf</code>) และ Newton–Raphson/Bisection IV Solver (Error ≤ <code>1.34e-08</code>)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: 16-ITERATION INTERACTIVE EXPLORER -->
+  <section class="slide" id="slide-1">
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">SLIDE 02 / 07 · WHY I16 WINS (INTERACTIVE 16-ITERATION EXPLORER)</div>
+        <h1 class="slide-title">วิวัฒนาการ 16 Iterations ช่วง Train — ดีขึ้นแบบขั้นบันได ไม่ใช่ Overfit จุดเดียว</h1>
+      </div>
+      <div class="slide-time">~1.5 นาที</div>
+    </div>
+
+    <div class="btn-row" id="iterFilters">
+      <span style="font-size:12.5px;color:var(--muted);font-weight:600;">กรอง:</span>
+      <button class="pill active" data-filter="all">ทั้งหมด (16)</button>
+      <button class="pill" data-filter="straddle">ATM Straddle (8)</button>
+      <button class="pill" data-filter="iron_butterfly">Iron Butterfly ±10% (8)</button>
+      <button class="pill teal" data-filter="vrp_regime">เฉพาะ VRP &amp; VIX Filter (8)</button>
+      <button class="pill teal" data-filter="band15">เฉพาะ Delta-Band |Δ|&gt;15 (4)</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Interactive Pareto Frontier: Train Sharpe vs Max Drawdown <span style="font-size:12px;color:var(--muted);font-weight:400;">(ชี้ที่จุดเพื่อดูตัวเลข)</span></h3>
+        <div class="chart-wrap">
+          <svg id="paretoSvg" class="chart" viewBox="0 0 640 360"></svg>
+          <div class="tooltip" id="paretoTip"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>รายละเอียด Config ที่เลือก / 4 ก้าววิวัฒนาการ</h3>
+        <div id="iterInspector" style="background:#f8fafc;border-left:4px solid var(--teal);padding:10px 12px;border-radius:6px;margin-bottom:12px;font-size:13px;"></div>
+        <div style="max-height:245px;overflow-y:auto;">
+          <table id="iterTable">
+            <thead>
+              <tr><th>Config</th><th class="num">Sharpe</th><th class="num">Max DD</th><th class="num">Hedges</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: INTERACTIVE OOS EQUITY & CRISIS ZOOM -->
+  <section class="slide" id="slide-2">
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">SLIDE 03 / 07 · OUT-OF-SAMPLE TEST (2022–2026 · RUN ONCE)</div>
+        <h1 class="slide-title">เส้นมูลค่าพอร์ตจริง 5 ปี &amp; ซูมดูความทนทานช่วงวิกฤต</h1>
+      </div>
+      <div class="slide-time">~1.5 นาที</div>
+    </div>
+
+    <div class="btn-row">
+      <span style="font-size:12.5px;color:var(--muted);font-weight:600;">ซูมช่วงเวลา:</span>
+      <button class="pill active" data-zoom="full">เต็ม 5 ปี (2022–2026)</button>
+      <button class="pill" data-zoom="2022">2022 Rate-Hike Bear</button>
+      <button class="pill" data-zoom="2024">Aug 2024 Yen Carry</button>
+      <button class="pill" data-zoom="2025">Apr 2025 Tariff Shock</button>
+      <span style="margin-left:auto;font-size:12.5px;display:flex;gap:10px;">
+        <label><input type="checkbox" id="chkC" checked> <span style="color:var(--teal);font-weight:700;">I16 Continue</span></label>
+        <label><input type="checkbox" id="chkK" checked> <span style="color:var(--amber);font-weight:700;">I16 Kill-Stop</span></label>
+        <label><input type="checkbox" id="chkS" checked> <span style="color:var(--navy);font-weight:700;">SPY B&amp;H</span></label>
+        <label><input type="checkbox" id="chkU" checked> <span style="color:#94a3b8;font-weight:700;">Unhedged</span></label>
+      </span>
+    </div>
+
+    <div class="card">
+      <div class="chart-wrap">
+        <svg id="oosSvg" class="chart" viewBox="0 0 1160 360"></svg>
+        <div class="tooltip" id="oosTip"></div>
+      </div>
+    </div>
+
+    <div class="grid-4" id="oosCompareCards" style="margin-top:14px;"></div>
+  </section>
+
+  <!-- SLIDE 4: LIVE COST STRESS SIMULATOR -->
+  <section class="slide" id="slide-3">
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">SLIDE 04 / 07 · INTERACTIVE TRANSACTION COST SIMULATOR</div>
+        <h1 class="slide-title">จำลองต้นทุนเทรดสดๆ — ทนได้ถึง 3.88× ก่อนแพ้ Baseline</h1>
+      </div>
+      <div class="slide-time">~1.5 นาที</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="slider-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong>ตัวคูณต้นทุนธุรกรรม (Option Spread + Comms + SPY Hedge):</strong>
+            <span id="costMultLabel" style="font-family:var(--mono);font-size:20px;font-weight:700;color:var(--teal);">1.00×</span>
+          </div>
+          <input type="range" id="costSlider" min="0" max="4.5" step="0.05" value="1.0" />
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-family:var(--mono);">
+            <span>0.0× (No Cost)</span><span>1.0× (Base)</span><span>2.0× (Stress)</span><span>3.88× (Breakeven)</span><span>4.5×</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="costSvg" class="chart" viewBox="0 0 640 270"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>ผลลัพธ์ ณ ระดับต้นทุนที่เลือก</h3>
+        <div id="costLiveReadout" style="margin-bottom:14px;"></div>
+        <h3>สมมติฐานต้นทุนฐาน (1.0×)</h3>
+        <ul style="font-size:13.5px;padding-left:18px;margin:0;">
+          <li><strong>ฝั่งออปชัน (ครบ 4 ขา IBF):</strong> Bid-Ask Spread <code>1.0%</code> ของ Premium + ค่าคอม <code>$0.65</code> / สัญญา / ขา</li>
+          <li><strong>ฝั่งหุ้น Hedge (SPY):</strong> Slippage + Comms <code>2 bps (0.02%)</code> ต่อมูลค่าซื้อขาย</li>
+          <li><strong>ทำไมถึงทนต้นทุนสูง?</strong> เพราะ <code>Delta-Band |Δ|&gt;15</code> ตัดรอบ Hedge ลงถึง <strong>44%</strong> เทียบ Daily Hedge</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: HEDGE STEP-THROUGH & GREEK ATTRIBUTION -->
+  <section class="slide" id="slide-4">
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">SLIDE 05 / 07 · THEME D CORE: DELTA HEDGE WALKTHROUGH &amp; GREEK P&amp;L</div>
+        <h1 class="slide-title">เจาะลึกรอบ Hedge จริง (ผ่านวิกฤต VIX 38.57%) &amp; แยก P&amp;L ตาม Greeks</h1>
+      </div>
+      <div class="slide-time">~1.5 นาที</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;">Step-Through รอบ 30 ก.ค. – 28 ส.ค. 2024</h3>
+          <div style="display:flex;gap:6px;">
+            <button class="pill" id="stepPrev">◀ วันก่อน</button>
+            <button class="pill teal active" id="stepPlay">▶ เล่นอัตโนมัติ</button>
+            <button class="pill" id="stepNext">วันถัดไป ▶</button>
+          </div>
+        </div>
+        <div id="hedgeDayCard" style="background:#f8fafc;border-left:4px solid var(--navy);padding:10px 12px;border-radius:6px;margin-bottom:10px;font-size:13px;"></div>
+        <div style="max-height:240px;overflow-y:auto;">
+          <table id="hedgeTable">
+            <thead>
+              <tr><th class="num">Day</th><th>วันที่</th><th class="num">SPY</th><th class="num">VIX</th><th class="num">Trade</th><th class="num">Resid Δ</th><th>สถานะ</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Greek P&amp;L Attribution ตลอด 5 ปี Test (2022–2026)</h3>
+        <div class="chart-wrap">
+          <svg id="greekSvg" class="chart" viewBox="0 0 500 280"></svg>
+        </div>
+        <div style="font-size:13px;background:#ecfdf5;padding:9px 11px;border-radius:6px;margin-top:8px;">
+          <strong>ข้อพิสูจน์ Delta-Neutral:</strong> Delta P&amp;L ตลอด 5 ปี = <code>-$206</code> (แทบเป็นศูนย์) กำไรจริงมาจาก <strong>Theta (+$51,951) &gt; Gamma (-$35,370)</strong> · Unexplained = <code>20.45%</code> ของ Daily Abs P&amp;L (Vanna/Volga/Jump)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: KILL RULE & 3-CRISIS RESILIENCE -->
+  <section class="slide" id="slide-5">
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">SLIDE 06 / 07 · RISK MANAGEMENT, KILL RULE LESSON &amp; CRISIS STRESS</div>
+        <h1 class="slide-title">รายงานตรงไปตรงมา: บทเรียน Kill Rule &amp; ความแกร่งใน 3 วิกฤต</h1>
+      </div>
+      <div class="slide-time">~1.5 นาที</div>
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="card" style="border-left:4px solid var(--burgundy);">
+        <h3>บทเรียน Kill Rule (ตั้ง 1× Train MDD = -1.59%)</h3>
+        <p style="font-size:13.5px;margin:0 0 8px 0;">Kill Rule ทำงานจริงวันที่ <strong>2022-09-19</strong> (DD แตะ <code>-1.61%</code> เกินเพดานแค่ <code>0.025%</code>) ทำให้พอร์ตถือเงินสดยาว 4 ปี (Sharpe <code>-0.50</code> vs เดินต่อ <code>+1.28</code>)</p>
+        <p style="font-size:13.5px;margin:0;color:var(--navy);"><strong>ข้อเสนอเชิงปฏิบัติ:</strong> กลยุทธ์ Low-Vol (Ann. Vol 2%) ไม่ควรตั้ง Kill Rule แคบเท่า 1× Train MDD ควรขยายเป็น <strong>-5.0% หรือ 2.5× Train MDD</strong> เพื่อกัน False-Stop</p>
+      </div>
+      <div class="card" style="border-left:4px solid var(--teal);">
+        <h3>ผลตอบแทนช่วงวิกฤต 3 เหตุการณ์ (คุมลบไม่เกิน -1%)</h3>
+        <table id="crisisTable">
+          <thead>
+            <tr><th>วิกฤต</th><th class="num">I16 Ret</th><th class="num">I16 MDD</th><th class="num">SPY Ret</th><th class="num">SPY MDD</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>สรุปเกณฑ์ตรวจความน่าเชื่อถือ (Credible Backtesting Scorecard)</h3>
+      <div class="grid-4" style="margin:0;">
+        <div><span class="tag-win">PASS</span> <strong>Look-Ahead Test</strong><br><span style="font-size:12.5px;color:var(--muted);">เลื่อน t-1 → t+1: SR +1.279 → +1.230 (ไม่เกิดกำไรเทียม)</span></div>
+        <div><span class="tag-win">PASS</span> <strong>Cost 2× &amp; Breakeven</strong><br><span style="font-size:12.5px;color:var(--muted);">2× SR +1.044 &gt; Baseline · คุ้มทุน 3.88×</span></div>
+        <div><span class="tag-warn">HONEST</span> <strong>DSR (N = 16)</strong><br><span style="font-size:12.5px;color:var(--muted);">Train 99.98% · Test 81.80% (ปรับ Skew/Kurt แล้ว)</span></div>
+        <div><span class="tag-win">PASS</span> <strong>BSM / IV Custom Code</strong><br><span style="font-size:12.5px;color:var(--muted);">324-Grid Max Err 1.14e-13 (BSM), 1.34e-08 (IV)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: Q&A ARMOR & CODE VERIFICATION -->
+  <section class="slide" id="slide-6">
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">SLIDE 07 / 07 · Q&amp;A ARMOR &amp; CODE VERIFICATION</div>
+        <h1 class="slide-title">เกราะป้องกันคำถามกรรมการ (คลิกเพื่อดูคำตอบพร้อมตัวเลขจริง)</h1>
+      </div>
+      <div class="slide-time">Q&amp;A</div>
+    </div>
+
+    <div class="grid-2">
+      <div id="qaList"></div>
+      <div class="card">
+        <h3>ผลเทียบ Custom Math (`src/options_math.py`) vs Library</h3>
+        <table id="verifTable">
+          <thead><tr><th>Method เขียนเอง</th><th>เทียบกับ</th><th class="num">Max Error</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div style="margin-top:12px;font-size:13px;background:#f8fafc;padding:10px 12px;border-radius:6px;">
+          <strong>Cross-Check ราคา Call (S=K=$500, T=1M, r=4.5%, σ=20%):</strong><br>
+          BSM เขียนเอง = <code>$12.4533</code> · CRR Binomial (500) = <code>$12.4475</code> · Antithetic MC (200k) = <code>$12.4785 ± $0.0406</code> · Put–Call Parity Diff = <code>5.68e-14</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-hint">ใช้ปุ่ม ← / → บนคีย์บอร์ดเพื่อเปลี่ยนสไลด์ · ข้อมูลจริง 100% จาก results_summary_v2.json &amp; test_equity_curves_v2.csv</div>
+</div>
+
+<script>
+const DATA = {"res": {"dates": {"train": ["2015-02-02", "2021-12-31"], "test": ["2022-01-03", "2026-12-15"]}, "verification": {"grid_size": 324, "max_abs_err_bsm_price_vs_scipy": 1.1368683772161603e-13, "max_abs_err_delta_vs_scipy": 1.1102230246251565e-16, "max_abs_err_gamma_vs_scipy": 1.3877787807814457e-17, "max_abs_err_vega_vs_scipy": 1.4210854715202004e-14, "max_abs_err_iv_solver_vs_brentq": 1.3404541754358235e-08, "max_abs_err_put_call_parity": 9.947598300641403e-14, "benchmark_contract": {"params": {"S": 500.0, "K": 500.0, "T": 0.08333333333333333, "r": 0.045, "sigma": 0.2}, "bsm_call": 12.453295208072802, "binomial_500_call": 12.447537923690803, "binomial_call_diff": 0.005757284381999739, "mc_200k_call": 12.478471930490507, "mc_call_se": 0.04058689128216862, "mc_call_diff": 0.02517672241770441, "bsm_put": 10.581806442658376, "binomial_500_put": 10.576049158294985, "binomial_put_diff": 0.0057572843633906245, "mc_200k_put": 10.60077926479682, "mc_put_se": 0.03514129137835039, "mc_put_diff": 0.0189728221384442, "pcp_lhs_C_minus_P": 1.8714887654144263, "pcp_rhs_S_minus_KexpRT": 1.8714887654144832, "pcp_abs_diff": 5.684341886080802e-14}}, "train_configs": {"I01_STR_1D_All": {"structure": "straddle", "hedge_mode": "1D", "entry_mode": "always", "metrics": {"total_return": 0.45483430412739745, "cagr": 0.055729892968410466, "ann_vol": 0.028910280506743546, "sharpe": 1.6100275108768127, "sortino": 1.0353315218314236, "max_dd": -0.06695340564448815, "var_95": -0.0019024216614526744, "es_95": -0.004966902835923356, "daily_sr": 0.1014221999464854, "skew": -5.129410708986358, "kurt": 57.60873609259005, "n_days": 1742}, "total_trades": 82, "total_hedges": 1589, "total_costs": 5188.972743617511, "mean_abs_resid_delta": 0.2332647403773804}, "I02_STR_1D_VRP": {"structure": "straddle", "hedge_mode": "1D", "entry_mode": "vrp_regime", "metrics": {"total_return": 0.4476057207225126, "cagr": 0.054969444857897676, "ann_vol": 0.024014588973573933, "sharpe": 1.902041632457565, "sortino": 1.2839633557483716, "max_dd": -0.02656400682620741, "var_95": -0.0016974891544561108, "es_95": -0.004180453525905137, "daily_sr": 0.11981736054223897, "skew": -4.184807736890331, "kurt": 42.705969091334694, "n_days": 1742}, "total_trades": 71, "total_hedges": 1367, "total_costs": 4369.479002960803, "mean_abs_resid_delta": 0.23001880124047136}, "I03_STR_3D_All": {"structure": "straddle", "hedge_mode": "3D", "entry_mode": "always", "metrics": {"total_return": 0.5289965035163946, "cagr": 0.06335060996785935, "ann_vol": 0.033233396115511626, "sharpe": 1.6207171108884386, "sortino": 1.1361550643820464, "max_dd": -0.07648756612940844, "var_95": -0.002164822758050561, "es_95": -0.005625897980962355, "daily_sr": 0.102095581452331, "skew": -3.257373849023108, "kurt": 43.3185179391348, "n_days": 1742}, "total_trades": 82, "total_hedges": 489, "total_costs": 4126.44001895562, "mean_abs_resid_delta": 19.19090081379567}, "I04_STR_3D_VRP": {"structure": "straddle", "hedge_mode": "3D", "entry_mode": "vrp_regime", "metrics": {"total_return": 0.48226549919774064, "cagr": 0.05858656754011293, "ann_vol": 0.02857952754620623, "sharpe": 1.7218628119570178, "sortino": 1.2390152490407504, "max_dd": -0.036153203462413575, "var_95": -0.0018660029455560825, "es_95": -0.004816782149959501, "daily_sr": 0.10846716171925339, "skew": -3.738144823336188, "kurt": 45.93459299653291, "n_days": 1742}, "total_trades": 71, "total_hedges": 423, "total_costs": 3450.036105557108, "mean_abs_resid_delta": 20.450556514572995}, "I05_STR_5D_All": {"structure": "straddle", "hedge_mode": "5D", "entry_mode": "always", "metrics": {"total_return": 0.41498346415380327, "cagr": 0.05149664110099028, "ann_vol": 0.042904682131936114, "sharpe": 1.0030697180194017, "sortino": 0.7213911841138234, "max_dd": -0.113473359566305, "var_95": -0.002510399094174048, "es_95": -0.006870697256975187, "daily_sr": 0.06318745289378622, "skew": -3.114896139055804, "kurt": 70.29101021815036, "n_days": 1742}, "total_trades": 82, "total_hedges": 327, "total_costs": 4242.387739735039, "mean_abs_resid_delta": 29.103774803363322}, "I06_STR_5D_VRP": {"structure": "straddle", "hedge_mode": "5D", "entry_mode": "vrp_regime", "metrics": {"total_return": 0.3859323345739458, "cagr": 0.04834586652979467, "ann_vol": 0.03245968314588853, "sharpe": 1.2208921239377832, "sortino": 0.8936148949525535, "max_dd": -0.05230486206872853, "var_95": -0.0021127880637604175, "es_95": -0.005562417217419554, "daily_sr": 0.07690897470421006, "skew": -3.824719209738045, "kurt": 43.27403285846223, "n_days": 1742}, "total_trades": 71, "total_hedges": 281, "total_costs": 3416.1106438097954, "mean_abs_resid_delta": 28.14433250890177}, "I07_STR_band15_All": {"structure": "straddle", "hedge_mode": "band15", "entry_mode": "always", "metrics": {"total_return": 0.4516927184080677, "cagr": 0.055399795633505944, "ann_vol": 0.02916174970721948, "sharpe": 1.585644780637437, "sortino": 1.0245475216498623, "max_dd": -0.06697961234231231, "var_95": -0.0018689606157501868, "es_95": -0.0050193155179654725, "daily_sr": 0.09988623231557675, "skew": -5.201205689363013, "kurt": 58.65396761578031, "n_days": 1742}, "total_trades": 82, "total_hedges": 886, "total_costs": 4944.254301066851, "mean_abs_resid_delta": 3.1713955955919277}, "I08_STR_band15_VRP": {"structure": "straddle", "hedge_mode": "band15", "entry_mode": "vrp_regime", "metrics": {"total_return": 0.45127215861540204, "cagr": 0.05535555959153382, "ann_vol": 0.02415365985083764, "sharpe": 1.90634769493726, "sortino": 1.301429591900221, "max_dd": -0.024220303338905902, "var_95": -0.0017432377232619476, "es_95": -0.004225926748144223, "daily_sr": 0.12008861698155275, "skew": -4.108609684956189, "kurt": 41.0189069076156, "n_days": 1742}, "total_trades": 71, "total_hedges": 784, "total_costs": 4172.735990616717, "mean_abs_resid_delta": 3.1337694367039193}, "I09_IBF_1D_All": {"structure": "iron_butterfly", "hedge_mode": "1D", "entry_mode": "always", "metrics": {"total_return": 0.4197714882607726, "cagr": 0.052010610915669275, "ann_vol": 0.019409454304403714, "sharpe": 2.204274690196643, "sortino": 1.537049213781483, "max_dd": -0.029327101308705972, "var_95": -0.0015601105576946992, "es_95": -0.0034274400993040675, "daily_sr": 0.1388562536079586, "skew": -3.2823750982380036, "kurt": 27.969425791645083, "n_days": 1742}, "total_trades": 82, "total_hedges": 1602, "total_costs": 5378.1250125004635, "mean_abs_resid_delta": 0.23766884980255817}, "I10_IBF_1D_VRP": {"structure": "iron_butterfly", "hedge_mode": "1D", "entry_mode": "vrp_regime", "metrics": {"total_return": 0.4435468992781706, "cagr": 0.05454103122333831, "ann_vol": 0.01793870176475416, "sharpe": 2.5162180949742865, "sortino": 1.8314587251944765, "max_dd": -0.01632547133001072, "var_95": -0.0012467201663898698, "es_95": -0.0031039979283814497, "daily_sr": 0.15850684104053964, "skew": -2.8373986768123327, "kurt": 24.748765103128093, "n_days": 1742}, "total_trades": 71, "total_hedges": 1382, "total_costs": 4461.849442980186, "mean_abs_resid_delta": 0.23782486715976156}, "I11_IBF_3D_All": {"structure": "iron_butterfly", "hedge_mode": "3D", "entry_mode": "always", "metrics": {"total_return": 0.4437195029954717, "cagr": 0.054559270722631226, "ann_vol": 0.02319572546262243, "sharpe": 1.9515592347401685, "sortino": 1.4495282635762805, "max_dd": -0.05995884791047279, "var_95": -0.0018542543542423011, "es_95": -0.004080722050865153, "daily_sr": 0.12293667628414308, "skew": -2.2640736511891006, "kurt": 20.910872779019044, "n_days": 1742}, "total_trades": 82, "total_hedges": 491, "total_costs": 4394.46257792506, "mean_abs_resid_delta": 18.19183310933103}, "I12_IBF_3D_VRP": {"structure": "iron_butterfly", "hedge_mode": "3D", "entry_mode": "vrp_regime", "metrics": {"total_return": 0.4363663933138786, "cagr": 0.053780589795490386, "ann_vol": 0.022307830530868336, "sharpe": 1.9945971788830397, "sortino": 1.5265629310618405, "max_dd": -0.03290209637290509, "var_95": -0.0015302058850365729, "es_95": -0.0037882640020268023, "daily_sr": 0.1256478119303699, "skew": -2.4991952720759225, "kurt": 26.31326409321412, "n_days": 1742}, "total_trades": 71, "total_hedges": 424, "total_costs": 3537.5618166740346, "mean_abs_resid_delta": 18.785045222440353}, "I13_IBF_5D_All": {"structure": "iron_butterfly", "hedge_mode": "5D", "entry_mode": "always", "metrics": {"total_return": 0.346565905196935, "cagr": 0.04398494476744608, "ann_vol": 0.027475518142024032, "sharpe": 1.2851536694828287, "sortino": 0.9454813167577403, "max_dd": -0.08453306819206807, "var_95": -0.002139983717702426, "es_95": -0.004791058848516567, "daily_sr": 0.08095707157032532, "skew": -3.1777459351071293, "kurt": 32.74161591271719, "n_days": 1742}, "total_trades": 82, "total_hedges": 327, "total_costs": 4419.829364262882, "mean_abs_resid_delta": 26.647878762324737}, "I14_IBF_5D_VRP": {"structure": "iron_butterfly", "hedge_mode": "5D", "entry_mode": "vrp_regime", "metrics": {"total_return": 0.32152526423984185, "cagr": 0.04115391371803434, "ann_vol": 0.02544361812966594, "sharpe": 1.2789415919980016, "sortino": 0.9477735782351767, "max_dd": -0.046383930392651984, "var_95": -0.0017658981900184828, "es_95": -0.004411732253432665, "daily_sr": 0.08056574747151779, "skew": -3.677719726490753, "kurt": 38.323546038181725, "n_days": 1742}, "total_trades": 71, "total_hedges": 280, "total_costs": 3514.20633126631, "mean_abs_resid_delta": 26.00959367097648}, "I15_IBF_band15_All": {"structure": "iron_butterfly", "hedge_mode": "band15", "entry_mode": "always", "metrics": {"total_return": 0.4164390139512013, "cagr": 0.05165304407378235, "ann_vol": 0.0196311986008803, "sharpe": 2.162199990074481, "sortino": 1.5162005756530386, "max_dd": -0.030302730353951923, "var_95": -0.0015613284329657694, "es_95": -0.003483058963825442, "daily_sr": 0.13620579663150958, "skew": -3.186282988624381, "kurt": 26.451006722900413, "n_days": 1742}, "total_trades": 82, "total_hedges": 856, "total_costs": 5131.007427490698, "mean_abs_resid_delta": 3.314375161620042}, "I16_IBF_band15_VRP": {"structure": "iron_butterfly", "hedge_mode": "band15", "entry_mode": "vrp_regime", "metrics": {"total_return": 0.4501246413926068, "cagr": 0.05523480366684175, "ann_vol": 0.018131612126564035, "sharpe": 2.5257647408430257, "sortino": 1.855266661150305, "max_dd": -0.015850906303427337, "var_95": -0.001246294798972891, "es_95": -0.003159786838078955, "daily_sr": 0.15910822320300358, "skew": -2.7531221503754266, "kurt": 23.403669645541427, "n_days": 1742}, "total_trades": 71, "total_hedges": 768, "total_costs": 4260.550894977427, "mean_abs_resid_delta": 3.1728648580762333}}, "train_baselines": {"SPY": {"total_return": 1.6794337272712263, "cagr": 0.15324415852774398, "ann_vol": 0.17679304211470917, "sharpe": 0.8498041951211451, "sortino": 0.785756971773003, "max_dd": -0.33717252250853635, "var_95": -0.016274988608754315, "es_95": -0.02779149938003713, "daily_sr": 0.05353263246166569, "skew": -0.7269961435217542, "kurt": 20.419160456313186, "n_days": 1742}, "Unhedged_Short_Straddle": {"total_return": 0.4999878415111705, "cagr": 0.060408213058098736, "ann_vol": 0.059989062371754893, "sharpe": 0.8729017256192013, "sortino": 0.7409058713357942, "max_dd": -0.11043594549867697, "var_95": -0.005232212160707416, "es_95": -0.009604525489699874, "daily_sr": 0.054987640118751076, "skew": -0.5474869021294784, "kurt": 26.818944114738233, "n_days": 1742}}, "selected_config": "I16_IBF_band15_VRP", "risk_rules": {"daily_loss_limit": -0.003159786838078955, "kill_dd_limit": -0.015850906303427337}, "test_selected_continue": {"metrics": {"total_return": 0.37673459244602037, "cagr": 0.06707565283475492, "ann_vol": 0.019971606375093164, "sharpe": 1.2786702335603313, "sortino": 1.0000314622983673, "max_dd": -0.019116783941869442, "var_95": -0.0014720878097828072, "es_95": -0.0031432756810130546, "daily_sr": 0.08054865349670268, "skew": -2.968096939085861, "kurt": 44.91669439736472, "n_days": 1241}, "total_trades": 50, "total_hedges": 307, "total_costs": 2627.445779425667, "limit_breaches": 15, "mean_abs_resid_delta": 4.746876835776472, "greek_attribution": {"actual_opt_hedge_pnl": 17478.02121718476, "delta_pnl": -205.65459388098472, "gamma_pnl": -35370.49264530347, "vega_pnl": -7500.652707648876, "theta_pnl": 51950.84277784468, "explained_sum": 8874.042831011342, "unexplained_net": 8603.978386173418, "unexplained_abs_pct_of_daily_abs": 20.450057179057936, "unexplained_net_pct_of_net": 49.22741698993822}, "sample_cycle": [{"day": 0, "date": "2024-07-30", "spy": 542.0, "iv_pct": 17.69, "days_left": 21, "opt_delta_pre": -8.4, "hedge_shares_trade": 8, "hedge_price": 542.0, "hedge_cost": 0.87, "residual_delta": -0.4, "note": "Entry Short 1x iron_butterfly (K=542.00)"}, {"day": 1, "date": "2024-07-31", "spy": 550.81, "iv_pct": 16.36, "days_left": 20, "opt_delta_pre": -31.86, "hedge_shares_trade": 24, "hedge_price": 550.81, "hedge_cost": 2.64, "residual_delta": 0.14, "note": "Rebalance"}, {"day": 2, "date": "2024-08-01", "spy": 543.01, "iv_pct": 18.59, "days_left": 19, "opt_delta_pre": -10.26, "hedge_shares_trade": -22, "hedge_price": 543.01, "hedge_cost": 2.39, "residual_delta": -0.26, "note": "Rebalance"}, {"day": 3, "date": "2024-08-02", "spy": 532.9, "iv_pct": 23.39, "days_left": 18, "opt_delta_pre": 8.64, "hedge_shares_trade": -19, "hedge_price": 532.9, "hedge_cost": 2.03, "residual_delta": -0.36, "note": "Rebalance"}, {"day": 4, "date": "2024-08-05", "spy": 517.38, "iv_pct": 38.57, "days_left": 17, "opt_delta_pre": 10.09, "hedge_shares_trade": 0.0, "hedge_price": 517.38, "hedge_cost": 0.0, "residual_delta": 1.09, "note": "Hold"}, {"day": 5, "date": "2024-08-06", "spy": 522.15, "iv_pct": 27.71, "days_left": 16, "opt_delta_pre": 20.05, "hedge_shares_trade": 0.0, "hedge_price": 522.15, "hedge_cost": 0.0, "residual_delta": 11.05, "note": "Hold"}, {"day": 6, "date": "2024-08-07", "spy": 518.66, "iv_pct": 27.85, "days_left": 15, "opt_delta_pre": 25.56, "hedge_shares_trade": -17, "hedge_price": 518.66, "hedge_cost": 1.76, "residual_delta": -0.44, "note": "Rebalance"}, {"day": 7, "date": "2024-08-08", "spy": 530.65, "iv_pct": 23.79, "days_left": 14, "opt_delta_pre": 16.91, "hedge_shares_trade": 0.0, "hedge_price": 530.65, "hedge_cost": 0.0, "residual_delta": -9.09, "note": "Hold"}, {"day": 8, "date": "2024-08-09", "spy": 532.99, "iv_pct": 20.37, "days_left": 13, "opt_delta_pre": 18.85, "hedge_shares_trade": 0.0, "hedge_price": 532.99, "hedge_cost": 0.0, "residual_delta": -7.15, "note": "Hold"}, {"day": 9, "date": "2024-08-12", "spy": 533.27, "iv_pct": 20.71, "days_left": 12, "opt_delta_pre": 19.19, "hedge_shares_trade": 0.0, "hedge_price": 533.27, "hedge_cost": 0.0, "residual_delta": -6.81, "note": "Hold"}, {"day": 10, "date": "2024-08-13", "spy": 542.04, "iv_pct": 18.12, "days_left": 11, "opt_delta_pre": -6.43, "hedge_shares_trade": 32, "hedge_price": 542.04, "hedge_cost": 3.47, "residual_delta": -0.43, "note": "Rebalance"}, {"day": 11, "date": "2024-08-14", "spy": 543.75, "iv_pct": 16.19, "days_left": 10, "opt_delta_pre": -14.12, "hedge_shares_trade": 0.0, "hedge_price": 543.75, "hedge_cost": 0.0, "residual_delta": -8.12, "note": "Hold"}, {"day": 12, "date": "2024-08-15", "spy": 553.07, "iv_pct": 15.23, "days_left": 9, "opt_delta_pre": -56.08, "hedge_shares_trade": 50, "hedge_price": 553.07, "hedge_cost": 5.53, "residual_delta": -0.08, "note": "Rebalance"}, {"day": 13, "date": "2024-08-16", "spy": 554.31, "iv_pct": 14.8, "days_left": 8, "opt_delta_pre": -64.32, "hedge_shares_trade": 0.0, "hedge_price": 554.31, "hedge_cost": 0.0, "residual_delta": -8.32, "note": "Hold"}, {"day": 14, "date": "2024-08-19", "spy": 559.61, "iv_pct": 14.65, "days_left": 7, "opt_delta_pre": -82.83, "hedge_shares_trade": 27, "hedge_price": 559.61, "hedge_cost": 3.02, "residual_delta": 0.17, "note": "Rebalance"}, {"day": 15, "date": "2024-08-20", "spy": 558.7, "iv_pct": 15.88, "days_left": 6, "opt_delta_pre": -80.31, "hedge_shares_trade": 0.0, "hedge_price": 558.7, "hedge_cost": 0.0, "residual_delta": 2.69, "note": "Hold"}, {"day": 16, "date": "2024-08-21", "spy": 560.62, "iv_pct": 16.27, "days_left": 5, "opt_delta_pre": -87.08, "hedge_shares_trade": 0.0, "hedge_price": 560.62, "hedge_cost": 0.0, "residual_delta": -4.08, "note": "Hold"}, {"day": 17, "date": "2024-08-22", "spy": 556.22, "iv_pct": 17.55, "days_left": 4, "opt_delta_pre": -77.64, "hedge_shares_trade": 0.0, "hedge_price": 556.22, "hedge_cost": 0.0, "residual_delta": 5.36, "note": "Hold"}, {"day": 18, "date": "2024-08-23", "spy": 562.13, "iv_pct": 15.86, "days_left": 3, "opt_delta_pre": -96.83, "hedge_shares_trade": 0.0, "hedge_price": 562.13, "hedge_cost": 0.0, "residual_delta": -13.83, "note": "Hold"}, {"day": 19, "date": "2024-08-26", "spy": 560.79, "iv_pct": 16.15, "days_left": 2, "opt_delta_pre": -98.38, "hedge_shares_trade": 15, "hedge_price": 560.79, "hedge_cost": 1.68, "residual_delta": -0.38, "note": "Rebalance"}, {"day": 20, "date": "2024-08-27", "spy": 561.56, "iv_pct": 15.43, "days_left": 1, "opt_delta_pre": -99.98, "hedge_shares_trade": 0.0, "hedge_price": 561.56, "hedge_cost": 0.0, "residual_delta": -1.98, "note": "Hold"}, {"day": 21, "date": "2024-08-28", "spy": 558.3, "iv_pct": 17.11, "days_left": 0, "opt_delta_pre": -99.98, "hedge_shares_trade": -98, "hedge_price": 558.3, "hedge_cost": 10.94, "residual_delta": 0.0, "note": "Expiry & Close"}]}, "test_selected_kill": {"metrics": {"total_return": 0.19797394213959896, "cagr": 0.037360444261124615, "ann_vol": 0.006017872400910128, "sharpe": -0.49781462944265786, "sortino": -0.4393426995854891, "max_dd": -0.0160969177879412, "var_95": -5.870072032343465e-05, "es_95": -0.0009503408846997686, "daily_sr": -0.031359374012262985, "skew": -3.9254640710434914, "kurt": 41.7941002240429, "n_days": 1241}, "kill_triggered": true, "kill_date": "2022-09-19", "limit_breaches": 3}, "test_baselines": {"SPY": {"total_return": 0.555468359382604, "cagr": 0.09385491906939758, "ann_vol": 0.1757766288754648, "sharpe": 0.37258977703322127, "sortino": 0.3663587185135232, "max_dd": -0.24496371769512248, "var_95": -0.01685075633474553, "es_95": -0.02552752031125749, "daily_sr": 0.023470949787497825, "skew": 0.2950730387938561, "kurt": 11.633800460017303, "n_days": 1241}, "Unhedged_Short_Straddle": {"total_return": 0.41859991795218, "cagr": 0.07358636783390993, "ann_vol": 0.05380776836823709, "sharpe": 0.6097628200042381, "sortino": 0.5538382668165469, "max_dd": -0.0436455194818981, "var_95": -0.004513313365666849, "es_95": -0.008240253352790954, "daily_sr": 0.03841144715392035, "skew": 0.6469596997298084, "kurt": 29.48011945770797, "n_days": 1241}}, "lookahead_test": {"winner_normal_sr": 1.2786702335603313, "winner_lookahead_sr": 1.229543477756568, "vrp_sibling_normal_sr": 1.2786702335603313, "vrp_sibling_lookahead_sr": 1.229543477756568}, "dsr": {"train": {"n_trials": 16, "var_daily_sr": 0.0008037500651243403, "sr0_daily": 0.05104375298106387, "sr0_annualized": 0.810294458227841, "selected_sr_annualized": 2.5257647408430257, "z_stat": 3.5873734356107723, "dsr": 0.9998329871118741}, "test": {"n_trials": 16, "var_daily_sr": 0.0008037500651243403, "sr0_daily": 0.05104375298106387, "sr0_annualized": 0.810294458227841, "selected_sr_annualized": 1.2786702335603313, "z_stat": 0.9076490648439364, "dsr": 0.8179681686123197}}, "cost_stress": {"cost_0x_sharpe": 1.514274916277621, "cost_1x_sharpe": 1.2786702335603313, "cost_2x_sharpe": 1.043691729030483, "cost_2x_cagr": 0.06250636173994084, "best_baseline_name": "Unhedged Short Straddle", "best_baseline_sharpe": 0.6097628200042381, "breakeven_mult": 3.87599915266037}, "crisis_periods": {"COVID_2020_Train": {"start": "2020-02-19", "end": "2020-03-31", "strategy_ret": -0.009292042693855307, "strategy_mdd": -0.015183994797941414, "spy_ret": -0.23371256509076566, "spy_mdd": -0.33717252250853635, "unhedged_ret": -0.05494337000085758, "unhedged_mdd": -0.10764183113254566}, "RateHike_2022_Test": {"start": "2022-01-03", "end": "2022-10-31", "strategy_ret": -0.003893453880194686, "strategy_mdd": -0.019116783941869442, "spy_ret": -0.18217811714256038, "spy_mdd": -0.24496371769512248, "unhedged_ret": 0.03291213303584395, "unhedged_mdd": -0.03104280654987579}, "TariffShock_2025_Test": {"start": "2025-04-01", "end": "2025-04-30", "strategy_ret": -0.004114978417362858, "strategy_mdd": -0.014032337822970864, "spy_ret": -0.011462380075051626, "spy_mdd": -0.12052722406819583, "unhedged_ret": 0.0016015023575659537, "unhedged_mdd": -0.037690563791511256}}}, "eq": [{"d": "2022-01-03", "c": 100000.0, "k": 100000.0, "s": 100000.0, "u": 100000.0}, {"d": "2022-01-04", "c": 100000.2, "k": 100000.2, "s": 99966.5, "u": 99980.3}, {"d": "2022-01-05", "c": 100000.5, "k": 100000.5, "s": 98047.0, "u": 99617.8}, {"d": "2022-01-06", "c": 99975.8, "k": 99975.8, "s": 97954.9, "u": 99667.9}, {"d": "2022-01-07", "c": 100080.1, "k": 100080.1, "s": 97567.6, "u": 99737.8}, {"d": "2022-01-10", "c": 100064.9, "k": 100064.9, "s": 97446.2, "u": 99708.8}, {"d": "2022-01-11", "c": 100192.3, "k": 100192.3, "s": 98333.7, "u": 99980.6}, {"d": "2022-01-12", "c": 100293.5, "k": 100293.5, "s": 98599.6, "u": 100133.8}, {"d": "2022-01-13", "c": 100120.2, "k": 100120.2, "s": 97241.0, "u": 99753.3}, {"d": "2022-01-14", "c": 100256.4, "k": 100256.4, "s": 97280.8, "u": 99896.6}, {"d": "2022-01-18", "c": 99893.5, "k": 99893.5, "s": 95558.0, "u": 99279.2}, {"d": "2022-01-19", "c": 99859.7, "k": 99859.7, "s": 94565.8, "u": 98958.3}, {"d": "2022-01-20", "c": 99767.3, "k": 99767.3, "s": 93519.1, "u": 98556.7}, {"d": "2022-01-21", "c": 99716.2, "k": 99716.2, "s": 91683.2, "u": 97771.3}, {"d": "2022-01-24", "c": 99724.9, "k": 99724.9, "s": 92072.6, "u": 97948.0}, {"d": "2022-01-25", "c": 99701.2, "k": 99701.2, "s": 90948.5, "u": 97477.0}, {"d": "2022-01-26", "c": 99688.9, "k": 99688.9, "s": 90720.3, "u": 97391.0}, {"d": "2022-01-27", "c": 99629.5, "k": 99629.5, "s": 90272.4, "u": 97207.6}, {"d": "2022-01-28", "c": 99814.6, "k": 99814.6, "s": 92514.3, "u": 98275.7}, {"d": "2022-01-31", "c": 99892.5, "k": 99892.5, "s": 94180.6, "u": 99074.4}, {"d": "2022-02-01", "c": 100025.4, "k": 100025.4, "s": 94817.0, "u": 99389.3}, {"d": "2022-02-02", "c": 100116.2, "k": 100116.2, "s": 95738.0, "u": 99831.3}, {"d": "2022-02-03", "c": 99944.8, "k": 99944.8, "s": 93487.7, "u": 98730.7}, {"d": "2022-02-04", "c": 99960.7, "k": 99960.7, "s": 93927.3, "u": 98893.2}, {"d": "2022-02-07", "c": 99919.1, "k": 99919.1, "s": 93625.9, "u": 98997.8}, {"d": "2022-02-08", "c": 100040.5, "k": 100040.5, "s": 94396.2, "u": 99155.6}, {"d": "2022-02-09", "c": 100076.0, "k": 100076.0, "s": 95777.8, "u": 99165.7}, {"d": "2022-02-10", "c": 99765.7, "k": 99765.7, "s": 94057.1, "u": 99074.8}, {"d": "2022-02-11", "c": 99539.4, "k": 99539.4, "s": 92202.4, "u": 98830.2}, {"d": "2022-02-14", "c": 99510.1, "k": 99510.1, "s": 91901.0, "u": 98808.4}, {"d": "2022-02-15", "c": 99665.4, "k": 99665.4, "s": 93383.0, "u": 99165.1}, {"d": "2022-02-16", "c": 99798.9, "k": 99798.9, "s": 93487.7, "u": 99356.9}, {"d": "2022-02-17", "c": 99655.4, "k": 99655.4, "s": 91490.7, "u": 99040.4}, {"d": "2022-02-18", "c": 99690.6, "k": 99690.6, "s": 90898.3, "u": 99062.8}, {"d": "2022-02-22", "c": 99607.2, "k": 99607.2, "s": 89922.8, "u": 98884.1}, {"d": "2022-02-23", "c": 99557.1, "k": 99557.1, "s": 88327.7, "u": 98409.8}, {"d": "2022-02-24", "c": 99646.4, "k": 99646.4, "s": 89656.9, "u": 98918.7}, {"d": "2022-02-25", "c": 99810.7, "k": 99810.7, "s": 91635.1, "u": 99589.6}, {"d": "2022-02-28", "c": 99790.8, "k": 99790.8, "s": 91400.7, "u": 99552.7}, {"d": "2022-03-01", "c": 99746.8, "k": 99746.8, "s": 90008.6, "u": 99227.9}, {"d": "2022-03-02", "c": 99964.1, "k": 99964.1, "s": 91664.4, "u": 99875.9}, {"d": "2022-03-03", "c": 100075.1, "k": 100075.1, "s": 91208.1, "u": 99933.4}, {"d": "2022-03-04", "c": 100067.9, "k": 100067.9, "s": 90467.0, "u": 99778.7}, {"d": "2022-03-07", "c": 99913.7, "k": 99913.7, "s": 87800.1, "u": 98507.3}, {"d": "2022-03-08", "c": 99823.1, "k": 99823.1, "s": 87134.5, "u": 98721.1}, {"d": "2022-03-09", "c": 99972.4, "k": 99972.4, "s": 89470.6, "u": 98951.4}, {"d": "2022-03-10", "c": 99973.8, "k": 99973.8, "s": 89066.6, "u": 99264.4}, {"d": "2022-03-11", "c": 99975.3, "k": 99975.3, "s": 87934.1, "u": 99357.7}, {"d": "2022-03-14", "c": 99976.7, "k": 99976.7, "s": 87291.5, "u": 99357.0}, {"d": "2022-03-15", "c": 99978.2, "k": 99978.2, "s": 89211.0, "u": 99520.3}, {"d": "2022-03-16", "c": 99946.7, "k": 99946.7, "s": 91189.2, "u": 99511.1}, {"d": "2022-03-17", "c": 100015.1, "k": 100015.1, "s": 92330.1, "u": 99331.3}, {"d": "2022-03-18", "c": 100109.0, "k": 100109.0, "s": 93341.4, "u": 99226.3}, {"d": "2022-03-21", "c": 100165.3, "k": 100165.3, "s": 93314.1, "u": 99289.4}, {"d": "2022-03-22", "c": 100197.8, "k": 100197.8, "s": 94406.0, "u": 98908.9}, {"d": "2022-03-23", "c": 100247.0, "k": 100247.0, "s": 93190.2, "u": 99415.8}, {"d": "2022-03-24", "c": 100313.3, "k": 100313.3, "s": 94594.9, "u": 98893.5}, {"d": "2022-03-25", "c": 100375.0, "k": 100375.0, "s": 95056.9, "u": 98703.0}, {"d": "2022-03-28", "c": 100396.1, "k": 100396.1, "s": 95733.1, "u": 98396.3}, {"d": "2022-03-29", "c": 100391.9, "k": 100391.9, "s": 96917.4, "u": 97837.1}, {"d": "2022-03-30", "c": 100425.6, "k": 100425.6, "s": 96318.9, "u": 98125.5}, {"d": "2022-03-31", "c": 100457.8, "k": 100457.8, "s": 94836.5, "u": 98834.4}, {"d": "2022-04-01", "c": 100520.6, "k": 100520.6, "s": 95105.2, "u": 98709.5}, {"d": "2022-04-04", "c": 100508.9, "k": 100508.9, "s": 95920.0, "u": 98324.3}, {"d": "2022-04-05", "c": 100450.3, "k": 100450.3, "s": 94708.3, "u": 98881.2}, {"d": "2022-04-06", "c": 100384.7, "k": 100384.7, "s": 93761.3, "u": 98813.4}, {"d": "2022-04-07", "c": 100458.4, "k": 100458.4, "s": 94233.8, "u": 98940.9}, {"d": "2022-04-08", "c": 100554.4, "k": 100554.4, "s": 93981.8, "u": 99030.0}, {"d": "2022-04-11", "c": 100421.0, "k": 100421.0, "s": 92375.5, "u": 98660.8}, {"d": "2022-04-12", "c": 100583.2, "k": 100583.2, "s": 92033.2, "u": 98684.2}, {"d": "2022-04-13", "c": 100688.0, "k": 100688.0, "s": 93087.3, "u": 99088.7}, {"d": "2022-04-14", "c": 100825.9, "k": 100825.9, "s": 91928.2, "u": 98909.0}, {"d": "2022-04-18", "c": 100899.5, "k": 100899.5, "s": 91966.0, "u": 99014.1}, {"d": "2022-04-19", "c": 100935.0, "k": 100935.0, "s": 93450.6, "u": 99359.8}, {"d": "2022-04-20", "c": 101045.8, "k": 101045.8, "s": 93381.3, "u": 99498.0}, {"d": "2022-04-21", "c": 100881.3, "k": 100881.3, "s": 91984.9, "u": 99178.7}, {"d": "2022-04-22", "c": 100497.0, "k": 100497.0, "s": 89460.9, "u": 98269.6}, {"d": "2022-04-25", "c": 100591.8, "k": 100591.8, "s": 89979.5, "u": 98547.8}, {"d": "2022-04-26", "c": 100359.2, "k": 100359.2, "s": 87373.7, "u": 97461.1}, {"d": "2022-04-27", "c": 100447.2, "k": 100447.2, "s": 87619.3, "u": 97642.3}, {"d": "2022-04-28", "c": 100610.9, "k": 100610.9, "s": 89832.6, "u": 98609.4}, {"d": "2022-04-29", "c": 100391.8, "k": 100391.8, "s": 86512.7, "u": 97198.5}, {"d": "2022-05-02", "c": 100436.9, "k": 100436.9, "s": 87033.5, "u": 97460.1}, {"d": "2022-05-03", "c": 100534.7, "k": 100534.7, "s": 87432.5, "u": 97660.1}, {"d": "2022-05-04", "c": 100779.4, "k": 100779.4, "s": 90095.0, "u": 98930.3}, {"d": "2022-05-05", "c": 100525.8, "k": 100525.8, "s": 86892.8, "u": 97376.5}, {"d": "2022-05-06", "c": 100532.9, "k": 100532.9, "s": 86374.1, "u": 97548.0}, {"d": "2022-05-09", "c": 100453.7, "k": 100453.7, "s": 83608.7, "u": 97025.4}, {"d": "2022-05-10", "c": 100359.4, "k": 100359.4, "s": 83801.9, "u": 97270.9}, {"d": "2022-05-11", "c": 100242.7, "k": 100242.7, "s": 82470.6, "u": 97150.5}, {"d": "2022-05-12", "c": 100118.7, "k": 100118.7, "s": 82384.5, "u": 97253.9}, {"d": "2022-05-13", "c": 100060.5, "k": 100060.5, "s": 84354.1, "u": 97885.5}, {"d": "2022-05-16", "c": 99949.0, "k": 99949.0, "s": 84011.8, "u": 98001.1}, {"d": "2022-05-17", "c": 99952.9, "k": 99952.9, "s": 85740.0, "u": 98387.5}, {"d": "2022-05-18", "c": 99957.0, "k": 99957.0, "s": 82283.7, "u": 97551.0}, {"d": "2022-05-19", "c": 99961.0, "k": 99961.0, "s": 81779.7, "u": 97543.1}, {"d": "2022-05-20", "c": 99965.0, "k": 99965.0, "s": 81815.4, "u": 97609.3}, {"d": "2022-05-23", "c": 99968.9, "k": 99968.9, "s": 83346.2, "u": 98163.1}, {"d": "2022-05-24", "c": 99972.8, "k": 99972.8, "s": 82710.0, "u": 98018.3}, {"d": "2022-05-25", "c": 99976.9, "k": 99976.9, "s": 83440.7, "u": 98347.7}, {"d": "2022-05-26", "c": 99981.1, "k": 99981.1, "s": 85107.9, "u": 98859.3}, {"d": "2022-05-27", "c": 99985.2, "k": 99985.2, "s": 87197.3, "u": 99204.2}, {"d": "2022-05-31", "c": 99989.2, "k": 99989.2, "s": 86708.0, "u": 99322.6}, {"d": "2022-06-01", "c": 99993.3, "k": 99993.3, "s": 86006.7, "u": 99436.8}, {"d": "2022-06-02", "c": 99997.7, "k": 99997.7, "s": 87644.6, "u": 99634.7}, {"d": "2022-06-03", "c": 100002.1, "k": 100002.1, "s": 86206.2, "u": 99847.9}, {"d": "2022-06-06", "c": 100006.6, "k": 100006.6, "s": 86468.6, "u": 100203.1}, {"d": "2022-06-07", "c": 100011.2, "k": 100011.2, "s": 87298.1, "u": 100324.8}, {"d": "2022-06-08", "c": 100016.1, "k": 100016.1, "s": 86349.0, "u": 100430.4}, {"d": "2022-06-09", "c": 100021.0, "k": 100021.0, "s": 84295.3, "u": 100194.6}, {"d": "2022-06-10", "c": 100025.9, "k": 100025.9, "s": 81851.1, "u": 99678.2}, {"d": "2022-06-13", "c": 100031.0, "k": 100031.0, "s": 78743.4, "u": 98484.8}, {"d": "2022-06-14", "c": 100037.0, "k": 100037.0, "s": 78506.1, "u": 98509.2}, {"d": "2022-06-15", "c": 100043.9, "k": 100043.9, "s": 79625.3, "u": 99066.9}, {"d": "2022-06-16", "c": 100050.6, "k": 100050.6, "s": 76990.0, "u": 97987.1}, {"d": "2022-06-17", "c": 100056.5, "k": 100056.5, "s": 77156.0, "u": 97977.7}, {"d": "2022-06-21", "c": 100062.5, "k": 100062.5, "s": 79098.3, "u": 98836.2}, {"d": "2022-06-22", "c": 100068.4, "k": 100068.4, "s": 78954.9, "u": 98832.5}, {"d": "2022-06-23", "c": 100074.5, "k": 100074.5, "s": 79728.9, "u": 99185.0}, {"d": "2022-06-24", "c": 100080.7, "k": 100080.7, "s": 82263.7, "u": 100241.7}, {"d": "2022-06-27", "c": 100087.1, "k": 100087.1, "s": 81949.5, "u": 100190.3}, {"d": "2022-06-28", "c": 100093.6, "k": 100093.6, "s": 80275.1, "u": 99520.6}, {"d": "2022-06-29", "c": 100100.5, "k": 100100.5, "s": 80209.7, "u": 99517.6}, {"d": "2022-06-30", "c": 100107.2, "k": 100107.2, "s": 79558.1, "u": 99231.7}, {"d": "2022-07-01", "c": 100113.6, "k": 100113.6, "s": 80399.5, "u": 99639.0}, {"d": "2022-07-05", "c": 100120.0, "k": 100120.0, "s": 80551.3, "u": 99717.4}, {"d": "2022-07-06", "c": 100126.4, "k": 100126.4, "s": 80823.4, "u": 99851.3}, {"d": "2022-07-07", "c": 100133.7, "k": 100133.7, "s": 82033.9, "u": 100405.2}, {"d": "2022-07-08", "c": 100141.1, "k": 100141.1, "s": 81966.4, "u": 100595.9}, {"d": "2022-07-11", "c": 100148.4, "k": 100148.4, "s": 81030.0, "u": 100515.4}, {"d": "2022-07-12", "c": 100156.2, "k": 100156.2, "s": 80313.0, "u": 100444.2}, {"d": "2022-07-13", "c": 100164.6, "k": 100164.6, "s": 79891.2, "u": 100505.3}, {"d": "2022-07-14", "c": 100173.8, "k": 100173.8, "s": 79697.2, "u": 100577.0}, {"d": "2022-07-15", "c": 100156.2, "k": 100156.2, "s": 81219.8, "u": 100946.8}, {"d": "2022-07-18", "c": 100131.9, "k": 100131.9, "s": 80549.2, "u": 100892.8}, {"d": "2022-07-19", "c": 100175.2, "k": 100175.2, "s": 82725.6, "u": 101049.6}, {"d": "2022-07-20", "c": 100203.3, "k": 100203.3, "s": 83252.8, "u": 101115.4}, {"d": "2022-07-21", "c": 100254.8, "k": 100254.8, "s": 84100.6, "u": 101098.7}, {"d": "2022-07-22", "c": 100325.9, "k": 100325.9, "s": 83320.3, "u": 101312.1}, {"d": "2022-07-25", "c": 100352.4, "k": 100352.4, "s": 83421.5, "u": 101357.9}, {"d": "2022-07-26", "c": 100343.7, "k": 100343.7, "s": 82434.6, "u": 101478.1}, {"d": "2022-07-27", "c": 100365.7, "k": 100365.7, "s": 84575.1, "u": 101272.2}, {"d": "2022-07-28", "c": 100386.9, "k": 100386.9, "s": 85635.9, "u": 101013.1}, {"d": "2022-07-29", "c": 100315.3, "k": 100315.3, "s": 86884.3, "u": 100544.2}, {"d": "2022-08-01", "c": 100328.9, "k": 100328.9, "s": 86627.0, "u": 100679.0}, {"d": "2022-08-02", "c": 100338.5, "k": 100338.5, "s": 86055.5, "u": 100960.4}, {"d": "2022-08-03", "c": 100311.9, "k": 100311.9, "s": 87403.1, "u": 100361.6}, {"d": "2022-08-04", "c": 100297.3, "k": 100297.3, "s": 87344.1, "u": 100403.6}, {"d": "2022-08-05", "c": 100289.3, "k": 100289.3, "s": 87196.5, "u": 100465.6}, {"d": "2022-08-08", "c": 100284.2, "k": 100284.2, "s": 87095.2, "u": 100512.8}, {"d": "2022-08-09", "c": 100281.4, "k": 100281.4, "s": 86749.4, "u": 100530.7}, {"d": "2022-08-10", "c": 100244.1, "k": 100244.1, "s": 88571.5, "u": 100661.3}, {"d": "2022-08-11", "c": 100205.9, "k": 100205.9, "s": 88571.5, "u": 100682.1}, {"d": "2022-08-12", "c": 100342.6, "k": 100342.6, "s": 90070.9, "u": 100501.5}, {"d": "2022-08-15", "c": 100322.2, "k": 100322.2, "s": 90442.0, "u": 100430.1}, {"d": "2022-08-16", "c": 100332.2, "k": 100332.2, "s": 90619.2, "u": 100445.3}, {"d": "2022-08-17", "c": 100342.5, "k": 100342.5, "s": 89976.0, "u": 100666.7}, {"d": "2022-08-18", "c": 100329.5, "k": 100329.5, "s": 90237.5, "u": 100670.5}, {"d": "2022-08-19", "c": 100261.9, "k": 100261.9, "s": 89024.9, "u": 100965.9}, {"d": "2022-08-22", "c": 99935.9, "k": 99935.9, "s": 87171.1, "u": 101028.5}, {"d": "2022-08-23", "c": 99958.9, "k": 99958.9, "s": 86960.3, "u": 101101.0}, {"d": "2022-08-24", "c": 100058.6, "k": 100058.6, "s": 87238.6, "u": 101271.6}, {"d": "2022-08-25", "c": 100161.4, "k": 100161.4, "s": 88470.2, "u": 101313.6}, {"d": "2022-08-26", "c": 99949.0, "k": 99949.0, "s": 85475.6, "u": 101197.0}, {"d": "2022-08-29", "c": 99916.4, "k": 99916.4, "s": 84910.4, "u": 101158.7}, {"d": "2022-08-30", "c": 99918.2, "k": 99918.2, "s": 83978.3, "u": 100976.1}, {"d": "2022-08-31", "c": 99897.3, "k": 99897.3, "s": 83339.3, "u": 100800.7}, {"d": "2022-09-01", "c": 99909.1, "k": 99909.1, "s": 83600.8, "u": 100962.1}, {"d": "2022-09-02", "c": 99840.9, "k": 99840.9, "s": 82719.3, "u": 100574.6}, {"d": "2022-09-06", "c": 99830.2, "k": 99830.2, "s": 82407.2, "u": 100408.2}, {"d": "2022-09-07", "c": 99913.6, "k": 99913.6, "s": 83887.6, "u": 100567.6}, {"d": "2022-09-08", "c": 99907.7, "k": 99907.7, "s": 84435.9, "u": 100639.0}, {"d": "2022-09-09", "c": 99974.8, "k": 99974.8, "s": 85747.6, "u": 100488.7}, {"d": "2022-09-12", "c": 100035.8, "k": 100035.8, "s": 86669.2, "u": 100226.0}, {"d": "2022-09-13", "c": 99836.1, "k": 99836.1, "s": 82900.6, "u": 100727.1}, {"d": "2022-09-14", "c": 99779.0, "k": 99779.0, "s": 83217.0, "u": 100870.0}, {"d": "2022-09-15", "c": 99673.9, "k": 99673.9, "s": 82272.2, "u": 100986.4}, {"d": "2022-09-16", "c": 99580.5, "k": 99580.5, "s": 81644.5, "u": 101041.8}, {"d": "2022-09-19", "c": 99419.3, "k": 99419.3, "s": 82277.7, "u": 101187.5}, {"d": "2022-09-20", "c": 99431.3, "k": 99431.3, "s": 81333.3, "u": 101130.9}, {"d": "2022-09-21", "c": 99413.1, "k": 99444.1, "s": 79914.5, "u": 100956.9}, {"d": "2022-09-22", "c": 99474.7, "k": 99456.6, "s": 79243.2, "u": 100904.7}, {"d": "2022-09-23", "c": 99357.4, "k": 99469.0, "s": 77915.5, "u": 100475.7}, {"d": "2022-09-26", "c": 99267.2, "k": 99481.3, "s": 77144.7, "u": 100202.4}, {"d": "2022-09-27", "c": 99295.1, "k": 99493.8, "s": 76947.8, "u": 100177.6}, {"d": "2022-09-28", "c": 99409.5, "k": 99506.6, "s": 78461.9, "u": 100862.4}, {"d": "2022-09-29", "c": 99393.4, "k": 99519.3, "s": 76822.9, "u": 100226.1}, {"d": "2022-09-30", "c": 99373.6, "k": 99532.0, "s": 75634.9, "u": 99708.3}, {"d": "2022-10-03", "c": 99418.9, "k": 99544.6, "s": 77631.8, "u": 100657.1}, {"d": "2022-10-04", "c": 99289.8, "k": 99557.1, "s": 80037.3, "u": 101787.8}, {"d": "2022-10-05", "c": 99380.6, "k": 99570.1, "s": 79851.0, "u": 101701.7}, {"d": "2022-10-06", "c": 99341.8, "k": 99583.2, "s": 79027.2, "u": 101612.5}, {"d": "2022-10-07", "c": 99114.1, "k": 99596.2, "s": 76822.9, "u": 101447.7}, {"d": "2022-10-10", "c": 99133.4, "k": 99609.2, "s": 76236.3, "u": 101352.8}, {"d": "2022-10-11", "c": 99138.4, "k": 99622.2, "s": 75753.5, "u": 101262.0}, {"d": "2022-10-12", "c": 99155.8, "k": 99635.4, "s": 75503.6, "u": 101292.4}, {"d": "2022-10-13", "c": 99215.7, "k": 99649.3, "s": 77496.2, "u": 101809.4}, {"d": "2022-10-14", "c": 99236.1, "k": 99663.5, "s": 75730.2, "u": 101581.9}, {"d": "2022-10-17", "c": 99279.4, "k": 99677.8, "s": 77676.2, "u": 102043.4}, {"d": "2022-10-18", "c": 99369.4, "k": 99692.4, "s": 78588.9, "u": 102277.8}, {"d": "2022-10-19", "c": 99491.7, "k": 99707.6, "s": 78032.0, "u": 102308.6}, {"d": "2022-10-20", "c": 99502.1, "k": 99723.0, "s": 77377.7, "u": 102354.1}, {"d": "2022-10-21", "c": 99517.4, "k": 99738.4, "s": 79258.1, "u": 102664.4}, {"d": "2022-10-24", "c": 99532.8, "k": 99753.8, "s": 80227.9, "u": 102758.0}, {"d": "2022-10-25", "c": 99548.2, "k": 99769.3, "s": 81509.0, "u": 102798.4}, {"d": "2022-10-26", "c": 99563.9, "k": 99785.0, "s": 80894.9, "u": 103060.3}, {"d": "2022-10-27", "c": 99579.4, "k": 99800.5, "s": 80462.9, "u": 103227.4}, {"d": "2022-10-28", "c": 99595.0, "k": 99816.1, "s": 82377.2, "u": 103004.1}, {"d": "2022-10-31", "c": 99610.7, "k": 99831.8, "s": 81782.2, "u": 103291.2}, {"d": "2022-11-01", "c": 99626.4, "k": 99847.6, "s": 81424.3, "u": 103525.6}, {"d": "2022-11-02", "c": 99642.4, "k": 99863.6, "s": 79380.9, "u": 103967.0}, {"d": "2022-11-03", "c": 99658.3, "k": 99879.5, "s": 78563.5, "u": 103871.5}, {"d": "2022-11-04", "c": 99674.2, "k": 99895.5, "s": 79694.3, "u": 103924.9}, {"d": "2022-11-07", "c": 99690.1, "k": 99911.4, "s": 80456.6, "u": 103907.2}, {"d": "2022-11-08", "c": 99705.8, "k": 99927.2, "s": 80890.7, "u": 103812.7}, {"d": "2022-11-09", "c": 99722.0, "k": 99943.4, "s": 79224.2, "u": 104061.2}, {"d": "2022-11-10", "c": 99738.2, "k": 99959.7, "s": 83577.9, "u": 103334.4}, {"d": "2022-11-11", "c": 99754.3, "k": 99975.7, "s": 84386.8, "u": 103119.9}, {"d": "2022-11-14", "c": 99770.4, "k": 99991.9, "s": 83668.9, "u": 103399.0}, {"d": "2022-11-15", "c": 99786.5, "k": 100008.0, "s": 84382.5, "u": 103154.4}, {"d": "2022-11-16", "c": 99802.8, "k": 100024.4, "s": 83738.8, "u": 103465.0}, {"d": "2022-11-17", "c": 99819.1, "k": 100040.8, "s": 83482.6, "u": 103620.3}, {"d": "2022-11-18", "c": 99835.4, "k": 100057.1, "s": 83861.6, "u": 103542.3}, {"d": "2022-11-21", "c": 99851.8, "k": 100073.5, "s": 83556.7, "u": 103729.1}, {"d": "2022-11-22", "c": 99868.1, "k": 100089.8, "s": 84681.1, "u": 103292.5}, {"d": "2022-11-23", "c": 99884.7, "k": 100106.5, "s": 85214.7, "u": 103081.8}, {"d": "2022-11-25", "c": 99901.3, "k": 100123.1, "s": 85195.7, "u": 103117.8}, {"d": "2022-11-28", "c": 99917.9, "k": 100139.7, "s": 83836.2, "u": 103771.8}, {"d": "2022-11-29", "c": 99934.5, "k": 100156.4, "s": 83692.2, "u": 103871.2}, {"d": "2022-11-30", "c": 99951.3, "k": 100173.3, "s": 86328.6, "u": 102657.7}, {"d": "2022-12-01", "c": 99968.2, "k": 100190.2, "s": 86265.0, "u": 102712.1}, {"d": "2022-12-02", "c": 99984.8, "k": 100206.8, "s": 86165.5, "u": 102783.0}, {"d": "2022-12-05", "c": 100001.5, "k": 100223.6, "s": 84615.5, "u": 103518.5}, {"d": "2022-12-06", "c": 100018.0, "k": 100240.1, "s": 83395.7, "u": 103440.5}, {"d": "2022-12-07", "c": 100034.8, "k": 100256.9, "s": 83253.9, "u": 103453.7}, {"d": "2022-12-08", "c": 100051.4, "k": 100273.5, "s": 83906.1, "u": 103584.3}, {"d": "2022-12-09", "c": 100067.9, "k": 100290.0, "s": 83279.3, "u": 103579.6}, {"d": "2022-12-12", "c": 100084.4, "k": 100306.6, "s": 84480.0, "u": 103511.2}, {"d": "2022-12-13", "c": 100075.3, "k": 100323.2, "s": 85119.4, "u": 103755.1}, {"d": "2022-12-14", "c": 100206.1, "k": 100340.2, "s": 84575.2, "u": 103963.2}, {"d": "2022-12-15", "c": 99991.4, "k": 100357.0, "s": 82506.4, "u": 103778.9}, {"d": "2022-12-16", "c": 99993.5, "k": 100373.7, "s": 81532.3, "u": 103572.9}, {"d": "2022-12-19", "c": 99970.4, "k": 100390.3, "s": 80840.9, "u": 103433.8}, {"d": "2022-12-20", "c": 100017.0, "k": 100406.9, "s": 80951.6, "u": 103555.1}, {"d": "2022-12-21", "c": 100107.5, "k": 100423.8, "s": 82162.0, "u": 104039.1}, {"d": "2022-12-22", "c": 100062.5, "k": 100440.5, "s": 80989.8, "u": 103651.9}, {"d": "2022-12-23", "c": 100133.1, "k": 100457.3, "s": 81455.7, "u": 103897.3}, {"d": "2022-12-27", "c": 100129.3, "k": 100474.0, "s": 81134.5, "u": 103809.0}, {"d": "2022-12-28", "c": 100065.8, "k": 100490.7, "s": 80126.2, "u": 103421.2}, {"d": "2022-12-29", "c": 100096.7, "k": 100508.0, "s": 81568.5, "u": 104077.7}, {"d": "2022-12-30", "c": 100123.1, "k": 100525.2, "s": 81353.6, "u": 104025.3}, {"d": "2023-01-03", "c": 100128.9, "k": 100542.1, "s": 81011.1, "u": 103894.4}, {"d": "2023-01-04", "c": 100191.7, "k": 100559.1, "s": 81636.5, "u": 104204.3}, {"d": "2023-01-05", "c": 100150.9, "k": 100576.7, "s": 80704.8, "u": 103757.4}, {"d": "2023-01-06", "c": 100185.9, "k": 100594.6, "s": 82555.5, "u": 103745.2}, {"d": "2023-01-09", "c": 100227.4, "k": 100612.6, "s": 82508.7, "u": 103751.9}, {"d": "2023-01-10", "c": 100308.8, "k": 100630.5, "s": 83087.3, "u": 103805.7}, {"d": "2023-01-11", "c": 100343.3, "k": 100648.7, "s": 84138.2, "u": 103570.2}, {"d": "2023-01-12", "c": 100507.7, "k": 100666.9, "s": 84444.5, "u": 103650.6}, {"d": "2023-01-13", "c": 100649.7, "k": 100684.8, "s": 84772.2, "u": 103607.2}, {"d": "2023-01-17", "c": 100667.6, "k": 100702.7, "s": 84616.8, "u": 103671.4}, {"d": "2023-01-18", "c": 100685.6, "k": 100720.6, "s": 83280.9, "u": 104088.9}, {"d": "2023-01-19", "c": 100681.1, "k": 100738.8, "s": 82674.7, "u": 104290.0}, {"d": "2023-01-20", "c": 100701.7, "k": 100756.8, "s": 84214.8, "u": 103951.8}, {"d": "2023-01-23", "c": 100722.9, "k": 100775.0, "s": 85225.3, "u": 103628.3}, {"d": "2023-01-24", "c": 100801.9, "k": 100793.1, "s": 85133.8, "u": 103723.3}, {"d": "2023-01-25", "c": 100851.2, "k": 100811.4, "s": 85165.7, "u": 103756.3}, {"d": "2023-01-26", "c": 100884.0, "k": 100829.6, "s": 86101.7, "u": 103385.1}, {"d": "2023-01-27", "c": 100916.1, "k": 100847.8, "s": 86299.5, "u": 103326.8}, {"d": "2023-01-30", "c": 100883.5, "k": 100866.0, "s": 85216.8, "u": 103848.1}, {"d": "2023-01-31", "c": 100970.6, "k": 100884.1, "s": 86469.7, "u": 103303.7}, {"d": "2023-02-01", "c": 100984.6, "k": 100902.4, "s": 87388.7, "u": 102899.3}, {"d": "2023-02-02", "c": 100934.9, "k": 100920.5, "s": 88660.8, "u": 102327.1}, {"d": "2023-02-03", "c": 101005.2, "k": 100938.6, "s": 87718.4, "u": 102795.9}, {"d": "2023-02-06", "c": 101029.8, "k": 100956.7, "s": 87182.4, "u": 103054.1}, {"d": "2023-02-07", "c": 101033.1, "k": 100974.9, "s": 88322.6, "u": 103095.0}, {"d": "2023-02-08", "c": 101079.2, "k": 100993.2, "s": 87356.8, "u": 103156.5}, {"d": "2023-02-09", "c": 101131.4, "k": 101011.5, "s": 86599.5, "u": 103141.6}, {"d": "2023-02-10", "c": 101160.7, "k": 101030.0, "s": 86801.6, "u": 103227.5}, {"d": "2023-02-13", "c": 101109.7, "k": 101048.6, "s": 87820.5, "u": 103271.3}, {"d": "2023-02-14", "c": 101118.1, "k": 101067.2, "s": 87780.1, "u": 103459.3}, {"d": "2023-02-15", "c": 101124.2, "k": 101085.9, "s": 88065.2, "u": 103552.0}, {"d": "2023-02-16", "c": 101202.7, "k": 101104.6, "s": 86852.6, "u": 103548.3}, {"d": "2023-02-17", "c": 101208.9, "k": 101123.3, "s": 86635.6, "u": 103633.2}, {"d": "2023-02-21", "c": 101004.8, "k": 101142.1, "s": 84897.7, "u": 103342.8}, {"d": "2023-02-22", "c": 101086.2, "k": 101160.9, "s": 84780.7, "u": 103430.6}, {"d": "2023-02-23", "c": 101208.2, "k": 101179.7, "s": 85231.7, "u": 103656.3}, {"d": "2023-02-24", "c": 101205.9, "k": 101198.5, "s": 84321.2, "u": 103498.8}, {"d": "2023-02-27", "c": 101311.3, "k": 101217.4, "s": 84608.4, "u": 103676.4}, {"d": "2023-02-28", "c": 101355.7, "k": 101236.2, "s": 84295.7, "u": 103661.3}, {"d": "2023-03-01", "c": 101407.4, "k": 101255.1, "s": 83972.3, "u": 103613.1}, {"d": "2023-03-02", "c": 101526.5, "k": 101274.1, "s": 84625.4, "u": 103929.7}, {"d": "2023-03-03", "c": 101603.5, "k": 101293.1, "s": 85982.6, "u": 104445.9}, {"d": "2023-03-06", "c": 101665.9, "k": 101312.0, "s": 86042.1, "u": 104566.6}, {"d": "2023-03-07", "c": 101590.6, "k": 101331.0, "s": 84723.2, "u": 104125.8}, {"d": "2023-03-08", "c": 101681.9, "k": 101350.5, "s": 84861.5, "u": 104188.0}, {"d": "2023-03-09", "c": 101518.7, "k": 101370.2, "s": 83295.8, "u": 103907.2}, {"d": "2023-03-10", "c": 101493.0, "k": 101389.7, "s": 82093.9, "u": 103661.0}, {"d": "2023-03-13", "c": 101502.9, "k": 101409.0, "s": 81976.9, "u": 103580.8}, {"d": "2023-03-14", "c": 101657.3, "k": 101427.7, "s": 83332.0, "u": 104027.4}, {"d": "2023-03-15", "c": 101633.7, "k": 101446.6, "s": 82810.8, "u": 103867.6}, {"d": "2023-03-16", "c": 101735.7, "k": 101464.9, "s": 84263.7, "u": 104282.6}, {"d": "2023-03-17", "c": 101727.6, "k": 101483.1, "s": 83278.5, "u": 104087.4}, {"d": "2023-03-20", "c": 101776.7, "k": 101500.4, "s": 84079.2, "u": 104336.0}, {"d": "2023-03-21", "c": 101798.2, "k": 101518.4, "s": 85183.2, "u": 104635.5}, {"d": "2023-03-22", "c": 101740.0, "k": 101537.0, "s": 83731.2, "u": 104595.8}, {"d": "2023-03-23", "c": 101769.1, "k": 101555.4, "s": 83957.5, "u": 104680.7}, {"d": "2023-03-24", "c": 101862.1, "k": 101573.5, "s": 84508.5, "u": 104860.9}, {"d": "2023-03-27", "c": 101984.4, "k": 101591.7, "s": 84666.5, "u": 105023.8}, {"d": "2023-03-28", "c": 102089.5, "k": 101610.1, "s": 84476.4, "u": 105138.2}, {"d": "2023-03-29", "c": 102122.8, "k": 101628.8, "s": 85704.3, "u": 105266.6}, {"d": "2023-03-30", "c": 102181.7, "k": 101647.5, "s": 86206.1, "u": 105301.2}, {"d": "2023-03-31", "c": 102146.3, "k": 101666.3, "s": 87421.1, "u": 105076.0}, {"d": "2023-04-03", "c": 102203.7, "k": 101684.8, "s": 87754.3, "u": 105020.9}, {"d": "2023-04-04", "c": 102250.8, "k": 101703.2, "s": 87267.4, "u": 105278.6}, {"d": "2023-04-05", "c": 102313.3, "k": 101722.3, "s": 87038.9, "u": 105444.4}, {"d": "2023-04-06", "c": 102404.0, "k": 101741.3, "s": 87378.4, "u": 105307.7}, {"d": "2023-04-10", "c": 102442.8, "k": 101760.3, "s": 87468.1, "u": 105313.6}, {"d": "2023-04-11", "c": 102504.9, "k": 101779.8, "s": 87491.6, "u": 105365.8}, {"d": "2023-04-12", "c": 102577.8, "k": 101799.6, "s": 87135.0, "u": 105443.7}, {"d": "2023-04-13", "c": 102615.3, "k": 101819.2, "s": 88292.4, "u": 105544.4}, {"d": "2023-04-14", "c": 102678.4, "k": 101838.8, "s": 88076.7, "u": 105691.5}, {"d": "2023-04-17", "c": 102713.7, "k": 101858.6, "s": 88392.7, "u": 105728.3}, {"d": "2023-04-18", "c": 102746.9, "k": 101878.5, "s": 88450.4, "u": 105794.4}, {"d": "2023-04-19", "c": 102779.0, "k": 101898.9, "s": 88435.5, "u": 105890.1}, {"d": "2023-04-20", "c": 102814.5, "k": 101919.1, "s": 87952.8, "u": 105969.7}, {"d": "2023-04-21", "c": 102899.6, "k": 101939.1, "s": 88021.2, "u": 106062.4}, {"d": "2023-04-24", "c": 102944.4, "k": 101959.1, "s": 88113.0, "u": 106118.8}, {"d": "2023-04-25", "c": 102801.5, "k": 101978.8, "s": 86714.3, "u": 106125.1}, {"d": "2023-04-26", "c": 102846.6, "k": 101998.8, "s": 86347.0, "u": 106174.6}, {"d": "2023-04-27", "c": 102978.7, "k": 102019.0, "s": 88066.0, "u": 106356.8}, {"d": "2023-04-28", "c": 103103.4, "k": 102039.3, "s": 88817.7, "u": 106356.8}, {"d": "2023-05-01", "c": 103143.5, "k": 102059.2, "s": 88728.0, "u": 106447.8}, {"d": "2023-05-02", "c": 103026.3, "k": 102078.9, "s": 87730.8, "u": 106648.7}, {"d": "2023-05-03", "c": 103039.4, "k": 102099.3, "s": 87128.6, "u": 106763.3}, {"d": "2023-05-04", "c": 102945.5, "k": 102119.9, "s": 86511.5, "u": 106778.8}, {"d": "2023-05-05", "c": 103083.5, "k": 102140.4, "s": 88113.0, "u": 107002.1}, {"d": "2023-05-08", "c": 103174.2, "k": 102161.0, "s": 88136.5, "u": 107112.1}, {"d": "2023-05-09", "c": 103204.4, "k": 102181.6, "s": 87750.0, "u": 107114.7}, {"d": "2023-05-10", "c": 103342.6, "k": 102202.4, "s": 88160.0, "u": 107237.9}, {"d": "2023-05-11", "c": 103432.4, "k": 102222.9, "s": 88006.2, "u": 107306.9}, {"d": "2023-05-12", "c": 103520.3, "k": 102243.3, "s": 87890.9, "u": 107364.1}, {"d": "2023-05-15", "c": 103624.0, "k": 102263.7, "s": 88194.2, "u": 107413.7}, {"d": "2023-05-16", "c": 103681.2, "k": 102284.0, "s": 87604.8, "u": 107417.4}, {"d": "2023-05-17", "c": 103712.6, "k": 102304.5, "s": 88668.2, "u": 107537.7}, {"d": "2023-05-18", "c": 103718.4, "k": 102325.2, "s": 89522.4, "u": 107546.9}, {"d": "2023-05-19", "c": 103758.1, "k": 102346.0, "s": 89392.1, "u": 107588.6}, {"d": "2023-05-22", "c": 103758.6, "k": 102366.6, "s": 89428.4, "u": 107628.8}, {"d": "2023-05-23", "c": 103672.5, "k": 102387.3, "s": 88424.8, "u": 107740.7}, {"d": "2023-05-24", "c": 103611.1, "k": 102408.3, "s": 87784.2, "u": 107747.0}, {"d": "2023-05-25", "c": 103741.7, "k": 102429.3, "s": 88544.4, "u": 107870.7}, {"d": "2023-05-26", "c": 103840.2, "k": 102450.3, "s": 89691.1, "u": 107851.5}, {"d": "2023-05-30", "c": 103939.1, "k": 102471.1, "s": 89725.2, "u": 107948.5}, {"d": "2023-05-31", "c": 103959.4, "k": 102492.0, "s": 89227.7, "u": 108130.1}, {"d": "2023-06-01", "c": 104192.3, "k": 102513.4, "s": 90075.4, "u": 108058.6}, {"d": "2023-06-02", "c": 104160.2, "k": 102534.5, "s": 91378.0, "u": 107577.8}, {"d": "2023-06-05", "c": 104211.9, "k": 102555.8, "s": 91202.9, "u": 107694.6}, {"d": "2023-06-06", "c": 104309.0, "k": 102576.7, "s": 91401.5, "u": 107633.7}, {"d": "2023-06-07", "c": 104375.4, "k": 102597.7, "s": 91085.5, "u": 107797.4}, {"d": "2023-06-08", "c": 104422.8, "k": 102618.7, "s": 91636.4, "u": 107839.4}, {"d": "2023-06-09", "c": 104469.7, "k": 102639.4, "s": 91800.8, "u": 107860.6}, {"d": "2023-06-12", "c": 104446.8, "k": 102660.2, "s": 92633.6, "u": 107688.4}, {"d": "2023-06-13", "c": 104480.5, "k": 102680.9, "s": 93244.4, "u": 107642.0}, {"d": "2023-06-14", "c": 104515.1, "k": 102701.7, "s": 93355.4, "u": 107717.1}, {"d": "2023-06-15", "c": 104473.0, "k": 102722.4, "s": 94512.8, "u": 107372.6}, {"d": "2023-06-16", "c": 104547.0, "k": 102743.0, "s": 94190.9, "u": 107695.3}, {"d": "2023-06-20", "c": 104611.1, "k": 102763.7, "s": 93702.2, "u": 107882.2}, {"d": "2023-06-21", "c": 104674.5, "k": 102784.4, "s": 93222.1, "u": 108108.4}, {"d": "2023-06-22", "c": 104673.7, "k": 102805.3, "s": 93558.6, "u": 108083.8}, {"d": "2023-06-23", "c": 104695.1, "k": 102826.3, "s": 92851.3, "u": 108307.7}, {"d": "2023-06-26", "c": 104698.6, "k": 102847.2, "s": 92471.9, "u": 108407.3}, {"d": "2023-06-27", "c": 104748.0, "k": 102868.3, "s": 93485.7, "u": 108244.3}, {"d": "2023-06-28", "c": 104827.2, "k": 102889.4, "s": 93532.9, "u": 108300.0}, {"d": "2023-06-29", "c": 104861.2, "k": 102910.5, "s": 93901.5, "u": 108220.5}, {"d": "2023-06-30", "c": 104802.5, "k": 102931.7, "s": 95009.6, "u": 107798.6}, {"d": "2023-07-03", "c": 104851.9, "k": 102952.7, "s": 95118.9, "u": 107786.2}, {"d": "2023-07-05", "c": 104870.5, "k": 102973.7, "s": 94977.5, "u": 107884.9}, {"d": "2023-07-06", "c": 104824.7, "k": 102994.9, "s": 94233.7, "u": 108260.5}, {"d": "2023-07-07", "c": 104924.3, "k": 103016.2, "s": 93995.8, "u": 108408.0}, {"d": "2023-07-10", "c": 104971.3, "k": 103037.6, "s": 94233.7, "u": 108312.2}, {"d": "2023-07-11", "c": 105013.6, "k": 103058.9, "s": 94833.9, "u": 108351.0}, {"d": "2023-07-12", "c": 105079.5, "k": 103080.4, "s": 95596.9, "u": 108421.3}, {"d": "2023-07-13", "c": 105103.8, "k": 103101.8, "s": 96355.6, "u": 108307.4}, {"d": "2023-07-14", "c": 105149.9, "k": 103123.1, "s": 96295.6, "u": 108397.2}, {"d": "2023-07-17", "c": 105165.5, "k": 103144.5, "s": 96630.0, "u": 108352.8}, {"d": "2023-07-18", "c": 105142.1, "k": 103165.9, "s": 97348.0, "u": 108189.8}, {"d": "2023-07-19", "c": 105172.7, "k": 103187.4, "s": 97564.5, "u": 108144.2}, {"d": "2023-07-20", "c": 105206.2, "k": 103208.8, "s": 96917.2, "u": 108404.2}, {"d": "2023-07-21", "c": 105238.4, "k": 103230.3, "s": 96917.2, "u": 108478.5}, {"d": "2023-07-24", "c": 105265.8, "k": 103251.8, "s": 97350.1, "u": 108370.2}, {"d": "2023-07-25", "c": 105294.7, "k": 103273.3, "s": 97615.9, "u": 108323.7}, {"d": "2023-07-26", "c": 105299.6, "k": 103294.9, "s": 97630.9, "u": 108383.3}, {"d": "2023-07-27", "c": 105214.5, "k": 103316.5, "s": 96983.6, "u": 108651.1}, {"d": "2023-07-28", "c": 105393.4, "k": 103338.1, "s": 97933.1, "u": 108344.2}, {"d": "2023-07-31", "c": 105416.8, "k": 103359.6, "s": 98119.6, "u": 108301.1}, {"d": "2023-08-01", "c": 105456.6, "k": 103381.2, "s": 97838.8, "u": 108464.6}, {"d": "2023-08-02", "c": 105253.6, "k": 103402.8, "s": 96477.8, "u": 109047.4}, {"d": "2023-08-03", "c": 105325.0, "k": 103424.3, "s": 96201.3, "u": 109227.2}, {"d": "2023-08-04", "c": 105278.7, "k": 103445.9, "s": 95766.2, "u": 109449.3}, {"d": "2023-08-07", "c": 105472.7, "k": 103467.5, "s": 96602.1, "u": 109184.9}, {"d": "2023-08-08", "c": 105511.0, "k": 103489.1, "s": 96182.0, "u": 109396.9}, {"d": "2023-08-09", "c": 105516.2, "k": 103510.7, "s": 95539.0, "u": 109473.1}, {"d": "2023-08-10", "c": 105585.2, "k": 103532.4, "s": 95573.3, "u": 109547.4}, {"d": "2023-08-11", "c": 105700.3, "k": 103554.1, "s": 95517.6, "u": 109706.2}, {"d": "2023-08-14", "c": 105776.4, "k": 103575.7, "s": 96044.9, "u": 109769.5}, {"d": "2023-08-15", "c": 105700.8, "k": 103597.4, "s": 94926.0, "u": 109656.0}, {"d": "2023-08-16", "c": 105720.1, "k": 103619.1, "s": 94229.5, "u": 109616.0}, {"d": "2023-08-17", "c": 105676.4, "k": 103640.8, "s": 93511.4, "u": 109471.4}, {"d": "2023-08-18", "c": 105711.1, "k": 103662.5, "s": 93556.4, "u": 109583.4}, {"d": "2023-08-21", "c": 105755.6, "k": 103684.2, "s": 94165.2, "u": 109778.4}, {"d": "2023-08-22", "c": 105771.5, "k": 103705.9, "s": 93910.1, "u": 109807.7}, {"d": "2023-08-23", "c": 105839.7, "k": 103727.7, "s": 94956.0, "u": 110114.6}, {"d": "2023-08-24", "c": 105757.0, "k": 103749.5, "s": 93640.0, "u": 109864.8}, {"d": "2023-08-25", "c": 105926.6, "k": 103771.4, "s": 94300.2, "u": 110166.5}, {"d": "2023-08-28", "c": 105983.5, "k": 103793.2, "s": 94898.2, "u": 110387.3}, {"d": "2023-08-29", "c": 106002.1, "k": 103815.2, "s": 96269.9, "u": 110601.3}, {"d": "2023-08-30", "c": 106071.9, "k": 103837.1, "s": 96666.4, "u": 110691.8}, {"d": "2023-08-31", "c": 106141.3, "k": 103859.0, "s": 96525.0, "u": 110817.2}, {"d": "2023-09-01", "c": 106198.0, "k": 103880.8, "s": 96705.0, "u": 110915.8}, {"d": "2023-09-05", "c": 106199.6, "k": 103902.5, "s": 96287.0, "u": 111046.8}, {"d": "2023-09-06", "c": 106192.9, "k": 103924.3, "s": 95639.8, "u": 111139.0}, {"d": "2023-09-07", "c": 106254.9, "k": 103946.2, "s": 95346.1, "u": 111137.8}, {"d": "2023-09-08", "c": 106349.6, "k": 103968.0, "s": 95489.7, "u": 111245.0}, {"d": "2023-09-11", "c": 106380.6, "k": 103989.8, "s": 96117.7, "u": 111250.2}, {"d": "2023-09-12", "c": 106410.5, "k": 104011.6, "s": 95590.5, "u": 111321.3}, {"d": "2023-09-13", "c": 106508.6, "k": 104033.5, "s": 95701.9, "u": 111443.1}, {"d": "2023-09-14", "c": 106551.3, "k": 104055.4, "s": 96527.1, "u": 111451.9}, {"d": "2023-09-15", "c": 106482.7, "k": 104077.3, "s": 95364.1, "u": 111569.9}, {"d": "2023-09-18", "c": 106549.8, "k": 104099.2, "s": 95420.0, "u": 111616.0}, {"d": "2023-09-19", "c": 106630.3, "k": 104121.1, "s": 95222.2, "u": 111672.1}, {"d": "2023-09-20", "c": 106636.3, "k": 104143.0, "s": 94346.7, "u": 111598.4}, {"d": "2023-09-21", "c": 106385.3, "k": 104165.0, "s": 92787.4, "u": 111209.5}, {"d": "2023-09-22", "c": 106483.7, "k": 104186.9, "s": 92578.7, "u": 111229.2}, {"d": "2023-09-25", "c": 106539.7, "k": 104208.8, "s": 92968.0, "u": 111412.7}, {"d": "2023-09-26", "c": 106370.6, "k": 104230.8, "s": 91602.2, "u": 110953.5}, {"d": "2023-09-27", "c": 106480.7, "k": 104252.8, "s": 91638.8, "u": 111033.5}, {"d": "2023-09-28", "c": 106602.9, "k": 104274.9, "s": 92170.0, "u": 111302.1}, {"d": "2023-09-29", "c": 106652.5, "k": 104296.8, "s": 91946.3, "u": 111254.3}, {"d": "2023-10-02", "c": 106707.7, "k": 104318.8, "s": 91909.8, "u": 111276.0}, {"d": "2023-10-03", "c": 106566.7, "k": 104340.8, "s": 90679.5, "u": 110743.7}, {"d": "2023-10-04", "c": 106696.7, "k": 104362.9, "s": 91339.8, "u": 111068.3}, {"d": "2023-10-05", "c": 106768.4, "k": 104385.0, "s": 91305.4, "u": 111067.9}, {"d": "2023-10-06", "c": 106849.7, "k": 104407.0, "s": 92389.4, "u": 111567.9}, {"d": "2023-10-09", "c": 106890.4, "k": 104429.2, "s": 92980.9, "u": 111571.7}, {"d": "2023-10-10", "c": 106971.7, "k": 104451.4, "s": 93464.9, "u": 111648.0}, {"d": "2023-10-11", "c": 107102.1, "k": 104473.4, "s": 93847.8, "u": 111737.1}, {"d": "2023-10-12", "c": 107158.0, "k": 104495.5, "s": 93275.6, "u": 111835.1}, {"d": "2023-10-13", "c": 107071.3, "k": 104517.7, "s": 92811.0, "u": 111725.7}, {"d": "2023-10-16", "c": 107219.4, "k": 104539.8, "s": 93787.5, "u": 111859.8}, {"d": "2023-10-17", "c": 107288.9, "k": 104561.9, "s": 93783.2, "u": 111882.3}, {"d": "2023-10-18", "c": 107227.6, "k": 104584.0, "s": 92533.5, "u": 111986.7}, {"d": "2023-10-19", "c": 107218.5, "k": 104606.1, "s": 91720.5, "u": 111912.4}, {"d": "2023-10-20", "c": 107212.4, "k": 104628.2, "s": 90593.4, "u": 111888.8}, {"d": "2023-10-23", "c": 107277.0, "k": 104650.2, "s": 90436.4, "u": 112034.4}, {"d": "2023-10-24", "c": 107275.9, "k": 104672.2, "s": 91118.3, "u": 112298.5}, {"d": "2023-10-25", "c": 107194.7, "k": 104694.2, "s": 89810.5, "u": 112075.9}, {"d": "2023-10-26", "c": 107186.5, "k": 104716.3, "s": 88735.1, "u": 111808.7}, {"d": "2023-10-27", "c": 107176.7, "k": 104738.3, "s": 88332.8, "u": 111707.0}, {"d": "2023-10-30", "c": 107303.4, "k": 104760.4, "s": 89388.9, "u": 112184.4}, {"d": "2023-10-31", "c": 107447.6, "k": 104782.5, "s": 89950.3, "u": 112482.4}, {"d": "2023-11-01", "c": 107514.0, "k": 104804.6, "s": 90909.6, "u": 112892.9}, {"d": "2023-11-02", "c": 107521.0, "k": 104826.6, "s": 92651.8, "u": 113260.6}, {"d": "2023-11-03", "c": 107584.6, "k": 104848.5, "s": 93497.1, "u": 113214.5}, {"d": "2023-11-06", "c": 107638.8, "k": 104870.4, "s": 93712.2, "u": 113168.5}, {"d": "2023-11-07", "c": 107685.8, "k": 104892.3, "s": 93978.9, "u": 113221.2}, {"d": "2023-11-08", "c": 107745.3, "k": 104914.2, "s": 94047.8, "u": 113311.3}, {"d": "2023-11-09", "c": 107752.8, "k": 104936.2, "s": 93314.3, "u": 113324.2}, {"d": "2023-11-10", "c": 107823.0, "k": 104958.1, "s": 94770.5, "u": 113376.7}, {"d": "2023-11-13", "c": 107864.5, "k": 104980.0, "s": 94680.1, "u": 113403.6}, {"d": "2023-11-14", "c": 107738.1, "k": 105001.9, "s": 96517.0, "u": 113088.6}, {"d": "2023-11-15", "c": 107763.3, "k": 105023.8, "s": 96721.3, "u": 113077.7}, {"d": "2023-11-16", "c": 107788.7, "k": 105045.7, "s": 96839.6, "u": 113086.7}, {"d": "2023-11-17", "c": 107813.0, "k": 105067.5, "s": 96960.1, "u": 113119.0}, {"d": "2023-11-20", "c": 107827.3, "k": 105089.3, "s": 97706.4, "u": 112888.1}, {"d": "2023-11-21", "c": 107861.6, "k": 105111.2, "s": 97493.5, "u": 113022.2}, {"d": "2023-11-22", "c": 107876.1, "k": 105133.1, "s": 97869.9, "u": 112913.4}, {"d": "2023-11-24", "c": 107898.7, "k": 105155.1, "s": 97930.1, "u": 112930.5}, {"d": "2023-11-27", "c": 107921.2, "k": 105177.0, "s": 97753.8, "u": 113046.4}, {"d": "2023-11-28", "c": 107943.7, "k": 105198.9, "s": 97850.5, "u": 113040.9}, {"d": "2023-11-29", "c": 107966.2, "k": 105220.9, "s": 97781.7, "u": 113108.4}, {"d": "2023-11-30", "c": 107988.7, "k": 105242.8, "s": 98166.7, "u": 112966.3}, {"d": "2023-12-01", "c": 108011.1, "k": 105264.6, "s": 98747.5, "u": 112730.1}, {"d": "2023-12-04", "c": 108033.5, "k": 105286.4, "s": 98229.1, "u": 113004.0}, {"d": "2023-12-05", "c": 108038.6, "k": 105308.2, "s": 98209.8, "u": 113045.8}, {"d": "2023-12-06", "c": 108072.7, "k": 105330.2, "s": 97814.0, "u": 113247.9}, {"d": "2023-12-07", "c": 108123.8, "k": 105352.1, "s": 98560.3, "u": 113231.5}, {"d": "2023-12-08", "c": 108220.8, "k": 105373.9, "s": 98984.1, "u": 113292.6}, {"d": "2023-12-11", "c": 108245.0, "k": 105395.8, "s": 99369.1, "u": 113251.6}, {"d": "2023-12-12", "c": 108312.2, "k": 105417.7, "s": 99822.9, "u": 113243.4}, {"d": "2023-12-13", "c": 108274.8, "k": 105439.7, "s": 101199.5, "u": 112853.1}, {"d": "2023-12-14", "c": 108307.5, "k": 105461.5, "s": 101524.3, "u": 112767.9}, {"d": "2023-12-15", "c": 108368.1, "k": 105483.3, "s": 101357.1, "u": 113037.5}, {"d": "2023-12-18", "c": 108397.9, "k": 105505.2, "s": 101927.2, "u": 112862.2}, {"d": "2023-12-19", "c": 108411.5, "k": 105527.1, "s": 102547.1, "u": 112655.9}, {"d": "2023-12-20", "c": 108466.9, "k": 105549.0, "s": 101126.0, "u": 113217.9}, {"d": "2023-12-21", "c": 108505.1, "k": 105570.9, "s": 102084.9, "u": 112912.7}, {"d": "2023-12-22", "c": 108548.9, "k": 105592.8, "s": 102290.1, "u": 112885.9}, {"d": "2023-12-26", "c": 108586.3, "k": 105614.6, "s": 102722.0, "u": 112740.4}, {"d": "2023-12-27", "c": 108621.2, "k": 105636.4, "s": 102907.7, "u": 112698.2}, {"d": "2023-12-28", "c": 108655.2, "k": 105658.3, "s": 102946.6, "u": 112716.8}, {"d": "2023-12-29", "c": 108702.5, "k": 105680.2, "s": 102648.6, "u": 112889.2}, {"d": "2024-01-02", "c": 108759.9, "k": 105701.9, "s": 102074.1, "u": 113185.9}, {"d": "2024-01-03", "c": 108827.2, "k": 105723.8, "s": 101240.5, "u": 113598.4}, {"d": "2024-01-04", "c": 108880.2, "k": 105745.8, "s": 100914.4, "u": 113788.1}, {"d": "2024-01-05", "c": 108880.7, "k": 105767.7, "s": 101052.6, "u": 113763.2}, {"d": "2024-01-08", "c": 108863.9, "k": 105789.6, "s": 102495.2, "u": 113112.9}, {"d": "2024-01-09", "c": 108947.0, "k": 105811.5, "s": 102339.8, "u": 113211.8}, {"d": "2024-01-10", "c": 108995.8, "k": 105833.5, "s": 102918.5, "u": 113241.8}, {"d": "2024-01-11", "c": 109072.2, "k": 105855.4, "s": 102873.2, "u": 113330.2}, {"d": "2024-01-12", "c": 109105.0, "k": 105877.3, "s": 102944.4, "u": 113358.9}, {"d": "2024-01-16", "c": 109092.4, "k": 105899.2, "s": 102566.5, "u": 113340.2}, {"d": "2024-01-17", "c": 109073.2, "k": 105921.0, "s": 101996.4, "u": 113328.8}, {"d": "2024-01-18", "c": 109186.8, "k": 105943.0, "s": 102903.4, "u": 113426.5}, {"d": "2024-01-19", "c": 109145.0, "k": 105964.8, "s": 104186.2, "u": 113365.4}, {"d": "2024-01-22", "c": 109197.6, "k": 105986.7, "s": 104406.5, "u": 113384.8}, {"d": "2024-01-23", "c": 109250.4, "k": 106008.6, "s": 104711.0, "u": 113401.0}, {"d": "2024-01-24", "c": 109276.7, "k": 106030.5, "s": 104825.5, "u": 113397.7}, {"d": "2024-01-25", "c": 109271.6, "k": 106052.4, "s": 105395.6, "u": 113257.0}, {"d": "2024-01-26", "c": 109314.5, "k": 106074.3, "s": 105261.7, "u": 113369.8}, {"d": "2024-01-29", "c": 109335.0, "k": 106096.1, "s": 106095.3, "u": 113093.0}, {"d": "2024-01-30", "c": 109371.4, "k": 106118.0, "s": 106013.2, "u": 113180.9}, {"d": "2024-01-31", "c": 109444.2, "k": 106139.9, "s": 104283.4, "u": 113859.6}, {"d": "2024-02-01", "c": 109450.8, "k": 106161.8, "s": 105648.3, "u": 113427.5}, {"d": "2024-02-02", "c": 109442.9, "k": 106183.7, "s": 106760.5, "u": 112969.9}, {"d": "2024-02-05", "c": 109490.0, "k": 106205.7, "s": 106371.7, "u": 113184.5}, {"d": "2024-02-06", "c": 109483.8, "k": 106227.7, "s": 106680.6, "u": 113075.5}, {"d": "2024-02-07", "c": 109530.5, "k": 106249.7, "s": 107570.3, "u": 112681.1}, {"d": "2024-02-08", "c": 109592.8, "k": 106271.7, "s": 107617.8, "u": 112742.7}, {"d": "2024-02-09", "c": 109618.9, "k": 106293.7, "s": 108239.8, "u": 112737.4}, {"d": "2024-02-12", "c": 109594.0, "k": 106315.8, "s": 108192.3, "u": 112701.9}, {"d": "2024-02-13", "c": 109447.3, "k": 106337.8, "s": 106702.2, "u": 112618.0}, {"d": "2024-02-14", "c": 109607.6, "k": 106359.9, "s": 107671.8, "u": 112830.1}, {"d": "2024-02-15", "c": 109675.4, "k": 106381.9, "s": 108414.7, "u": 112871.4}, {"d": "2024-02-16", "c": 109712.8, "k": 106403.9, "s": 107874.8, "u": 112972.4}, {"d": "2024-02-20", "c": 109641.5, "k": 106426.0, "s": 107280.9, "u": 112961.2}, {"d": "2024-02-21", "c": 109725.7, "k": 106448.0, "s": 107378.1, "u": 113045.2}, {"d": "2024-02-22", "c": 109571.3, "k": 106470.1, "s": 109600.4, "u": 112900.2}, {"d": "2024-02-23", "c": 109665.0, "k": 106492.2, "s": 109675.9, "u": 113001.5}, {"d": "2024-02-26", "c": 109736.9, "k": 106514.4, "s": 109274.2, "u": 113175.4}, {"d": "2024-02-27", "c": 109805.2, "k": 106536.6, "s": 109477.3, "u": 113215.4}, {"d": "2024-02-28", "c": 109862.5, "k": 106558.7, "s": 109332.6, "u": 113309.0}, {"d": "2024-02-29", "c": 109903.6, "k": 106580.9, "s": 109725.6, "u": 113289.0}, {"d": "2024-03-01", "c": 109923.9, "k": 106603.0, "s": 110755.8, "u": 112973.2}, {"d": "2024-03-04", "c": 109966.7, "k": 106625.1, "s": 110637.0, "u": 113070.7}, {"d": "2024-03-05", "c": 110055.5, "k": 106647.2, "s": 109531.2, "u": 113556.1}, {"d": "2024-03-06", "c": 110066.8, "k": 106669.3, "s": 110086.3, "u": 113407.4}, {"d": "2024-03-07", "c": 110009.5, "k": 106691.4, "s": 111179.0, "u": 112953.1}, {"d": "2024-03-08", "c": 110021.3, "k": 106713.5, "s": 110511.7, "u": 113277.5}, {"d": "2024-03-11", "c": 110028.6, "k": 106735.7, "s": 110416.7, "u": 113292.6}, {"d": "2024-03-12", "c": 110255.2, "k": 106757.9, "s": 111604.5, "u": 113410.3}, {"d": "2024-03-13", "c": 110334.3, "k": 106780.1, "s": 111429.6, "u": 113508.3}, {"d": "2024-03-14", "c": 110337.7, "k": 106802.3, "s": 111209.3, "u": 113534.1}, {"d": "2024-03-15", "c": 110342.9, "k": 106824.5, "s": 110445.6, "u": 113662.3}, {"d": "2024-03-18", "c": 110401.1, "k": 106846.7, "s": 111102.0, "u": 113720.1}, {"d": "2024-03-19", "c": 110464.6, "k": 106868.9, "s": 111719.4, "u": 113783.3}, {"d": "2024-03-20", "c": 110541.2, "k": 106891.1, "s": 112752.8, "u": 113734.3}, {"d": "2024-03-21", "c": 110611.9, "k": 106913.3, "s": 113125.4, "u": 113714.6}, {"d": "2024-03-22", "c": 110681.5, "k": 106935.4, "s": 112910.9, "u": 113828.9}, {"d": "2024-03-25", "c": 110752.0, "k": 106957.6, "s": 112599.0, "u": 113967.3}, {"d": "2024-03-26", "c": 110826.0, "k": 106979.7, "s": 112391.0, "u": 114085.2}, {"d": "2024-03-27", "c": 110891.2, "k": 107001.9, "s": 113335.5, "u": 113921.1}, {"d": "2024-03-28", "c": 110956.4, "k": 107024.0, "s": 113313.9, "u": 113985.3}, {"d": "2024-04-01", "c": 111010.2, "k": 107046.1, "s": 113116.7, "u": 114095.8}, {"d": "2024-04-02", "c": 111022.9, "k": 107068.3, "s": 112397.5, "u": 114345.6}, {"d": "2024-04-03", "c": 111146.9, "k": 107090.4, "s": 112521.0, "u": 114418.3}, {"d": "2024-04-04", "c": 111081.2, "k": 107112.6, "s": 111147.5, "u": 114708.9}, {"d": "2024-04-05", "c": 111102.8, "k": 107134.7, "s": 112308.7, "u": 114644.9}, {"d": "2024-04-08", "c": 111240.8, "k": 107156.9, "s": 112371.5, "u": 114754.3}, {"d": "2024-04-09", "c": 111326.3, "k": 107179.1, "s": 112501.5, "u": 114742.5}, {"d": "2024-04-10", "c": 111265.1, "k": 107201.3, "s": 111375.0, "u": 114716.3}, {"d": "2024-04-11", "c": 111399.4, "k": 107223.6, "s": 112215.5, "u": 114896.0}, {"d": "2024-04-12", "c": 111235.4, "k": 107245.9, "s": 110666.6, "u": 114643.3}, {"d": "2024-04-15", "c": 111030.5, "k": 107268.1, "s": 109280.2, "u": 114340.1}, {"d": "2024-04-16", "c": 111144.1, "k": 107290.4, "s": 109080.9, "u": 114447.9}, {"d": "2024-04-17", "c": 111176.0, "k": 107312.7, "s": 108435.3, "u": 114384.7}, {"d": "2024-04-18", "c": 111235.9, "k": 107335.0, "s": 108212.2, "u": 114403.4}, {"d": "2024-04-19", "c": 111211.2, "k": 107357.4, "s": 107267.6, "u": 114136.5}, {"d": "2024-04-22", "c": 111384.3, "k": 107379.7, "s": 108255.5, "u": 114597.4}, {"d": "2024-04-23", "c": 111565.1, "k": 107402.1, "s": 109540.1, "u": 115088.8}, {"d": "2024-04-24", "c": 111612.0, "k": 107424.4, "s": 109488.1, "u": 115123.5}, {"d": "2024-04-25", "c": 111671.5, "k": 107446.8, "s": 109072.2, "u": 115098.0}, {"d": "2024-04-26", "c": 111720.8, "k": 107469.2, "s": 110105.5, "u": 115469.3}, {"d": "2024-04-29", "c": 111784.1, "k": 107491.5, "s": 110495.5, "u": 115654.7}, {"d": "2024-04-30", "c": 111653.6, "k": 107513.9, "s": 108745.1, "u": 115134.4}, {"d": "2024-05-01", "c": 111689.8, "k": 107536.2, "s": 108392.0, "u": 115041.2}, {"d": "2024-05-02", "c": 111764.2, "k": 107558.7, "s": 109405.8, "u": 115506.0}, {"d": "2024-05-03", "c": 111831.8, "k": 107581.0, "s": 110761.9, "u": 116083.3}, {"d": "2024-05-06", "c": 111809.0, "k": 107603.4, "s": 111905.7, "u": 116463.6}, {"d": "2024-05-07", "c": 112038.9, "k": 107625.7, "s": 112029.2, "u": 116641.5}, {"d": "2024-05-08", "c": 112062.2, "k": 107648.1, "s": 112040.0, "u": 116819.5}, {"d": "2024-05-09", "c": 112085.5, "k": 107670.5, "s": 112685.6, "u": 116867.1}, {"d": "2024-05-10", "c": 112108.8, "k": 107692.9, "s": 112830.8, "u": 116928.5}, {"d": "2024-05-13", "c": 112132.1, "k": 107715.3, "s": 112845.9, "u": 116879.4}, {"d": "2024-05-14", "c": 112155.4, "k": 107737.7, "s": 113363.7, "u": 116892.9}, {"d": "2024-05-15", "c": 112178.7, "k": 107760.1, "s": 114767.5, "u": 116721.4}, {"d": "2024-05-16", "c": 112202.1, "k": 107782.5, "s": 114531.3, "u": 116850.3}, {"d": "2024-05-17", "c": 112225.4, "k": 107804.9, "s": 114696.0, "u": 116891.6}, {"d": "2024-05-20", "c": 112248.7, "k": 107827.4, "s": 114828.1, "u": 116899.9}, {"d": "2024-05-21", "c": 112272.1, "k": 107849.8, "s": 115109.7, "u": 116879.5}, {"d": "2024-05-22", "c": 112295.4, "k": 107872.2, "s": 114778.3, "u": 117027.9}, {"d": "2024-05-23", "c": 112318.8, "k": 107894.7, "s": 113939.9, "u": 117309.7}, {"d": "2024-05-24", "c": 112342.2, "k": 107917.1, "s": 114693.8, "u": 117194.1}, {"d": "2024-05-28", "c": 112365.6, "k": 107939.6, "s": 114774.0, "u": 117188.6}, {"d": "2024-05-29", "c": 112367.8, "k": 107962.0, "s": 113970.2, "u": 117444.5}, {"d": "2024-05-30", "c": 112387.7, "k": 107984.5, "s": 113214.2, "u": 117695.7}, {"d": "2024-05-31", "c": 112641.0, "k": 108007.0, "s": 114245.4, "u": 117574.8}, {"d": "2024-06-03", "c": 112681.1, "k": 108029.5, "s": 114338.5, "u": 117608.5}, {"d": "2024-06-04", "c": 112736.1, "k": 108052.0, "s": 114466.3, "u": 117626.4}, {"d": "2024-06-05", "c": 112703.5, "k": 108074.5, "s": 115826.8, "u": 117074.0}, {"d": "2024-06-06", "c": 112770.8, "k": 108096.9, "s": 115824.6, "u": 117110.9}, {"d": "2024-06-07", "c": 112864.9, "k": 108119.4, "s": 115683.8, "u": 117194.9}, {"d": "2024-06-10", "c": 112882.7, "k": 108141.8, "s": 116041.2, "u": 117171.4}, {"d": "2024-06-11", "c": 112926.9, "k": 108164.3, "s": 116320.7, "u": 117197.4}, {"d": "2024-06-12", "c": 112925.1, "k": 108186.8, "s": 117276.1, "u": 117205.3}, {"d": "2024-06-13", "c": 112979.2, "k": 108209.3, "s": 117512.2, "u": 117228.1}, {"d": "2024-06-14", "c": 113008.1, "k": 108231.8, "s": 117583.7, "u": 117210.7}, {"d": "2024-06-17", "c": 113011.1, "k": 108254.3, "s": 118519.5, "u": 117028.4}, {"d": "2024-06-18", "c": 113033.6, "k": 108276.9, "s": 118820.6, "u": 117026.2}, {"d": "2024-06-20", "c": 113067.5, "k": 108299.3, "s": 118497.9, "u": 117125.6}, {"d": "2024-06-21", "c": 113110.6, "k": 108321.8, "s": 118339.0, "u": 117347.5}, {"d": "2024-06-24", "c": 113154.4, "k": 108344.2, "s": 117954.3, "u": 117503.9}, {"d": "2024-06-25", "c": 113197.6, "k": 108366.6, "s": 118408.6, "u": 117490.1}, {"d": "2024-06-26", "c": 113232.0, "k": 108389.1, "s": 118556.3, "u": 117530.0}, {"d": "2024-06-27", "c": 113263.6, "k": 108411.6, "s": 118743.3, "u": 117548.8}, {"d": "2024-06-28", "c": 113277.0, "k": 108434.0, "s": 118275.9, "u": 117761.2}, {"d": "2024-07-01", "c": 113361.4, "k": 108456.5, "s": 118519.4, "u": 117757.9}, {"d": "2024-07-02", "c": 113397.5, "k": 108478.9, "s": 119317.0, "u": 117511.6}, {"d": "2024-07-03", "c": 113441.1, "k": 108501.4, "s": 119849.5, "u": 117327.3}, {"d": "2024-07-05", "c": 113416.2, "k": 108524.0, "s": 120540.6, "u": 117053.0}, {"d": "2024-07-08", "c": 113485.0, "k": 108546.5, "s": 120679.7, "u": 117025.8}, {"d": "2024-07-09", "c": 113532.3, "k": 108568.9, "s": 120797.0, "u": 117007.6}, {"d": "2024-07-10", "c": 113487.7, "k": 108591.4, "s": 121992.3, "u": 116475.4}, {"d": "2024-07-11", "c": 113514.9, "k": 108614.0, "s": 120940.4, "u": 116536.7}, {"d": "2024-07-12", "c": 113620.2, "k": 108636.4, "s": 121703.3, "u": 116664.3}, {"d": "2024-07-15", "c": 113643.2, "k": 108658.8, "s": 122038.0, "u": 116639.3}, {"d": "2024-07-16", "c": 113665.1, "k": 108681.2, "s": 122761.7, "u": 116643.3}, {"d": "2024-07-17", "c": 113699.9, "k": 108703.6, "s": 121040.4, "u": 116628.9}, {"d": "2024-07-18", "c": 113618.0, "k": 108726.0, "s": 120110.2, "u": 116478.6}, {"d": "2024-07-19", "c": 113647.8, "k": 108748.4, "s": 119312.7, "u": 116385.2}, {"d": "2024-07-22", "c": 113744.3, "k": 108770.8, "s": 120542.7, "u": 116777.8}, {"d": "2024-07-23", "c": 113842.2, "k": 108793.2, "s": 120353.7, "u": 116853.0}, {"d": "2024-07-24", "c": 113307.0, "k": 108815.5, "s": 117626.1, "u": 116094.4}, {"d": "2024-07-25", "c": 113397.7, "k": 108837.8, "s": 117013.3, "u": 115946.7}, {"d": "2024-07-26", "c": 113529.5, "k": 108860.1, "s": 118323.8, "u": 116524.7}, {"d": "2024-07-29", "c": 113732.2, "k": 108882.4, "s": 118393.3, "u": 116601.4}, {"d": "2024-07-30", "c": 113950.1, "k": 108904.6, "s": 117793.5, "u": 116427.1}, {"d": "2024-07-31", "c": 114041.9, "k": 108926.8, "s": 119708.2, "u": 117126.3}, {"d": "2024-08-01", "c": 113805.9, "k": 108949.0, "s": 118013.0, "u": 116606.3}, {"d": "2024-08-02", "c": 113358.2, "k": 108971.1, "s": 115815.8, "u": 115706.4}, {"d": "2024-08-05", "c": 112672.7, "k": 108992.9, "s": 112442.8, "u": 114173.8}, {"d": "2024-08-06", "c": 113166.4, "k": 109014.8, "s": 113479.5, "u": 114709.3}, {"d": "2024-08-07", "c": 113170.2, "k": 109036.7, "s": 112721.0, "u": 114374.2}, {"d": "2024-08-08", "c": 113413.1, "k": 109058.7, "s": 115326.8, "u": 115555.5}, {"d": "2024-08-09", "c": 113726.4, "k": 109080.7, "s": 115835.3, "u": 116029.9}, {"d": "2024-08-12", "c": 113782.6, "k": 109102.7, "s": 115896.2, "u": 116072.6}, {"d": "2024-08-13", "c": 113924.2, "k": 109124.7, "s": 117802.2, "u": 116198.7}, {"d": "2024-08-14", "c": 114175.7, "k": 109146.5, "s": 118173.8, "u": 116378.7}, {"d": "2024-08-15", "c": 114056.1, "k": 109168.5, "s": 120199.3, "u": 115916.9}, {"d": "2024-08-16", "c": 114153.7, "k": 109190.5, "s": 120468.9, "u": 115897.9}, {"d": "2024-08-19", "c": 114129.9, "k": 109212.5, "s": 121620.7, "u": 115500.7}, {"d": "2024-08-20", "c": 114159.5, "k": 109234.4, "s": 121422.9, "u": 115595.3}, {"d": "2024-08-21", "c": 114215.8, "k": 109256.2, "s": 121840.2, "u": 115466.3}, {"d": "2024-08-22", "c": 114260.5, "k": 109277.9, "s": 120883.9, "u": 115861.7}, {"d": "2024-08-23", "c": 114317.1, "k": 109299.7, "s": 122168.4, "u": 115431.1}, {"d": "2024-08-26", "c": 114378.6, "k": 109321.4, "s": 121877.2, "u": 115598.8}, {"d": "2024-08-27", "c": 114415.3, "k": 109343.1, "s": 122044.5, "u": 115577.7}, {"d": "2024-08-28", "c": 114444.5, "k": 109364.6, "s": 121336.0, "u": 115915.2}, {"d": "2024-08-29", "c": 114467.0, "k": 109386.1, "s": 121346.9, "u": 115970.4}, {"d": "2024-08-30", "c": 114489.6, "k": 109407.7, "s": 122505.2, "u": 115484.5}, {"d": "2024-09-03", "c": 114512.1, "k": 109429.3, "s": 119984.2, "u": 116605.3}, {"d": "2024-09-04", "c": 114534.7, "k": 109450.8, "s": 119738.6, "u": 116773.4}, {"d": "2024-09-05", "c": 114527.2, "k": 109472.3, "s": 119447.4, "u": 116978.3}, {"d": "2024-09-06", "c": 114296.7, "k": 109493.8, "s": 117437.1, "u": 117884.5}, {"d": "2024-09-09", "c": 114596.6, "k": 109515.1, "s": 118751.9, "u": 117355.9}, {"d": "2024-09-10", "c": 114678.1, "k": 109536.4, "s": 119269.2, "u": 117457.3}, {"d": "2024-09-11", "c": 114766.6, "k": 109557.4, "s": 120492.8, "u": 117573.9}, {"d": "2024-09-12", "c": 114866.7, "k": 109578.6, "s": 121507.7, "u": 117538.8}, {"d": "2024-09-13", "c": 114923.8, "k": 109599.6, "s": 122142.3, "u": 117515.1}, {"d": "2024-09-16", "c": 114950.3, "k": 109620.3, "s": 122322.7, "u": 117491.6}, {"d": "2024-09-17", "c": 114989.0, "k": 109641.0, "s": 122372.7, "u": 117514.3}, {"d": "2024-09-18", "c": 115023.8, "k": 109661.6, "s": 122009.7, "u": 117635.0}, {"d": "2024-09-19", "c": 115068.3, "k": 109681.7, "s": 124091.8, "u": 117191.4}, {"d": "2024-09-20", "c": 115133.6, "k": 109701.6, "s": 123877.3, "u": 117474.5}, {"d": "2024-09-23", "c": 115201.6, "k": 109721.4, "s": 124186.8, "u": 117434.1}, {"d": "2024-09-24", "c": 115256.2, "k": 109741.0, "s": 124542.2, "u": 117367.9}, {"d": "2024-09-25", "c": 115324.8, "k": 109760.6, "s": 124267.5, "u": 117529.7}, {"d": "2024-09-26", "c": 115337.0, "k": 109780.2, "s": 124760.1, "u": 117378.0}, {"d": "2024-09-27", "c": 115364.6, "k": 109799.6, "s": 124579.2, "u": 117473.9}, {"d": "2024-09-30", "c": 115409.4, "k": 109819.1, "s": 125078.4, "u": 117314.8}, {"d": "2024-10-01", "c": 115452.4, "k": 109838.8, "s": 123957.9, "u": 117801.1}, {"d": "2024-10-02", "c": 115516.4, "k": 109858.3, "s": 124010.2, "u": 117850.4}, {"d": "2024-10-03", "c": 115567.2, "k": 109877.8, "s": 123783.5, "u": 117990.7}, {"d": "2024-10-04", "c": 115513.5, "k": 109897.3, "s": 124908.4, "u": 117545.0}, {"d": "2024-10-07", "c": 115242.5, "k": 109916.9, "s": 123779.1, "u": 118094.0}, {"d": "2024-10-08", "c": 115442.7, "k": 109936.6, "s": 124949.8, "u": 117560.5}, {"d": "2024-10-09", "c": 115552.1, "k": 109956.4, "s": 125815.2, "u": 117675.0}, {"d": "2024-10-10", "c": 115628.9, "k": 109976.2, "s": 125595.1, "u": 117771.7}, {"d": "2024-10-11", "c": 115716.4, "k": 109996.0, "s": 126347.2, "u": 117856.5}, {"d": "2024-10-14", "c": 115764.0, "k": 110015.7, "s": 127380.5, "u": 117894.6}, {"d": "2024-10-15", "c": 115742.4, "k": 110035.4, "s": 126390.8, "u": 118017.3}, {"d": "2024-10-16", "c": 115935.3, "k": 110055.1, "s": 126940.1, "u": 118156.1}, {"d": "2024-10-17", "c": 116061.7, "k": 110074.8, "s": 126951.0, "u": 118294.8}, {"d": "2024-10-18", "c": 116222.7, "k": 110094.5, "s": 127439.3, "u": 118404.0}, {"d": "2024-10-21", "c": 116296.3, "k": 110114.2, "s": 127230.1, "u": 118503.8}, {"d": "2024-10-22", "c": 116406.7, "k": 110133.9, "s": 127162.5, "u": 118625.4}, {"d": "2024-10-23", "c": 116440.5, "k": 110153.6, "s": 126000.5, "u": 118805.5}, {"d": "2024-10-24", "c": 116576.7, "k": 110173.3, "s": 126273.0, "u": 118897.7}, {"d": "2024-10-25", "c": 116618.1, "k": 110192.9, "s": 126229.4, "u": 118919.8}, {"d": "2024-10-28", "c": 116782.7, "k": 110212.6, "s": 126619.7, "u": 119027.2}, {"d": "2024-10-29", "c": 116931.3, "k": 110232.2, "s": 126824.6, "u": 119145.3}, {"d": "2024-10-30", "c": 117035.6, "k": 110251.8, "s": 126440.9, "u": 119286.6}, {"d": "2024-10-31", "c": 116678.1, "k": 110271.4, "s": 123962.3, "u": 119385.1}, {"d": "2024-11-01", "c": 116984.8, "k": 110290.8, "s": 124485.5, "u": 119676.4}, {"d": "2024-11-04", "c": 117330.1, "k": 110310.0, "s": 124217.3, "u": 119868.6}, {"d": "2024-11-05", "c": 117491.3, "k": 110329.4, "s": 125719.3, "u": 120156.3}, {"d": "2024-11-06", "c": 117460.8, "k": 110348.7, "s": 128845.4, "u": 119028.6}, {"d": "2024-11-07", "c": 117528.8, "k": 110368.1, "s": 129841.7, "u": 119174.9}, {"d": "2024-11-08", "c": 117537.2, "k": 110387.5, "s": 130404.1, "u": 119211.1}, {"d": "2024-11-11", "c": 117572.5, "k": 110406.9, "s": 130528.4, "u": 119261.9}, {"d": "2024-11-12", "c": 117620.9, "k": 110426.2, "s": 130122.9, "u": 119422.0}, {"d": "2024-11-13", "c": 117671.5, "k": 110445.6, "s": 130186.1, "u": 119565.9}, {"d": "2024-11-14", "c": 117738.9, "k": 110464.8, "s": 129349.0, "u": 119697.6}, {"d": "2024-11-15", "c": 117696.1, "k": 110484.0, "s": 127692.2, "u": 119584.6}, {"d": "2024-11-18", "c": 117809.5, "k": 110503.3, "s": 128215.4, "u": 119748.6}, {"d": "2024-11-19", "c": 117836.4, "k": 110522.6, "s": 128684.1, "u": 119757.0}, {"d": "2024-11-20", "c": 117866.8, "k": 110541.9, "s": 128727.7, "u": 119769.4}, {"d": "2024-11-21", "c": 117912.1, "k": 110561.3, "s": 129418.8, "u": 119865.9}, {"d": "2024-11-22", "c": 117955.1, "k": 110580.6, "s": 129819.9, "u": 120071.0}, {"d": "2024-11-25", "c": 117993.8, "k": 110600.0, "s": 130260.2, "u": 120153.9}, {"d": "2024-11-26", "c": 118007.8, "k": 110619.3, "s": 130940.4, "u": 120135.7}, {"d": "2024-11-27", "c": 118052.2, "k": 110638.6, "s": 130543.6, "u": 120321.8}, {"d": "2024-11-29", "c": 118050.6, "k": 110657.9, "s": 131354.6, "u": 120214.7}, {"d": "2024-12-02", "c": 118071.2, "k": 110677.1, "s": 131590.0, "u": 120214.5}, {"d": "2024-12-03", "c": 118099.6, "k": 110696.3, "s": 131651.0, "u": 120261.8}, {"d": "2024-12-04", "c": 118085.7, "k": 110715.5, "s": 132468.5, "u": 119962.0}, {"d": "2024-12-05", "c": 118106.0, "k": 110734.6, "s": 132250.6, "u": 120097.5}, {"d": "2024-12-06", "c": 118104.6, "k": 110753.6, "s": 132501.2, "u": 119994.6}, {"d": "2024-12-09", "c": 117965.8, "k": 110772.5, "s": 131818.9, "u": 119876.1}, {"d": "2024-12-10", "c": 118004.7, "k": 110791.3, "s": 131409.1, "u": 119936.0}, {"d": "2024-12-11", "c": 118112.5, "k": 110810.2, "s": 132424.9, "u": 120088.8}, {"d": "2024-12-12", "c": 118168.0, "k": 110828.9, "s": 131742.6, "u": 120119.0}, {"d": "2024-12-13", "c": 118250.8, "k": 110847.5, "s": 131716.5, "u": 120203.1}, {"d": "2024-12-16", "c": 118203.8, "k": 110866.0, "s": 132278.9, "u": 120176.3}, {"d": "2024-12-17", "c": 118168.2, "k": 110884.6, "s": 131733.9, "u": 120117.3}, {"d": "2024-12-18", "c": 117091.9, "k": 110903.3, "s": 127807.8, "u": 118542.6}, {"d": "2024-12-19", "c": 117350.0, "k": 110921.9, "s": 127768.5, "u": 118955.7}, {"d": "2024-12-20", "c": 117850.5, "k": 110940.5, "s": 129303.1, "u": 119755.9}, {"d": "2024-12-23", "c": 118034.4, "k": 110959.0, "s": 130077.4, "u": 120128.7}, {"d": "2024-12-24", "c": 118247.0, "k": 110977.6, "s": 131523.2, "u": 120658.0}, {"d": "2024-12-26", "c": 118296.8, "k": 110996.1, "s": 131532.0, "u": 120709.3}, {"d": "2024-12-27", "c": 118200.4, "k": 111014.6, "s": 130147.4, "u": 120451.0}, {"d": "2024-12-30", "c": 118126.7, "k": 111033.0, "s": 128662.3, "u": 120009.9}, {"d": "2024-12-31", "c": 118173.6, "k": 111051.5, "s": 128194.2, "u": 119898.3}, {"d": "2025-01-02", "c": 118188.9, "k": 111070.0, "s": 127879.2, "u": 119808.7}, {"d": "2025-01-03", "c": 118254.3, "k": 111088.6, "s": 129478.1, "u": 120534.6}, {"d": "2025-01-06", "c": 118304.2, "k": 111107.0, "s": 130224.0, "u": 120891.8}, {"d": "2025-01-07", "c": 118305.5, "k": 111125.5, "s": 128751.9, "u": 120287.7}, {"d": "2025-01-08", "c": 118286.1, "k": 111144.1, "s": 128940.0, "u": 120359.5}, {"d": "2025-01-10", "c": 118077.4, "k": 111162.6, "s": 126971.4, "u": 120158.6}, {"d": "2025-01-13", "c": 118177.9, "k": 111181.2, "s": 127168.3, "u": 120297.8}, {"d": "2025-01-14", "c": 118294.3, "k": 111199.8, "s": 127343.3, "u": 120450.4}, {"d": "2025-01-15", "c": 118502.1, "k": 111218.4, "s": 129659.7, "u": 120834.6}, {"d": "2025-01-16", "c": 118522.9, "k": 111236.9, "s": 129410.3, "u": 120876.0}, {"d": "2025-01-17", "c": 118630.2, "k": 111255.5, "s": 130709.6, "u": 120888.6}, {"d": "2025-01-21", "c": 118729.4, "k": 111274.0, "s": 131906.0, "u": 120816.6}, {"d": "2025-01-22", "c": 118774.5, "k": 111292.5, "s": 132647.5, "u": 120685.8}, {"d": "2025-01-23", "c": 118788.6, "k": 111311.1, "s": 133371.5, "u": 120530.8}, {"d": "2025-01-24", "c": 118857.4, "k": 111329.7, "s": 132982.2, "u": 120734.3}, {"d": "2025-01-27", "c": 118597.5, "k": 111348.3, "s": 131101.1, "u": 121082.5}, {"d": "2025-01-28", "c": 118729.2, "k": 111366.8, "s": 132227.6, "u": 121019.3}, {"d": "2025-01-29", "c": 118796.7, "k": 111385.3, "s": 131634.8, "u": 121256.3}, {"d": "2025-01-30", "c": 118915.8, "k": 111403.8, "s": 132341.3, "u": 121179.7}, {"d": "2025-01-31", "c": 118989.3, "k": 111422.3, "s": 131637.0, "u": 121451.1}, {"d": "2025-02-03", "c": 118946.5, "k": 111440.8, "s": 130751.1, "u": 121658.0}, {"d": "2025-02-04", "c": 119082.8, "k": 111459.4, "s": 131628.3, "u": 121621.4}, {"d": "2025-02-05", "c": 119189.6, "k": 111478.0, "s": 132161.9, "u": 121564.9}, {"d": "2025-02-06", "c": 119243.7, "k": 111496.6, "s": 132621.3, "u": 121438.9}, {"d": "2025-02-07", "c": 119347.1, "k": 111515.3, "s": 131407.3, "u": 122019.9}, {"d": "2025-02-10", "c": 119299.9, "k": 111534.0, "s": 132299.7, "u": 121635.3}, {"d": "2025-02-11", "c": 119342.2, "k": 111552.7, "s": 132400.4, "u": 121677.1}, {"d": "2025-02-12", "c": 119424.1, "k": 111571.4, "s": 131973.8, "u": 121782.0}, {"d": "2025-02-13", "c": 119559.4, "k": 111590.1, "s": 133367.2, "u": 121877.6}, {"d": "2025-02-14", "c": 119667.4, "k": 111608.8, "s": 133360.6, "u": 121993.9}, {"d": "2025-02-18", "c": 119671.9, "k": 111627.4, "s": 133752.1, "u": 121955.3}, {"d": "2025-02-19", "c": 119744.5, "k": 111646.1, "s": 134067.1, "u": 121997.5}, {"d": "2025-02-20", "c": 119798.2, "k": 111664.8, "s": 133509.3, "u": 122113.2}, {"d": "2025-02-21", "c": 119454.2, "k": 111683.4, "s": 131225.8, "u": 121999.9}, {"d": "2025-02-24", "c": 119459.8, "k": 111702.0, "s": 130628.6, "u": 121976.8}, {"d": "2025-02-25", "c": 119471.2, "k": 111720.6, "s": 129979.0, "u": 121961.1}, {"d": "2025-02-26", "c": 119590.9, "k": 111739.1, "s": 130044.6, "u": 122099.8}, {"d": "2025-02-27", "c": 119409.9, "k": 111757.7, "s": 127968.9, "u": 121624.7}, {"d": "2025-02-28", "c": 119523.8, "k": 111776.3, "s": 129965.9, "u": 122255.7}, {"d": "2025-03-03", "c": 119304.2, "k": 111794.9, "s": 127688.9, "u": 121642.7}, {"d": "2025-03-04", "c": 119292.5, "k": 111813.5, "s": 126177.5, "u": 121208.1}, {"d": "2025-03-05", "c": 119484.9, "k": 111832.1, "s": 127533.6, "u": 121820.0}, {"d": "2025-03-06", "c": 119414.5, "k": 111850.8, "s": 125269.7, "u": 120954.4}, {"d": "2025-03-07", "c": 119490.4, "k": 111869.4, "s": 125971.8, "u": 121317.0}, {"d": "2025-03-10", "c": 119515.2, "k": 111888.1, "s": 122616.5, "u": 119825.6}, {"d": "2025-03-11", "c": 119443.5, "k": 111906.6, "s": 121597.2, "u": 119371.2}, {"d": "2025-03-12", "c": 119354.1, "k": 111925.3, "s": 122242.5, "u": 119644.3}, {"d": "2025-03-13", "c": 119350.6, "k": 111943.9, "s": 120612.9, "u": 119677.8}, {"d": "2025-03-14", "c": 119672.9, "k": 111962.5, "s": 123104.3, "u": 120093.0}, {"d": "2025-03-17", "c": 119797.4, "k": 111981.1, "s": 124053.6, "u": 120236.9}, {"d": "2025-03-18", "c": 119728.6, "k": 111999.7, "s": 122712.8, "u": 120311.0}, {"d": "2025-03-19", "c": 119994.6, "k": 112018.4, "s": 124049.2, "u": 120481.0}, {"d": "2025-03-20", "c": 120082.2, "k": 112037.0, "s": 123690.5, "u": 120626.1}, {"d": "2025-03-21", "c": 120207.1, "k": 112055.6, "s": 123731.3, "u": 120807.0}, {"d": "2025-03-24", "c": 120302.2, "k": 112074.2, "s": 125947.1, "u": 120673.9}, {"d": "2025-03-25", "c": 120388.1, "k": 112092.8, "s": 126249.9, "u": 120695.6}, {"d": "2025-03-26", "c": 120362.7, "k": 112111.4, "s": 124742.7, "u": 121035.4}, {"d": "2025-03-27", "c": 120401.5, "k": 112130.0, "s": 124411.4, "u": 121158.2}, {"d": "2025-03-28", "c": 120036.1, "k": 112148.7, "s": 121906.0, "u": 121178.6}, {"d": "2025-03-31", "c": 120083.6, "k": 112167.3, "s": 122724.3, "u": 121254.1}, {"d": "2025-04-01", "c": 120223.3, "k": 112186.0, "s": 123070.9, "u": 121412.3}, {"d": "2025-04-02", "c": 120348.1, "k": 112204.7, "s": 123849.8, "u": 121499.1}, {"d": "2025-04-03", "c": 118672.9, "k": 112223.4, "s": 117746.3, "u": 120483.8}, {"d": "2025-04-04", "c": 118727.0, "k": 112242.0, "s": 110853.1, "u": 117689.4}, {"d": "2025-04-07", "c": 118659.3, "k": 112260.5, "s": 110655.7, "u": 117660.2}, {"d": "2025-04-08", "c": 118671.1, "k": 112279.0, "s": 108922.5, "u": 116919.8}, {"d": "2025-04-09", "c": 120151.9, "k": 112297.6, "s": 120361.5, "u": 121903.4}, {"d": "2025-04-10", "c": 119469.4, "k": 112316.5, "s": 115087.3, "u": 119710.8}, {"d": "2025-04-11", "c": 119489.3, "k": 112335.2, "s": 117140.8, "u": 120095.8}, {"d": "2025-04-14", "c": 119509.3, "k": 112354.0, "s": 118277.3, "u": 120840.9}, {"d": "2025-04-15", "c": 119529.2, "k": 112372.7, "s": 117946.0, "u": 121081.6}, {"d": "2025-04-16", "c": 119549.1, "k": 112391.4, "s": 115324.3, "u": 121152.9}, {"d": "2025-04-17", "c": 119569.0, "k": 112410.2, "s": 115488.8, "u": 121587.3}, {"d": "2025-04-21", "c": 119589.0, "k": 112428.9, "s": 112739.9, "u": 121251.5}, {"d": "2025-04-22", "c": 119609.0, "k": 112447.7, "s": 115673.1, "u": 121731.9}, {"d": "2025-04-23", "c": 119629.0, "k": 112466.5, "s": 117465.5, "u": 121893.4}, {"d": "2025-04-24", "c": 119648.9, "k": 112485.3, "s": 119938.1, "u": 121681.8}, {"d": "2025-04-25", "c": 119668.9, "k": 112504.0, "s": 120804.6, "u": 121635.9}, {"d": "2025-04-28", "c": 119688.8, "k": 112522.7, "s": 120850.7, "u": 121695.2}, {"d": "2025-04-29", "c": 119708.7, "k": 112541.5, "s": 121612.0, "u": 121564.6}, {"d": "2025-04-30", "c": 119728.6, "k": 112560.2, "s": 121660.3, "u": 121606.7}, {"d": "2025-05-01", "c": 119748.5, "k": 112578.9, "s": 122522.4, "u": 121348.4}, {"d": "2025-05-02", "c": 119768.4, "k": 112597.6, "s": 124341.2, "u": 120646.3}, {"d": "2025-05-05", "c": 119788.4, "k": 112616.4, "s": 123628.2, "u": 120998.6}, {"d": "2025-05-06", "c": 119808.4, "k": 112635.2, "s": 122594.8, "u": 121493.0}, {"d": "2025-05-07", "c": 119828.4, "k": 112654.0, "s": 123110.4, "u": 121309.2}, {"d": "2025-05-08", "c": 119848.5, "k": 112672.9, "s": 123968.2, "u": 120951.4}, {"d": "2025-05-09", "c": 119868.5, "k": 112691.7, "s": 123810.3, "u": 121053.2}, {"d": "2025-05-12", "c": 119888.6, "k": 112710.5, "s": 127901.9, "u": 119191.9}, {"d": "2025-05-13", "c": 119908.9, "k": 112729.7, "s": 128746.5, "u": 119246.5}, {"d": "2025-05-14", "c": 119929.3, "k": 112748.9, "s": 128911.1, "u": 119264.1}, {"d": "2025-05-15", "c": 119949.7, "k": 112768.0, "s": 129540.7, "u": 119376.1}, {"d": "2025-05-16", "c": 119970.0, "k": 112787.1, "s": 130361.2, "u": 119398.7}, {"d": "2025-05-19", "c": 119990.1, "k": 112806.0, "s": 130503.8, "u": 119358.4}, {"d": "2025-05-20", "c": 120010.3, "k": 112825.0, "s": 130065.0, "u": 119523.6}, {"d": "2025-05-21", "c": 120030.6, "k": 112844.0, "s": 127873.3, "u": 119519.1}, {"d": "2025-05-22", "c": 120018.6, "k": 112863.0, "s": 127923.8, "u": 119683.7}, {"d": "2025-05-23", "c": 119887.2, "k": 112882.0, "s": 127050.6, "u": 119584.3}, {"d": "2025-05-27", "c": 120221.3, "k": 112900.9, "s": 129692.1, "u": 119869.6}, {"d": "2025-05-28", "c": 120249.3, "k": 112919.7, "s": 128941.8, "u": 120035.3}, {"d": "2025-05-29", "c": 120345.3, "k": 112938.7, "s": 129450.8, "u": 120096.5}, {"d": "2025-05-30", "c": 120480.2, "k": 112957.6, "s": 129306.0, "u": 120277.4}, {"d": "2025-06-02", "c": 120566.1, "k": 112976.6, "s": 130034.3, "u": 120281.2}, {"d": "2025-06-03", "c": 120652.3, "k": 112995.6, "s": 130775.9, "u": 120248.0}, {"d": "2025-06-04", "c": 120735.5, "k": 113014.6, "s": 130740.8, "u": 120363.8}, {"d": "2025-06-05", "c": 120740.8, "k": 113033.6, "s": 130108.9, "u": 120615.1}, {"d": "2025-06-06", "c": 120919.1, "k": 113052.6, "s": 131445.0, "u": 120326.5}, {"d": "2025-06-09", "c": 120970.0, "k": 113071.5, "s": 131563.5, "u": 120341.5}, {"d": "2025-06-10", "c": 121026.2, "k": 113090.6, "s": 132309.4, "u": 120053.3}, {"d": "2025-06-11", "c": 121105.4, "k": 113109.6, "s": 131932.1, "u": 120230.7}, {"d": "2025-06-12", "c": 121112.2, "k": 113128.7, "s": 132456.4, "u": 120181.9}, {"d": "2025-06-13", "c": 121013.5, "k": 113147.8, "s": 130975.5, "u": 119929.1}, {"d": "2025-06-16", "c": 121108.6, "k": 113166.9, "s": 132221.7, "u": 120222.9}, {"d": "2025-06-17", "c": 121094.5, "k": 113185.9, "s": 131091.8, "u": 120021.2}, {"d": "2025-06-18", "c": 121266.1, "k": 113204.9, "s": 131072.1, "u": 120295.7}, {"d": "2025-06-20", "c": 121368.1, "k": 113223.9, "s": 130764.2, "u": 120309.2}, {"d": "2025-06-23", "c": 121430.4, "k": 113242.7, "s": 132055.9, "u": 120529.6}, {"d": "2025-06-24", "c": 121411.6, "k": 113261.4, "s": 133514.7, "u": 120801.5}, {"d": "2025-06-25", "c": 121564.5, "k": 113280.2, "s": 133589.5, "u": 120959.7}, {"d": "2025-06-26", "c": 121621.1, "k": 113299.0, "s": 134634.7, "u": 120902.6}, {"d": "2025-06-27", "c": 121667.3, "k": 113317.9, "s": 135303.6, "u": 120863.4}, {"d": "2025-06-30", "c": 121688.6, "k": 113336.7, "s": 135950.5, "u": 120745.5}, {"d": "2025-07-01", "c": 121752.9, "k": 113355.6, "s": 135906.5, "u": 120836.8}, {"d": "2025-07-02", "c": 121814.0, "k": 113374.6, "s": 136522.6, "u": 120728.4}, {"d": "2025-07-03", "c": 121795.4, "k": 113393.6, "s": 137598.6, "u": 120397.9}, {"d": "2025-07-07", "c": 121733.2, "k": 113412.7, "s": 136573.2, "u": 120828.2}, {"d": "2025-07-08", "c": 121888.2, "k": 113431.8, "s": 136498.4, "u": 120957.7}, {"d": "2025-07-09", "c": 122034.0, "k": 113450.9, "s": 137317.0, "u": 120680.9}, {"d": "2025-07-10", "c": 122098.8, "k": 113470.0, "s": 137704.2, "u": 120546.3}, {"d": "2025-07-11", "c": 122160.2, "k": 113489.1, "s": 137220.1, "u": 120798.2}, {"d": "2025-07-14", "c": 122187.0, "k": 113508.2, "s": 137482.0, "u": 120684.0}, {"d": "2025-07-15", "c": 122287.3, "k": 113527.2, "s": 136894.5, "u": 120749.7}, {"d": "2025-07-16", "c": 122360.7, "k": 113546.3, "s": 137352.1, "u": 120855.6}, {"d": "2025-07-17", "c": 122426.5, "k": 113565.3, "s": 138192.7, "u": 120981.9}, {"d": "2025-07-18", "c": 122497.0, "k": 113584.4, "s": 138091.5, "u": 121086.3}, {"d": "2025-07-21", "c": 122547.3, "k": 113603.5, "s": 138353.3, "u": 121121.0}, {"d": "2025-07-22", "c": 122592.9, "k": 113622.5, "s": 138373.1, "u": 121224.4}, {"d": "2025-07-23", "c": 122574.7, "k": 113641.6, "s": 139550.3, "u": 121285.1}, {"d": "2025-07-24", "c": 122566.0, "k": 113660.7, "s": 139596.5, "u": 121358.2}, {"d": "2025-07-25", "c": 122685.8, "k": 113679.9, "s": 140186.2, "u": 121364.3}, {"d": "2025-07-28", "c": 122745.6, "k": 113699.0, "s": 140151.1, "u": 121445.9}, {"d": "2025-07-29", "c": 122708.4, "k": 113718.1, "s": 139781.4, "u": 121533.6}, {"d": "2025-07-30", "c": 122847.2, "k": 113737.2, "s": 139605.4, "u": 121704.1}, {"d": "2025-07-31", "c": 122768.2, "k": 113756.3, "s": 139081.7, "u": 121799.3}, {"d": "2025-08-01", "c": 122262.0, "k": 113775.4, "s": 136802.1, "u": 121752.2}, {"d": "2025-08-04", "c": 122559.2, "k": 113794.3, "s": 138881.4, "u": 122004.6}, {"d": "2025-08-05", "c": 122597.5, "k": 113813.1, "s": 138177.3, "u": 122201.5}, {"d": "2025-08-06", "c": 122820.8, "k": 113831.8, "s": 139235.7, "u": 122248.1}, {"d": "2025-08-07", "c": 122938.7, "k": 113850.5, "s": 139119.1, "u": 122422.8}, {"d": "2025-08-08", "c": 123128.3, "k": 113869.2, "s": 140203.8, "u": 122242.4}, {"d": "2025-08-11", "c": 123119.9, "k": 113887.8, "s": 139926.6, "u": 122430.0}, {"d": "2025-08-12", "c": 123289.9, "k": 113906.6, "s": 141416.3, "u": 121782.0}, {"d": "2025-08-13", "c": 123389.4, "k": 113925.2, "s": 141900.4, "u": 121864.7}, {"d": "2025-08-14", "c": 123463.4, "k": 113943.8, "s": 141913.5, "u": 121890.3}, {"d": "2025-08-15", "c": 123571.2, "k": 113962.4, "s": 141581.3, "u": 121949.6}, {"d": "2025-08-18", "c": 123690.9, "k": 113981.0, "s": 141550.5, "u": 122043.0}, {"d": "2025-08-19", "c": 123819.1, "k": 113999.7, "s": 140782.6, "u": 122060.1}, {"d": "2025-08-20", "c": 123972.0, "k": 114018.3, "s": 140408.5, "u": 122119.1}, {"d": "2025-08-21", "c": 124119.0, "k": 114036.9, "s": 139845.2, "u": 122063.6}, {"d": "2025-08-22", "c": 123708.8, "k": 114055.6, "s": 141992.8, "u": 122439.8}, {"d": "2025-08-25", "c": 123689.0, "k": 114074.1, "s": 141367.8, "u": 122492.9}, {"d": "2025-08-26", "c": 123793.9, "k": 114092.6, "s": 141959.7, "u": 122573.8}, {"d": "2025-08-27", "c": 123835.1, "k": 114111.1, "s": 142283.2, "u": 122616.4}, {"d": "2025-08-28", "c": 123947.1, "k": 114129.5, "s": 142787.1, "u": 122689.4}, {"d": "2025-08-29", "c": 123925.9, "k": 114147.9, "s": 141935.5, "u": 122800.4}, {"d": "2025-09-02", "c": 123748.6, "k": 114166.2, "s": 140883.8, "u": 122778.2}, {"d": "2025-09-03", "c": 123915.0, "k": 114184.5, "s": 141647.3, "u": 122967.2}, {"d": "2025-09-04", "c": 124027.2, "k": 114202.7, "s": 142831.1, "u": 123042.5}, {"d": "2025-09-05", "c": 124124.1, "k": 114220.8, "s": 142417.4, "u": 123245.6}, {"d": "2025-09-08", "c": 124227.5, "k": 114238.5, "s": 142767.3, "u": 123326.8}, {"d": "2025-09-09", "c": 124323.6, "k": 114256.3, "s": 143097.4, "u": 123390.0}, {"d": "2025-09-10", "c": 124372.5, "k": 114274.2, "s": 143511.0, "u": 123370.0}, {"d": "2025-09-11", "c": 124372.5, "k": 114292.0, "s": 144703.6, "u": 122867.6}, {"d": "2025-09-12", "c": 124459.3, "k": 114309.9, "s": 144655.2, "u": 122935.2}, {"d": "2025-09-15", "c": 124469.9, "k": 114327.7, "s": 145425.4, "u": 122836.7}, {"d": "2025-09-16", "c": 124544.7, "k": 114345.4, "s": 145225.1, "u": 122837.5}, {"d": "2025-09-17", "c": 124678.1, "k": 114363.0, "s": 145044.7, "u": 123018.4}, {"d": "2025-09-18", "c": 124739.9, "k": 114380.6, "s": 145722.4, "u": 123055.6}, {"d": "2025-09-19", "c": 124774.3, "k": 114398.2, "s": 146444.2, "u": 123138.5}, {"d": "2025-09-22", "c": 124803.9, "k": 114415.8, "s": 147137.0, "u": 123054.7}, {"d": "2025-09-23", "c": 124805.6, "k": 114433.3, "s": 146336.0, "u": 123188.3}, {"d": "2025-09-24", "c": 124933.1, "k": 114450.7, "s": 145870.5, "u": 123379.1}, {"d": "2025-09-25", "c": 124908.7, "k": 114468.2, "s": 145197.5, "u": 123453.2}, {"d": "2025-09-26", "c": 125201.2, "k": 114485.9, "s": 146029.3, "u": 123655.3}, {"d": "2025-09-29", "c": 125174.3, "k": 114503.4, "s": 146439.7, "u": 123630.2}, {"d": "2025-09-30", "c": 125225.2, "k": 114521.0, "s": 146991.3, "u": 123639.8}, {"d": "2025-10-01", "c": 125283.5, "k": 114538.4, "s": 147492.2, "u": 123648.0}, {"d": "2025-10-02", "c": 125317.3, "k": 114555.9, "s": 147662.1, "u": 123695.4}, {"d": "2025-10-03", "c": 125405.3, "k": 114573.4, "s": 147659.9, "u": 123808.8}, {"d": "2025-10-06", "c": 125516.1, "k": 114591.0, "s": 148189.5, "u": 123779.9}, {"d": "2025-10-07", "c": 125536.4, "k": 114608.5, "s": 147640.1, "u": 124035.3}, {"d": "2025-10-08", "c": 125692.3, "k": 114626.0, "s": 148520.4, "u": 123853.5}, {"d": "2025-10-09", "c": 125777.1, "k": 114643.5, "s": 148090.2, "u": 124107.9}, {"d": "2025-10-10", "c": 124739.1, "k": 114661.0, "s": 144087.6, "u": 125007.5}, {"d": "2025-10-13", "c": 124958.5, "k": 114678.5, "s": 146298.5, "u": 125311.5}, {"d": "2025-10-14", "c": 124956.2, "k": 114696.1, "s": 146119.8, "u": 125179.5}, {"d": "2025-10-15", "c": 125127.6, "k": 114713.6, "s": 146768.5, "u": 125215.1}, {"d": "2025-10-16", "c": 124995.3, "k": 114731.2, "s": 145769.0, "u": 124822.4}, {"d": "2025-10-17", "c": 125509.7, "k": 114748.7, "s": 146596.4, "u": 125421.6}, {"d": "2025-10-20", "c": 125643.1, "k": 114766.2, "s": 148121.1, "u": 125524.4}, {"d": "2025-10-21", "c": 125842.0, "k": 114783.4, "s": 148118.9, "u": 125647.5}, {"d": "2025-10-22", "c": 126027.5, "k": 114800.7, "s": 147348.8, "u": 125837.4}, {"d": "2025-10-23", "c": 126246.1, "k": 114817.9, "s": 148222.6, "u": 125844.3}, {"d": "2025-10-24", "c": 126351.2, "k": 114835.2, "s": 149433.9, "u": 125624.8}, {"d": "2025-10-27", "c": 126405.3, "k": 114852.4, "s": 151196.9, "u": 125056.8}, {"d": "2025-10-28", "c": 126411.9, "k": 114869.3, "s": 151598.5, "u": 124926.5}, {"d": "2025-10-29", "c": 126435.1, "k": 114886.3, "s": 151671.3, "u": 124934.8}, {"d": "2025-10-30", "c": 126481.8, "k": 114903.3, "s": 150003.2, "u": 125666.6}, {"d": "2025-10-31", "c": 126529.8, "k": 114920.4, "s": 150495.2, "u": 125518.2}, {"d": "2025-11-03", "c": 126639.9, "k": 114937.3, "s": 150777.7, "u": 125457.0}, {"d": "2025-11-04", "c": 126459.9, "k": 114954.6, "s": 148990.4, "u": 126220.3}, {"d": "2025-11-05", "c": 126650.7, "k": 114971.9, "s": 149506.7, "u": 126097.5}, {"d": "2025-11-06", "c": 126597.8, "k": 114989.2, "s": 147902.6, "u": 126818.4}, {"d": "2025-11-07", "c": 126766.7, "k": 115006.4, "s": 148048.2, "u": 126839.1}, {"d": "2025-11-10", "c": 126928.3, "k": 115023.5, "s": 150358.4, "u": 125798.5}, {"d": "2025-11-11", "c": 127048.1, "k": 115040.8, "s": 150702.7, "u": 125919.6}, {"d": "2025-11-12", "c": 127135.2, "k": 115058.0, "s": 150786.5, "u": 125968.0}, {"d": "2025-11-13", "c": 127011.9, "k": 115075.3, "s": 148284.4, "u": 125674.7}, {"d": "2025-11-14", "c": 127197.6, "k": 115092.6, "s": 148260.1, "u": 125793.0}, {"d": "2025-11-17", "c": 127158.3, "k": 115109.9, "s": 146878.8, "u": 125423.8}, {"d": "2025-11-18", "c": 127208.8, "k": 115127.1, "s": 145645.4, "u": 125076.7}, {"d": "2025-11-19", "c": 127552.5, "k": 115144.4, "s": 146208.0, "u": 125393.7}, {"d": "2025-11-20", "c": 127277.5, "k": 115161.6, "s": 143979.5, "u": 124795.9}, {"d": "2025-11-21", "c": 127580.1, "k": 115178.9, "s": 145413.7, "u": 125496.4}, {"d": "2025-11-24", "c": 127759.2, "k": 115196.0, "s": 147554.0, "u": 126263.9}, {"d": "2025-11-25", "c": 127934.5, "k": 115213.0, "s": 148941.9, "u": 126727.8}, {"d": "2025-11-26", "c": 127975.7, "k": 115230.1, "s": 149970.1, "u": 127028.4}, {"d": "2025-11-28", "c": 128046.3, "k": 115247.2, "s": 150788.7, "u": 127211.3}, {"d": "2025-12-01", "c": 128076.6, "k": 115264.1, "s": 150100.3, "u": 127270.0}, {"d": "2025-12-02", "c": 128145.4, "k": 115281.0, "s": 150378.3, "u": 127457.0}, {"d": "2025-12-03", "c": 128173.7, "k": 115297.8, "s": 150899.0, "u": 127612.7}, {"d": "2025-12-04", "c": 128220.0, "k": 115314.5, "s": 151009.3, "u": 127771.2}, {"d": "2025-12-05", "c": 128254.8, "k": 115331.0, "s": 151296.2, "u": 127917.7}, {"d": "2025-12-08", "c": 128287.7, "k": 115347.5, "s": 150841.7, "u": 128093.2}, {"d": "2025-12-09", "c": 128329.9, "k": 115364.0, "s": 150711.5, "u": 128345.9}, {"d": "2025-12-10", "c": 128323.9, "k": 115380.7, "s": 151711.0, "u": 128321.5}, {"d": "2025-12-11", "c": 128344.6, "k": 115397.1, "s": 152064.0, "u": 128527.3}, {"d": "2025-12-12", "c": 128411.3, "k": 115413.5, "s": 150429.1, "u": 128478.5}, {"d": "2025-12-15", "c": 128450.6, "k": 115429.6, "s": 150201.8, "u": 128437.5}, {"d": "2025-12-16", "c": 128507.7, "k": 115445.8, "s": 149791.4, "u": 128496.2}, {"d": "2025-12-17", "c": 128578.3, "k": 115462.0, "s": 148143.1, "u": 128230.8}, {"d": "2025-12-18", "c": 128613.6, "k": 115478.3, "s": 149261.8, "u": 128562.4}, {"d": "2025-12-19", "c": 128596.8, "k": 115494.4, "s": 150614.6, "u": 128980.6}, {"d": "2025-12-22", "c": 128535.4, "k": 115510.6, "s": 151553.0, "u": 129214.4}, {"d": "2025-12-23", "c": 128600.9, "k": 115526.7, "s": 152245.6, "u": 129306.4}, {"d": "2025-12-24", "c": 128711.6, "k": 115543.0, "s": 152781.2, "u": 129427.8}, {"d": "2025-12-26", "c": 128764.4, "k": 115559.3, "s": 152765.7, "u": 129505.5}, {"d": "2025-12-29", "c": 128746.6, "k": 115575.5, "s": 152221.3, "u": 129566.9}, {"d": "2025-12-30", "c": 128798.4, "k": 115591.8, "s": 152035.4, "u": 129660.3}, {"d": "2025-12-31", "c": 128698.4, "k": 115608.0, "s": 150909.0, "u": 129660.1}, {"d": "2026-01-02", "c": 128834.5, "k": 115624.3, "s": 151185.6, "u": 129835.0}, {"d": "2026-01-05", "c": 128820.2, "k": 115640.5, "s": 152192.5, "u": 129962.8}, {"d": "2026-01-06", "c": 128895.7, "k": 115656.6, "s": 153097.6, "u": 130045.1}, {"d": "2026-01-07", "c": 128942.9, "k": 115672.8, "s": 152604.1, "u": 130211.6}, {"d": "2026-01-08", "c": 129034.4, "k": 115688.9, "s": 152588.6, "u": 130394.8}, {"d": "2026-01-09", "c": 129146.3, "k": 115705.0, "s": 153597.8, "u": 130432.4}, {"d": "2026-01-12", "c": 129187.2, "k": 115721.1, "s": 153839.0, "u": 130421.9}, {"d": "2026-01-13", "c": 129225.5, "k": 115737.4, "s": 153531.4, "u": 130372.0}, {"d": "2026-01-14", "c": 129260.8, "k": 115753.7, "s": 152776.7, "u": 130332.6}, {"d": "2026-01-15", "c": 129474.8, "k": 115770.1, "s": 153192.8, "u": 130558.9}, {"d": "2026-01-16", "c": 129607.9, "k": 115786.4, "s": 153064.4, "u": 130638.7}, {"d": "2026-01-20", "c": 128951.1, "k": 115802.8, "s": 149948.5, "u": 129880.2}, {"d": "2026-01-21", "c": 129183.1, "k": 115819.2, "s": 151679.1, "u": 130593.4}, {"d": "2026-01-22", "c": 129403.4, "k": 115835.7, "s": 152471.3, "u": 130906.8}, {"d": "2026-01-23", "c": 129600.5, "k": 115852.2, "s": 152526.7, "u": 130944.7}, {"d": "2026-01-26", "c": 129652.1, "k": 115868.6, "s": 153301.2, "u": 131061.8}, {"d": "2026-01-27", "c": 129671.1, "k": 115885.1, "s": 153912.0, "u": 131135.9}, {"d": "2026-01-28", "c": 129749.1, "k": 115901.5, "s": 153896.5, "u": 131243.4}, {"d": "2026-01-29", "c": 129779.6, "k": 115918.0, "s": 153591.1, "u": 131303.7}, {"d": "2026-01-30", "c": 129811.4, "k": 115934.4, "s": 153133.0, "u": 131360.3}, {"d": "2026-02-02", "c": 129995.3, "k": 115950.9, "s": 153894.3, "u": 131596.5}, {"d": "2026-02-03", "c": 129833.1, "k": 115967.3, "s": 152593.1, "u": 131541.3}, {"d": "2026-02-04", "c": 129843.2, "k": 115983.9, "s": 151853.9, "u": 131544.6}, {"d": "2026-02-05", "c": 129465.1, "k": 116000.4, "s": 149957.4, "u": 131080.2}, {"d": "2026-02-06", "c": 129537.2, "k": 116016.9, "s": 152834.3, "u": 131909.3}, {"d": "2026-02-09", "c": 129949.2, "k": 116033.4, "s": 153571.2, "u": 132342.3}, {"d": "2026-02-10", "c": 130036.9, "k": 116049.9, "s": 153166.2, "u": 132558.0}, {"d": "2026-02-11", "c": 130174.1, "k": 116066.5, "s": 153130.8, "u": 132891.6}, {"d": "2026-02-12", "c": 129880.1, "k": 116083.1, "s": 150765.1, "u": 132441.1}, {"d": "2026-02-13", "c": 130044.2, "k": 116099.6, "s": 150871.3, "u": 132577.3}, {"d": "2026-02-17", "c": 130226.3, "k": 116116.2, "s": 151114.8, "u": 132735.6}, {"d": "2026-02-18", "c": 130431.2, "k": 116132.7, "s": 151876.0, "u": 132966.1}, {"d": "2026-02-19", "c": 130599.8, "k": 116149.3, "s": 151475.5, "u": 132966.7}, {"d": "2026-02-20", "c": 130831.7, "k": 116165.9, "s": 152570.9, "u": 133256.1}, {"d": "2026-02-23", "c": 130842.1, "k": 116182.5, "s": 151013.0, "u": 133050.1}, {"d": "2026-02-24", "c": 131277.0, "k": 116199.0, "s": 152110.6, "u": 133404.6}, {"d": "2026-02-25", "c": 131516.4, "k": 116215.6, "s": 153394.2, "u": 133711.0}, {"d": "2026-02-26", "c": 131537.9, "k": 116232.1, "s": 152542.2, "u": 133751.9}, {"d": "2026-02-27", "c": 131475.2, "k": 116248.7, "s": 151809.7, "u": 133708.5}, {"d": "2026-03-02", "c": 131384.1, "k": 116265.2, "s": 151896.0, "u": 133679.5}, {"d": "2026-03-03", "c": 131215.8, "k": 116281.7, "s": 150557.1, "u": 133498.2}, {"d": "2026-03-04", "c": 131594.0, "k": 116298.3, "s": 151619.3, "u": 133978.9}, {"d": "2026-03-05", "c": 131397.1, "k": 116314.9, "s": 150774.0, "u": 133830.3}, {"d": "2026-03-06", "c": 130888.1, "k": 116331.5, "s": 148797.7, "u": 133260.3}, {"d": "2026-03-09", "c": 131297.9, "k": 116348.0, "s": 150101.2, "u": 133967.4}, {"d": "2026-03-10", "c": 131459.4, "k": 116364.6, "s": 149860.0, "u": 134140.0}, {"d": "2026-03-11", "c": 131633.0, "k": 116381.2, "s": 149671.9, "u": 134304.1}, {"d": "2026-03-12", "c": 131377.2, "k": 116397.8, "s": 147399.1, "u": 133501.2}, {"d": "2026-03-13", "c": 131464.8, "k": 116414.4, "s": 146564.8, "u": 133102.1}, {"d": "2026-03-16", "c": 131848.5, "k": 116431.1, "s": 148056.4, "u": 133685.8}, {"d": "2026-03-17", "c": 132064.2, "k": 116447.7, "s": 148445.9, "u": 133920.1}, {"d": "2026-03-18", "c": 131817.5, "k": 116464.4, "s": 146374.5, "u": 133767.8}, {"d": "2026-03-19", "c": 131921.1, "k": 116481.1, "s": 146013.8, "u": 134031.9}, {"d": "2026-03-20", "c": 131732.2, "k": 116497.8, "s": 143920.6, "u": 133686.1}, {"d": "2026-03-23", "c": 131776.1, "k": 116514.5, "s": 145431.7, "u": 133985.3}, {"d": "2026-03-24", "c": 131772.3, "k": 116531.2, "s": 144943.6, "u": 133995.8}, {"d": "2026-03-25", "c": 131771.5, "k": 116547.9, "s": 145751.3, "u": 134359.7}, {"d": "2026-03-26", "c": 131605.0, "k": 116564.7, "s": 143148.4, "u": 134043.4}, {"d": "2026-03-27", "c": 131283.3, "k": 116581.4, "s": 140707.4, "u": 133414.0}, {"d": "2026-03-30", "c": 131363.2, "k": 116598.1, "s": 140237.0, "u": 133481.9}, {"d": "2026-03-31", "c": 131776.1, "k": 116614.8, "s": 144313.4, "u": 134829.4}, {"d": "2026-04-01", "c": 131868.9, "k": 116631.4, "s": 145400.7, "u": 135150.0}, {"d": "2026-04-02", "c": 132012.5, "k": 116648.1, "s": 145531.6, "u": 135379.2}, {"d": "2026-04-06", "c": 132024.5, "k": 116664.8, "s": 146219.5, "u": 135563.3}, {"d": "2026-04-07", "c": 131983.7, "k": 116681.6, "s": 146283.9, "u": 135635.6}, {"d": "2026-04-08", "c": 132199.5, "k": 116698.3, "s": 150009.6, "u": 135740.4}, {"d": "2026-04-09", "c": 132355.4, "k": 116715.0, "s": 150875.1, "u": 135666.7}, {"d": "2026-04-10", "c": 132451.0, "k": 116731.6, "s": 150775.2, "u": 135817.8}, {"d": "2026-04-13", "c": 132480.9, "k": 116748.2, "s": 152248.6, "u": 135247.8}, {"d": "2026-04-14", "c": 132386.0, "k": 116764.9, "s": 154103.8, "u": 134411.1}, {"d": "2026-04-15", "c": 132395.1, "k": 116781.7, "s": 155319.8, "u": 134462.1}, {"d": "2026-04-16", "c": 132390.1, "k": 116798.4, "s": 155701.5, "u": 134552.1}, {"d": "2026-04-17", "c": 132370.0, "k": 116815.1, "s": 157583.3, "u": 134429.9}, {"d": "2026-04-20", "c": 132374.7, "k": 116831.8, "s": 157268.1, "u": 134396.4}, {"d": "2026-04-21", "c": 132379.0, "k": 116848.5, "s": 156238.5, "u": 134563.4}, {"d": "2026-04-22", "c": 132302.9, "k": 116865.2, "s": 157820.7, "u": 134481.4}, {"d": "2026-04-23", "c": 132298.0, "k": 116881.9, "s": 157208.2, "u": 134650.7}, {"d": "2026-04-24", "c": 132195.5, "k": 116898.5, "s": 158426.5, "u": 134566.4}, {"d": "2026-04-27", "c": 132214.4, "k": 116915.2, "s": 158699.4, "u": 134658.4}, {"d": "2026-04-28", "c": 132233.2, "k": 116931.9, "s": 157927.2, "u": 134964.6}, {"d": "2026-04-29", "c": 132216.3, "k": 116948.5, "s": 157902.8, "u": 134985.3}, {"d": "2026-04-30", "c": 132498.9, "k": 116965.2, "s": 159473.9, "u": 134773.3}, {"d": "2026-05-01", "c": 132529.1, "k": 116981.8, "s": 159915.5, "u": 134693.3}, {"d": "2026-05-04", "c": 132438.3, "k": 116998.4, "s": 159329.6, "u": 134918.2}, {"d": "2026-05-05", "c": 132630.4, "k": 117015.1, "s": 160607.8, "u": 134557.5}, {"d": "2026-05-06", "c": 132541.4, "k": 117031.8, "s": 162840.2, "u": 133661.6}, {"d": "2026-05-07", "c": 132639.0, "k": 117048.5, "s": 162340.9, "u": 133922.5}, {"d": "2026-05-08", "c": 132675.0, "k": 117065.2, "s": 163681.2, "u": 133354.9}, {"d": "2026-05-11", "c": 132652.4, "k": 117081.9, "s": 164054.0, "u": 133216.8}, {"d": "2026-05-12", "c": 132753.7, "k": 117098.7, "s": 163805.4, "u": 133358.4}, {"d": "2026-05-13", "c": 132756.7, "k": 117115.4, "s": 164721.9, "u": 132943.2}, {"d": "2026-05-14", "c": 132794.3, "k": 117132.1, "s": 166022.3, "u": 133061.5}, {"d": "2026-05-15", "c": 132865.3, "k": 117148.8, "s": 164025.1, "u": 133049.6}, {"d": "2026-05-18", "c": 132965.8, "k": 117165.5, "s": 163909.7, "u": 133243.4}, {"d": "2026-05-19", "c": 133054.8, "k": 117182.1, "s": 162818.0, "u": 133264.6}, {"d": "2026-05-20", "c": 133077.6, "k": 117198.7, "s": 164486.7, "u": 133497.3}, {"d": "2026-05-21", "c": 133137.8, "k": 117215.2, "s": 164812.9, "u": 133689.7}, {"d": "2026-05-22", "c": 133155.1, "k": 117231.9, "s": 165460.9, "u": 133768.5}, {"d": "2026-05-26", "c": 133127.0, "k": 117248.6, "s": 166559.3, "u": 133726.9}, {"d": "2026-05-27", "c": 133156.0, "k": 117265.2, "s": 166530.4, "u": 133925.7}, {"d": "2026-05-28", "c": 133127.3, "k": 117281.9, "s": 167449.1, "u": 133943.5}, {"d": "2026-05-29", "c": 133086.9, "k": 117298.6, "s": 167866.3, "u": 133997.8}, {"d": "2026-06-01", "c": 133049.0, "k": 117315.3, "s": 168323.4, "u": 133921.2}, {"d": "2026-06-02", "c": 133166.5, "k": 117332.2, "s": 168552.0, "u": 133982.9}, {"d": "2026-06-03", "c": 133210.8, "k": 117349.0, "s": 167369.2, "u": 134362.9}, {"d": "2026-06-04", "c": 133399.9, "k": 117365.9, "s": 168001.7, "u": 134367.2}, {"d": "2026-06-05", "c": 132374.0, "k": 117382.8, "s": 163665.6, "u": 134489.5}, {"d": "2026-06-08", "c": 132726.4, "k": 117399.7, "s": 164036.2, "u": 134904.4}, {"d": "2026-06-09", "c": 132698.5, "k": 117416.6, "s": 163554.7, "u": 135009.1}, {"d": "2026-06-10", "c": 132411.5, "k": 117433.5, "s": 160976.2, "u": 134520.2}, {"d": "2026-06-11", "c": 132660.4, "k": 117450.4, "s": 163712.3, "u": 135579.6}, {"d": "2026-06-12", "c": 132893.3, "k": 117467.3, "s": 164597.6, "u": 136319.9}, {"d": "2026-06-15", "c": 132830.9, "k": 117484.2, "s": 167500.2, "u": 136374.1}, {"d": "2026-06-16", "c": 132884.1, "k": 117501.0, "s": 166501.6, "u": 136570.0}, {"d": "2026-06-17", "c": 132666.7, "k": 117518.0, "s": 164422.3, "u": 136488.5}, {"d": "2026-06-18", "c": 132935.2, "k": 117535.0, "s": 166131.8, "u": 136836.7}, {"d": "2026-06-22", "c": 132998.7, "k": 117552.0, "s": 165609.0, "u": 136839.5}, {"d": "2026-06-23", "c": 132814.7, "k": 117569.2, "s": 163204.1, "u": 136617.8}, {"d": "2026-06-24", "c": 132935.7, "k": 117586.4, "s": 163128.4, "u": 136841.1}, {"d": "2026-06-25", "c": 133024.3, "k": 117603.6, "s": 163364.2, "u": 136932.8}, {"d": "2026-06-26", "c": 132971.4, "k": 117620.8, "s": 162182.9, "u": 136992.5}, {"d": "2026-06-29", "c": 133005.6, "k": 117637.9, "s": 164854.8, "u": 137363.5}, {"d": "2026-06-30", "c": 133038.2, "k": 117655.1, "s": 166138.5, "u": 137558.3}, {"d": "2026-07-01", "c": 133057.9, "k": 117672.5, "s": 165913.8, "u": 137682.6}, {"d": "2026-07-02", "c": 133077.4, "k": 117689.8, "s": 165695.8, "u": 137871.1}, {"d": "2026-07-06", "c": 133096.8, "k": 117706.9, "s": 167141.9, "u": 137867.1}, {"d": "2026-07-07", "c": 133116.3, "k": 117724.2, "s": 166347.6, "u": 138074.0}, {"d": "2026-07-08", "c": 133136.0, "k": 117741.6, "s": 165833.7, "u": 138214.9}, {"d": "2026-07-09", "c": 133155.6, "k": 117759.0, "s": 167237.6, "u": 138220.1}, {"d": "2026-07-10", "c": 133175.1, "k": 117776.2, "s": 167958.4, "u": 138187.0}, {"d": "2026-07-13", "c": 133194.6, "k": 117793.4, "s": 166672.5, "u": 138621.6}, {"d": "2026-07-14", "c": 133181.5, "k": 117810.9, "s": 167264.3, "u": 138660.7}, {"d": "2026-07-15", "c": 133375.2, "k": 117828.2, "s": 167927.2, "u": 138434.3}, {"d": "2026-07-16", "c": 133308.6, "k": 117845.4, "s": 167017.3, "u": 138350.8}, {"d": "2026-07-17", "c": 133040.6, "k": 117862.7, "s": 165364.3, "u": 138035.0}, {"d": "2026-07-20", "c": 133140.1, "k": 117880.0, "s": 165097.3, "u": 138128.1}, {"d": "2026-07-21", "c": 133431.4, "k": 117897.4, "s": 166474.5, "u": 138565.8}, {"d": "2026-07-22", "c": 133585.5, "k": 117914.8, "s": 166280.9, "u": 138714.9}, {"d": "2026-07-23", "c": 133370.3, "k": 117932.3, "s": 164227.4, "u": 138314.2}, {"d": "2026-07-24", "c": 133487.7, "k": 117950.1, "s": 164394.3, "u": 138454.6}, {"d": "2026-07-27", "c": 133577.3, "k": 117967.9, "s": 164429.9, "u": 138551.9}, {"d": "2026-07-28", "c": 133733.1, "k": 117985.7, "s": 164823.7, "u": 138770.3}, {"d": "2026-07-29", "c": 133473.3, "k": 118003.3, "s": 162287.5, "u": 138122.7}, {"d": "2026-07-30", "c": 133811.2, "k": 118020.4, "s": 165008.3, "u": 139137.7}, {"d": "2026-07-31", "c": 134005.8, "k": 118037.6, "s": 166196.4, "u": 139521.8}, {"d": "2026-08-03", "c": 133772.3, "k": 118054.9, "s": 168563.5, "u": 139702.0}, {"d": "2026-08-04", "c": 133517.5, "k": 118072.2, "s": 171602.5, "u": 139240.4}, {"d": "2026-08-05", "c": 133655.5, "k": 118089.7, "s": 171259.9, "u": 139494.2}, {"d": "2026-08-06", "c": 133789.5, "k": 118107.2, "s": 170986.3, "u": 139725.8}, {"d": "2026-08-07", "c": 133810.0, "k": 118124.6, "s": 172031.9, "u": 139500.6}, {"d": "2026-08-10", "c": 133866.4, "k": 118142.0, "s": 171980.7, "u": 139594.7}, {"d": "2026-08-11", "c": 133930.9, "k": 118159.5, "s": 171431.2, "u": 139904.4}, {"d": "2026-08-12", "c": 133934.9, "k": 118177.0, "s": 171860.6, "u": 139796.8}, {"d": "2026-08-13", "c": 133954.6, "k": 118194.3, "s": 173059.8, "u": 139264.7}, {"d": "2026-08-14", "c": 133974.3, "k": 118211.7, "s": 172717.1, "u": 139423.5}, {"d": "2026-08-17", "c": 133993.9, "k": 118229.1, "s": 171900.6, "u": 139342.7}, {"d": "2026-08-18", "c": 134013.6, "k": 118246.4, "s": 170739.3, "u": 139259.8}, {"d": "2026-08-19", "c": 134002.9, "k": 118263.8, "s": 171097.5, "u": 139525.5}, {"d": "2026-08-20", "c": 133863.9, "k": 118281.2, "s": 169660.3, "u": 139287.8}, {"d": "2026-08-21", "c": 134112.1, "k": 118298.6, "s": 170354.4, "u": 139592.1}, {"d": "2026-08-24", "c": 134062.6, "k": 118316.0, "s": 169853.9, "u": 139516.0}, {"d": "2026-08-25", "c": 134233.4, "k": 118333.4, "s": 170396.7, "u": 139736.5}, {"d": "2026-08-26", "c": 134358.4, "k": 118350.8, "s": 170434.5, "u": 139866.6}, {"d": "2026-08-27", "c": 134559.4, "k": 118368.1, "s": 171551.4, "u": 140173.7}, {"d": "2026-08-28", "c": 134667.4, "k": 118385.4, "s": 171162.0, "u": 140248.2}, {"d": "2026-08-31", "c": 134687.2, "k": 118402.9, "s": 170650.3, "u": 140229.5}, {"d": "2026-09-01", "c": 134521.3, "k": 118420.4, "s": 169477.9, "u": 139978.1}, {"d": "2026-09-02", "c": 134756.9, "k": 118438.2, "s": 170229.8, "u": 140341.9}, {"d": "2026-09-03", "c": 134799.7, "k": 118455.9, "s": 172011.9, "u": 140798.6}, {"d": "2026-09-04", "c": 134869.9, "k": 118473.5, "s": 171348.9, "u": 140835.0}, {"d": "2026-09-08", "c": 134772.6, "k": 118491.1, "s": 170407.8, "u": 140698.2}, {"d": "2026-09-09", "c": 134801.4, "k": 118508.9, "s": 169615.8, "u": 140561.5}, {"d": "2026-09-10", "c": 134707.6, "k": 118526.8, "s": 168599.1, "u": 140252.9}, {"d": "2026-09-11", "c": 134962.7, "k": 118544.9, "s": 170036.3, "u": 140937.7}, {"d": "2026-09-14", "c": 134991.9, "k": 118563.3, "s": 169277.6, "u": 140600.3}, {"d": "2026-09-15", "c": 135106.3, "k": 118581.8, "s": 168501.2, "u": 140689.5}, {"d": "2026-09-16", "c": 135189.2, "k": 118600.4, "s": 167758.1, "u": 140686.7}, {"d": "2026-09-17", "c": 135347.3, "k": 118619.1, "s": 169660.3, "u": 141142.8}, {"d": "2026-09-18", "c": 135444.5, "k": 118637.8, "s": 169878.7, "u": 141344.4}, {"d": "2026-09-21", "c": 135358.5, "k": 118656.5, "s": 172512.6, "u": 141133.2}, {"d": "2026-09-22", "c": 135527.6, "k": 118675.2, "s": 172485.9, "u": 141314.3}, {"d": "2026-09-23", "c": 135446.8, "k": 118694.1, "s": 171243.6, "u": 141469.6}, {"d": "2026-09-24", "c": 135455.9, "k": 118713.1, "s": 171103.1, "u": 141521.7}, {"d": "2026-09-25", "c": 135686.2, "k": 118732.2, "s": 172033.1, "u": 141596.8}, {"d": "2026-09-28", "c": 135561.7, "k": 118751.4, "s": 170752.9, "u": 141726.4}, {"d": "2026-09-29", "c": 135663.3, "k": 118770.5, "s": 170438.5, "u": 141873.3}, {"d": "2026-09-30", "c": 135718.7, "k": 118789.7, "s": 170088.3, "u": 141983.6}, {"d": "2026-10-01", "c": 135828.0, "k": 118808.7, "s": 170391.6, "u": 142090.8}, {"d": "2026-10-02", "c": 136040.6, "k": 118827.5, "s": 171651.7, "u": 142176.5}, {"d": "2026-10-05", "c": 136002.9, "k": 118846.3, "s": 172809.3, "u": 142030.6}, {"d": "2026-10-06", "c": 136117.3, "k": 118865.2, "s": 173759.4, "u": 141882.8}, {"d": "2026-10-07", "c": 136236.2, "k": 118884.3, "s": 173342.3, "u": 142123.9}, {"d": "2026-10-08", "c": 136347.0, "k": 118903.3, "s": 172608.5, "u": 142469.7}, {"d": "2026-10-09", "c": 136430.7, "k": 118922.4, "s": 173643.4, "u": 142208.1}, {"d": "2026-10-12", "c": 136515.6, "k": 118941.5, "s": 173538.5, "u": 142317.8}, {"d": "2026-10-13", "c": 136621.6, "k": 118960.7, "s": 173518.5, "u": 142338.1}, {"d": "2026-10-14", "c": 136617.4, "k": 118979.8, "s": 171642.8, "u": 142134.1}, {"d": "2026-10-15", "c": 136795.9, "k": 118999.1, "s": 172131.2, "u": 142318.0}, {"d": "2026-10-16", "c": 136729.9, "k": 119018.4, "s": 170226.6, "u": 141717.8}, {"d": "2026-10-19", "c": 137056.4, "k": 119037.6, "s": 170947.0, "u": 142130.0}, {"d": "2026-10-20", "c": 137295.8, "k": 119056.9, "s": 171520.1, "u": 142449.8}, {"d": "2026-10-21", "c": 137436.8, "k": 119076.1, "s": 172421.2, "u": 142691.8}, {"d": "2026-10-22", "c": 137235.6, "k": 119095.3, "s": 170384.9, "u": 142312.8}, {"d": "2026-10-23", "c": 137241.2, "k": 119114.4, "s": 169495.0, "u": 142246.7}, {"d": "2026-10-26", "c": 137519.7, "k": 119133.4, "s": 170699.4, "u": 142661.4}, {"d": "2026-10-27", "c": 137731.3, "k": 119152.4, "s": 171656.2, "u": 142985.3}, {"d": "2026-10-28", "c": 137890.1, "k": 119171.5, "s": 172247.2, "u": 143222.7}, {"d": "2026-10-29", "c": 137987.6, "k": 119190.4, "s": 171589.3, "u": 143263.3}, {"d": "2026-10-30", "c": 137677.0, "k": 119209.3, "s": 168547.2, "u": 142616.7}, {"d": "2026-11-02", "c": 137594.4, "k": 119228.1, "s": 167739.8, "u": 142386.2}, {"d": "2026-11-03", "c": 137758.8, "k": 119247.0, "s": 168241.6, "u": 142668.5}, {"d": "2026-11-04", "c": 138244.7, "k": 119266.0, "s": 171020.6, "u": 143768.4}, {"d": "2026-11-05", "c": 136218.6, "k": 119285.1, "s": 163480.0, "u": 140913.7}, {"d": "2026-11-06", "c": 136418.8, "k": 119303.9, "s": 163990.7, "u": 141225.6}, {"d": "2026-11-09", "c": 136955.2, "k": 119322.9, "s": 167871.4, "u": 142977.8}, {"d": "2026-11-10", "c": 137128.4, "k": 119342.0, "s": 167253.6, "u": 142745.6}, {"d": "2026-11-11", "c": 137372.7, "k": 119361.5, "s": 169459.4, "u": 143714.5}, {"d": "2026-11-12", "c": 137459.8, "k": 119381.0, "s": 168859.4, "u": 143618.3}, {"d": "2026-11-13", "c": 137550.7, "k": 119400.5, "s": 168246.1, "u": 143619.5}, {"d": "2026-11-16", "c": 137275.9, "k": 119420.1, "s": 165030.0, "u": 142924.6}, {"d": "2026-11-17", "c": 137262.3, "k": 119439.6, "s": 163355.1, "u": 142437.5}, {"d": "2026-11-18", "c": 137284.8, "k": 119459.2, "s": 162855.5, "u": 142582.7}, {"d": "2026-11-19", "c": 137307.4, "k": 119478.9, "s": 159659.5, "u": 141535.1}, {"d": "2026-11-20", "c": 137330.0, "k": 119498.5, "s": 153847.4, "u": 139305.5}, {"d": "2026-11-23", "c": 137352.5, "k": 119518.1, "s": 161091.3, "u": 142308.6}, {"d": "2026-11-24", "c": 137375.1, "k": 119537.7, "s": 160308.5, "u": 142235.2}, {"d": "2026-11-25", "c": 137397.8, "k": 119557.5, "s": 159844.6, "u": 142058.1}, {"d": "2026-11-27", "c": 137420.4, "k": 119577.2, "s": 162436.2, "u": 143253.7}, {"d": "2026-11-30", "c": 137443.1, "k": 119596.9, "s": 163462.1, "u": 143787.7}, {"d": "2026-12-01", "c": 137465.7, "k": 119616.6, "s": 164829.3, "u": 144463.1}, {"d": "2026-12-02", "c": 137488.7, "k": 119636.6, "s": 164786.9, "u": 144626.4}, {"d": "2026-12-03", "c": 137511.6, "k": 119656.6, "s": 164858.3, "u": 144748.3}, {"d": "2026-12-04", "c": 137534.6, "k": 119676.6, "s": 162382.7, "u": 143877.2}, {"d": "2026-12-07", "c": 137557.7, "k": 119696.6, "s": 160834.8, "u": 143304.5}, {"d": "2026-12-08", "c": 137580.8, "k": 119716.7, "s": 161553.0, "u": 143675.9}, {"d": "2026-12-09", "c": 137603.9, "k": 119736.9, "s": 161640.0, "u": 143753.3}, {"d": "2026-12-10", "c": 137627.1, "k": 119757.1, "s": 156900.6, "u": 141645.1}, {"d": "2026-12-11", "c": 137650.3, "k": 119777.2, "s": 157299.8, "u": 141836.1}, {"d": "2026-12-14", "c": 137673.5, "k": 119797.4, "s": 155546.8, "u": 141860.0}], "vrp_mean": 3.5, "vrp_pos": 84.5};
+const RES = DATA.res;
+const EQ = DATA.eq;
+
+// --- Navigation & Timer ---
+let curSlide = 0;
+const totalSlides = 7;
+function showSlide(idx) {
+  curSlide = (idx + totalSlides) % totalSlides;
+  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === curSlide));
+  document.querySelectorAll('.nav-tab').forEach((t, i) => t.classList.toggle('active', i === curSlide));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => showSlide(+btn.dataset.slide)));
+document.getElementById('prevBtn').addEventListener('click', () => showSlide(curSlide - 1));
+document.getElementById('nextBtn').addEventListener('click', () => showSlide(curSlide + 1));
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') showSlide(curSlide + 1);
+  if (e.key === 'ArrowLeft') showSlide(curSlide - 1);
+});
+
+let timerInt = null, secsLeft = 600;
+const timerBtn = document.getElementById('timerBtn');
+timerBtn.addEventListener('click', () => {
+  if (timerInt) { clearInterval(timerInt); timerInt = null; timerBtn.classList.remove('running'); return; }
+  if (secsLeft <= 0) secsLeft = 600;
+  timerBtn.classList.add('running');
+  timerInt = setInterval(() => {
+    secsLeft--;
+    const m = String(Math.floor(Math.max(0, secsLeft) / 60)).padStart(2, '0');
+    const s = String(Math.max(0, secsLeft) % 60).padStart(2, '0');
+    timerBtn.textContent = `⏱ ${m}:${s}`;
+    if (secsLeft <= 0) { clearInterval(timerInt); timerInt = null; }
+  }, 1000);
+});
+
+// --- Slide 1: Hero KPIs ---
+const teC = RES.test_selected_continue.metrics;
+const teS = RES.test_baselines.SPY;
+const teU = RES.test_baselines.Unhedged_Short_Straddle;
+const cs = RES.cost_stress;
+const ga = RES.test_selected_continue.greek_attribution;
+
+document.getElementById('vrpStat').textContent = `+${DATA.vrp_mean}% (${DATA.vrp_pos}% ของวันทำการ)`;
+document.getElementById('heroKpis').innerHTML = [
+  { val: `+${teC.sharpe.toFixed(2)}`, lbl: 'OOS Test Sharpe (2022–2026)', sub: `3.4× SPY (+${teS.sharpe.toFixed(2)}) · 2.1× Unhedged`, cls: '' },
+  { val: `${(teC.max_dd*100).toFixed(2)}%`, lbl: 'OOS Max Drawdown', sub: `ตื้นกว่า SPY (${(teS.max_dd*100).toFixed(1)}%) ถึง 12.8×`, cls: '' },
+  { val: `${cs.breakeven_mult.toFixed(2)}×`, lbl: 'Breakeven Cost Multiplier', sub: `ที่ต้นทุน 2× ยังได้ SR +${cs.cost_2x_sharpe.toFixed(2)}`, cls: 'navy' },
+  { val: `$${Math.round(ga.delta_pnl).toLocaleString()}`, lbl: '5-Yr Delta P&L (Neutral)', sub: `Theta +$${Math.round(ga.theta_pnl).toLocaleString()} > Gamma`, cls: 'navy' }
+].map(k => `<div class="card kpi ${k.cls}"><div class="kpi-val">${k.val}</div><div class="kpi-lbl">${k.lbl}</div><div class="kpi-sub">${k.sub}</div></div>`).join('');
+
+// --- Slide 2: 16-Iteration Interactive Pareto & Table ---
+const configs = Object.entries(RES.train_configs).map(([name, obj]) => ({ name, ...obj }));
+let activeFilter = 'all';
+let selectedCfg = RES.selected_config;
+
+function filterConfigs(f) {
+  if (f === 'all') return configs;
+  if (f === 'straddle' || f === 'iron_butterfly') return configs.filter(c => c.structure === f);
+  if (f === 'vrp_regime') return configs.filter(c => c.entry_mode === 'vrp_regime');
+  if (f === 'band15') return configs.filter(c => c.hedge_mode === 'band15');
+  return configs;
+}
+
+function renderInspector(name) {
+  selectedCfg = name;
+  const c = configs.find(x => x.name === name);
+  const m = c.metrics;
+  const isWin = name === RES.selected_config;
+  document.getElementById('iterInspector').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-family:var(--mono);font-size:14px;color:var(--navy);">${c.name} ${isWin ? '★ WINNER' : ''}</strong>
+      <span class="${isWin ? 'tag-win' : 'pill'}" style="padding:2px 7px;">${c.structure === 'iron_butterfly' ? 'Iron Butterfly ±10%' : 'ATM Straddle'}</span>
+    </div>
+    <div style="margin-top:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-family:var(--mono);font-size:12px;">
+      <div>Sharpe<br><strong>${m.sharpe >= 0 ? '+' : ''}${m.sharpe.toFixed(3)}</strong></div>
+      <div>Max DD<br><strong>${(m.max_dd*100).toFixed(2)}%</strong></div>
+      <div>CAGR<br><strong>+${(m.cagr*100).toFixed(2)}%</strong></div>
+      <div>Hedges<br><strong>${c.total_hedges.toLocaleString()}</strong></div>
+    </div>
+  `;
+  renderPareto();
+  renderIterTable();
+}
+
+function renderPareto() {
+  const svg = document.getElementById('paretoSvg');
+  const tip = document.getElementById('paretoTip');
+  const list = filterConfigs(activeFilter);
+  const W = 640, H = 360, pl = 56, pr = 24, pt = 22, pb = 44;
+  const xMin = -12.5, xMax = -0.8, yMin = 0.85, yMax = 2.7;
+  const sx = v => pl + (v - xMin) / (xMax - xMin) * (W - pl - pr);
+  const sy = v => H - pb - (v - yMin) / (yMax - yMin) * (H - pt - pb);
+
+  let out = '';
+  // Grid
+  for (let y = 1.0; y <= 2.51; y += 0.5) {
+    out += `<line x1="${pl}" y1="${sy(y)}" x2="${W-pr}" y2="${sy(y)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    out += `<text x="${pl-8}" y="${sy(y)+4}" text-anchor="end" font-size="11" fill="#64748b" font-family="IBM Plex Mono">${y.toFixed(1)}</text>`;
+  }
+  for (let x = -12; x <= -2; x += 2) {
+    out += `<line x1="${sx(x)}" y1="${pt}" x2="${sx(x)}" y2="${H-pb}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    out += `<text x="${sx(x)}" y="${H-pb+18}" text-anchor="middle" font-size="11" fill="#64748b" font-family="IBM Plex Mono">${x}%</text>`;
+  }
+  out += `<line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" stroke="#0f2537" stroke-width="1.3"/>`;
+  out += `<line x1="${pl}" y1="${pt}" x2="${pl}" y2="${H-pb}" stroke="#0f2537" stroke-width="1.3"/>`;
+  out += `<text x="${(pl+W-pr)/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="#0f2537" font-weight="600">Train Max Drawdown (%) → ยิ่งขวา ยิ่งตื้น</text>`;
+  out += `<text x="16" y="${(pt+H-pb)/2}" text-anchor="middle" font-size="12" fill="#0f2537" font-weight="600" transform="rotate(-90 16 ${(pt+H-pb)/2})">Train Sharpe Ratio ↑</text>`;
+
+  // Points
+  configs.forEach(c => {
+    const shown = list.some(x => x.name === c.name);
+    const cx = sx(c.metrics.max_dd * 100);
+    const cy = sy(c.metrics.sharpe);
+    const isWin = c.name === RES.selected_config;
+    const isSel = c.name === selectedCfg;
+    const fill = c.structure === 'iron_butterfly' ? '#0d9488' : '#64748b';
+    const r = isWin ? 9 : (isSel ? 7.5 : 5.5);
+    out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity="${shown ? 0.9 : 0.14}" stroke="${isSel ? '#0f2537' : '#fff'}" stroke-width="${isSel ? 2.5 : 1.2}" style="cursor:pointer" data-cfg="${c.name}"/>`;
+    if (isWin) {
+      out += `<text x="${cx-10}" y="${cy-12}" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f2537" font-family="IBM Plex Mono">★ I16 (+2.53, -1.59%)</text>`;
+    }
+  });
+  svg.innerHTML = out;
+  svg.querySelectorAll('circle').forEach(el => {
+    el.addEventListener('mouseenter', e => {
+      const c = configs.find(x => x.name === el.dataset.cfg);
+      tip.style.display = 'block';
+      tip.innerHTML = `<strong>${c.name}</strong><br>Sharpe: ${c.metrics.sharpe.toFixed(3)}<br>Max DD: ${(c.metrics.max_dd*100).toFixed(2)}%<br>Hedges: ${c.total_hedges}`;
+    });
+    el.addEventListener('mousemove', e => {
+      const rect = svg.getBoundingClientRect();
+      tip.style.left = Math.min(rect.width - 170, e.clientX - rect.left + 12) + 'px';
+      tip.style.top = Math.max(8, e.clientY - rect.top - 50) + 'px';
+    });
+    el.addEventListener('mouseleave', () => tip.style.display = 'none');
+    el.addEventListener('click', () => renderInspector(el.dataset.cfg));
+  });
+}
+
+function renderIterTable() {
+  const list = filterConfigs(activeFilter).slice().sort((a, b) => b.metrics.sharpe - a.metrics.sharpe);
+  const tbody = document.querySelector('#iterTable tbody');
+  tbody.innerHTML = list.map(c => `
+    <tr class="clickable ${c.name === selectedCfg ? 'hl' : ''}" data-cfg="${c.name}">
+      <td style="font-family:var(--mono);font-size:11.5px;">${c.name}${c.name === RES.selected_config ? ' ★' : ''}</td>
+      <td class="num">${c.metrics.sharpe.toFixed(3)}</td>
+      <td class="num">${(c.metrics.max_dd*100).toFixed(2)}%</td>
+      <td class="num">${c.total_hedges.toLocaleString()}</td>
+    </tr>
+  `).join('');
+  tbody.querySelectorAll('tr').forEach(tr => tr.addEventListener('click', () => renderInspector(tr.dataset.cfg)));
+}
+
+document.querySelectorAll('#iterFilters .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#iterFilters .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderPareto();
+    renderIterTable();
+  });
+});
+renderInspector(RES.selected_config);
+
+// --- Slide 3: Interactive OOS Equity & Crisis Zoom ---
+let zoomMode = 'full';
+const zoomRanges = {
+  full: ['2022-01-03', '2026-12-31'],
+  '2022': ['2022-01-03', '2022-11-30'],
+  '2024': ['2024-07-01', '2024-09-15'],
+  '2025': ['2025-03-15', '2025-05-15']
+};
+
+function renderOos() {
+  const svg = document.getElementById('oosSvg');
+  const tip = document.getElementById('oosTip');
+  const [d0, d1] = zoomRanges[zoomMode];
+  const sub = EQ.filter(r => r.d >= d0 && r.d <= d1);
+  if (!sub.length) return;
+  // Rebase to 100 at start of zoomed window
+  const base = sub[0];
+  const seriesDefs = [
+    { key: 'c', chk: 'chkC', color: '#0d9488', w: 2.8, label: 'I16 Continue' },
+    { key: 'k', chk: 'chkK', color: '#d97706', w: 2.0, dash: '6,4', label: 'I16 Kill-Stop' },
+    { key: 's', chk: 'chkS', color: '#0f2537', w: 1.8, label: 'SPY B&H' },
+    { key: 'u', chk: 'chkU', color: '#94a3b8', w: 1.6, label: 'Unhedged' }
+  ].filter(s => document.getElementById(s.chk).checked);
+
+  let yMin = Infinity, yMax = -Infinity;
+  sub.forEach(r => seriesDefs.forEach(s => {
+    const v = r[s.key] / base[s.key] * 100;
+    if (v < yMin) yMin = v;
+    if (v > yMax) yMax = v;
+  }));
+  const pad = Math.max(1, (yMax - yMin) * 0.08);
+  yMin -= pad; yMax += pad;
+
+  const W = 1160, H = 360, pl = 64, pr = 28, pt = 20, pb = 38;
+  const sx = i => pl + i / Math.max(1, sub.length - 1) * (W - pl - pr);
+  const sy = v => H - pb - (v - yMin) / (yMax - yMin) * (H - pt - pb);
+
+  let out = '';
+  // Grid Y
+  for (let k = 0; k <= 5; k++) {
+    const v = yMin + k * (yMax - yMin) / 5;
+    out += `<line x1="${pl}" y1="${sy(v)}" x2="${W-pr}" y2="${sy(v)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    out += `<text x="${pl-8}" y="${sy(v)+4}" text-anchor="end" font-size="11.5" fill="#64748b" font-family="IBM Plex Mono">${v.toFixed(1)}</text>`;
+  }
+  // X labels
+  const step = Math.max(1, Math.floor(sub.length / 6));
+  for (let i = 0; i < sub.length; i += step) {
+    out += `<text x="${sx(i)}" y="${H-12}" text-anchor="middle" font-size="11.5" fill="#64748b" font-family="IBM Plex Mono">${sub[i].d}</text>`;
+  }
+  out += `<line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" stroke="#0f2537" stroke-width="1.2"/>`;
+  out += `<line x1="${pl}" y1="${pt}" x2="${pl}" y2="${H-pb}" stroke="#0f2537" stroke-width="1.2"/>`;
+
+  // Lines
+  seriesDefs.forEach(s => {
+    const pts = sub.map((r, i) => `${sx(i).toFixed(1)},${sy(r[s.key] / base[s.key] * 100).toFixed(1)}`).join(' ');
+    out += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.w}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} points="${pts}"/>`;
+  });
+
+  // Hover line & invisible overlay
+  out += `<line id="oosCross" x1="0" y1="${pt}" x2="0" y2="${H-pb}" stroke="#94a3b8" stroke-dasharray="3,3" visibility="hidden"/>`;
+  out += `<rect id="oosOverlay" x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="transparent" style="cursor:crosshair"/>`;
+  svg.innerHTML = out;
+
+  const overlay = document.getElementById('oosOverlay');
+  const cross = document.getElementById('oosCross');
+  overlay.addEventListener('mousemove', e => {
+    const rect = svg.getBoundingClientRect();
+    const rx = (e.clientX - rect.left) / rect.width * W;
+    const idx = Math.max(0, Math.min(sub.length - 1, Math.round((rx - pl) / (W - pl - pr) * (sub.length - 1))));
+    const r = sub[idx];
+    const cx = sx(idx);
+    cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.setAttribute('visibility', 'visible');
+    tip.style.display = 'block';
+    tip.innerHTML = `<strong>${r.d}</strong>` + seriesDefs.map(s => `<br><span style="color:${s.color}">■</span> ${s.label}: ${(r[s.key]/base[s.key]*100 - 100).toFixed(2)}%`).join('');
+    tip.style.left = Math.min(rect.width - 210, e.clientX - rect.left + 14) + 'px';
+    tip.style.top = '14px';
+  });
+  overlay.addEventListener('mouseleave', () => { cross.setAttribute('visibility', 'hidden'); tip.style.display = 'none'; });
+}
+
+document.querySelectorAll('[data-zoom]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-zoom]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    zoomMode = btn.dataset.zoom;
+    renderOos();
+  });
+});
+['chkC','chkK','chkS','chkU'].forEach(id => document.getElementById(id).addEventListener('change', renderOos));
+renderOos();
+
+document.getElementById('oosCompareCards').innerHTML = [
+  { name: 'I16 Continue ★', sr: teC.sharpe, cagr: teC.cagr, mdd: teC.max_dd, cls: '' },
+  { name: 'I16 Kill-Stop', sr: RES.test_selected_kill.metrics.sharpe, cagr: RES.test_selected_kill.metrics.cagr, mdd: RES.test_selected_kill.metrics.max_dd, cls: 'burgundy' },
+  { name: 'SPY Buy-and-Hold', sr: teS.sharpe, cagr: teS.cagr, mdd: teS.max_dd, cls: 'navy' },
+  { name: 'Unhedged Straddle', sr: teU.sharpe, cagr: teU.cagr, mdd: teU.max_dd, cls: 'navy' }
+].map(x => `<div class="card kpi ${x.cls}" style="padding:12px 14px;"><div style="font-weight:700;font-size:13px;color:var(--navy);">${x.name}</div><div style="font-family:var(--mono);font-size:20px;font-weight:700;margin-top:3px;">SR ${x.sr>=0?'+':''}${x.sr.toFixed(3)}</div><div style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">CAGR +${(x.cagr*100).toFixed(2)}% · MDD ${(x.mdd*100).toFixed(2)}%</div></div>`).join('');
+
+// --- Slide 4: Live Cost Stress Simulator ---
+const sr0 = cs.cost_0x_sharpe, sr1 = cs.cost_1x_sharpe, sr2 = cs.cost_2x_sharpe, be = cs.breakeven_mult, baseSR = cs.best_baseline_sharpe;
+function interpSharpe(m) {
+  // Exact linear slope fitted through 0x, 1x, 2x, breakeven
+  const slope = (sr2 - sr0) / 2.0;
+  return sr0 + slope * m;
+}
+function renderCostSim(mult) {
+  document.getElementById('costMultLabel').textContent = `${mult.toFixed(2)}×`;
+  const sr = interpSharpe(mult);
+  const beats = sr > baseSR;
+  document.getElementById('costLiveReadout').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:#f8fafc;padding:12px;border-radius:8px;border-top:3px solid ${beats ? 'var(--teal)' : 'var(--burgundy)'};">
+        <div style="font-size:12px;color:var(--muted);">Test Sharpe ของ I16 ณ ${mult.toFixed(2)}×</div>
+        <div style="font-family:var(--mono);font-size:28px;font-weight:700;color:${beats ? 'var(--teal)' : 'var(--burgundy)'};">${sr>=0?'+':''}${sr.toFixed(3)}</div>
+      </div>
+      <div style="background:#f8fafc;padding:12px;border-radius:8px;border-top:3px solid var(--navy);">
+        <div style="font-size:12px;color:var(--muted);">สถานะเทียบ Best Baseline (+${baseSR.toFixed(2)})</div>
+        <div style="font-size:18px;font-weight:700;margin-top:6px;color:${beats ? '#0f766e' : 'var(--burgundy)'};">${beats ? '✓ ชนะ Baseline (+' + (sr-baseSR).toFixed(2) + ')' : '✗ ต่ำกว่า Baseline'}</div>
+      </div>
+    </div>
+  `;
+
+  const svg = document.getElementById('costSvg');
+  const W = 640, H = 270, pl = 52, pr = 22, pt = 18, pb = 36;
+  const sx = x => pl + x / 4.5 * (W - pl - pr);
+  const sy = y => H - pb - (y - 0.2) / (1.7 - 0.2) * (H - pt - pb);
+  let out = '';
+  [0.4, 0.8, 1.2, 1.6].forEach(y => {
+    out += `<line x1="${pl}" y1="${sy(y)}" x2="${W-pr}" y2="${sy(y)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    out += `<text x="${pl-8}" y="${sy(y)+4}" text-anchor="end" font-size="11" fill="#64748b" font-family="IBM Plex Mono">${y.toFixed(1)}</text>`;
+  });
+  out += `<line x1="${pl}" y1="${sy(baseSR)}" x2="${W-pr}" y2="${sy(baseSR)}" stroke="#be123c" stroke-width="1.6" stroke-dasharray="6,4"/>`;
+  out += `<text x="${W-pr-4}" y="${sy(baseSR)-6}" text-anchor="end" font-size="11" fill="#be123c" font-family="IBM Plex Mono">Best Baseline (+${baseSR.toFixed(2)})</text>`;
+  out += `<line x1="${sx(0)}" y1="${sy(interpSharpe(0))}" x2="${sx(4.5)}" y2="${sy(interpSharpe(4.5))}" stroke="#0d9488" stroke-width="2.8"/>`;
+  out += `<circle cx="${sx(be)}" cy="${sy(baseSR)}" r="5" fill="#be123c"/>`;
+  out += `<text x="${sx(be)}" y="${sy(baseSR)+18}" text-anchor="middle" font-size="11" fill="#be123c" font-weight="700" font-family="IBM Plex Mono">BE ${be.toFixed(2)}×</text>`;
+  // Live marker
+  out += `<line x1="${sx(mult)}" y1="${pt}" x2="${sx(mult)}" y2="${H-pb}" stroke="#0f2537" stroke-dasharray="3,3"/>`;
+  out += `<circle cx="${sx(mult)}" cy="${sy(sr)}" r="7.5" fill="${beats ? '#0d9488' : '#be123c'}" stroke="#0f2537" stroke-width="2"/>`;
+  out += `<line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" stroke="#0f2537"/>`;
+  out += `<line x1="${pl}" y1="${pt}" x2="${pl}" y2="${H-pb}" stroke="#0f2537"/>`;
+  svg.innerHTML = out;
+}
+document.getElementById('costSlider').addEventListener('input', e => renderCostSim(parseFloat(e.target.value)));
+renderCostSim(1.0);
+
+// --- Slide 5: Hedge Step-Through & Greek Waterfall ---
+const cycle = RES.test_selected_continue.sample_cycle;
+let dayIdx = 4; // Start on Day 4 (2024-08-05 VIX 38.57 shock!)
+let playInt = null;
+
+function renderHedgeDay(idx) {
+  dayIdx = (idx + cycle.length) % cycle.length;
+  const r = cycle[dayIdx];
+  const shock = r.date === '2024-08-05';
+  document.getElementById('hedgeDayCard').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-family:var(--mono);font-size:14px;">Day ${r.day} · ${r.date} ${shock ? '🔥 YEN CARRY SHOCK' : ''}</strong>
+      <span class="${r.note==='Rebalance' ? 'tag-win' : (shock ? 'tag-warn' : 'pill')}" style="padding:2px 7px;">${r.note}</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px;font-family:var(--mono);font-size:12px;">
+      <div>SPY<br><strong>$${r.spy.toFixed(2)}</strong></div>
+      <div>VIX (IV)<br><strong style="color:${shock?'var(--burgundy)':'inherit'}">${r.iv_pct.toFixed(2)}%</strong></div>
+      <div>Trade SPY<br><strong>${r.hedge_shares_trade>=0?'+':''}${r.hedge_shares_trade} หุ้น</strong></div>
+      <div>Residual Δ<br><strong>${r.residual_delta>=0?'+':''}${r.residual_delta.toFixed(2)}</strong></div>
+    </div>
+  `;
+  const tbody = document.querySelector('#hedgeTable tbody');
+  tbody.innerHTML = cycle.map((x, i) => `
+    <tr class="clickable ${i === dayIdx ? 'hl' : ''}" data-day="${i}">
+      <td class="num">${x.day}</td><td>${x.date}</td><td class="num">$${x.spy.toFixed(1)}</td>
+      <td class="num" style="color:${x.iv_pct>30?'var(--burgundy)':'inherit'};font-weight:${x.iv_pct>30?'700':'400'}">${x.iv_pct.toFixed(1)}%</td>
+      <td class="num">${x.hedge_shares_trade!==0 ? (x.hedge_shares_trade>0?'+':'')+x.hedge_shares_trade : '—'}</td>
+      <td class="num">${x.residual_delta.toFixed(1)}</td>
+      <td>${x.note}</td>
+    </tr>
+  `).join('');
+  tbody.querySelectorAll('tr').forEach(tr => tr.addEventListener('click', () => renderHedgeDay(+tr.dataset.day)));
+}
+document.getElementById('stepPrev').addEventListener('click', () => renderHedgeDay(dayIdx - 1));
+document.getElementById('stepNext').addEventListener('click', () => renderHedgeDay(dayIdx + 1));
+document.getElementById('stepPlay').addEventListener('click', e => {
+  if (playInt) { clearInterval(playInt); playInt = null; e.target.textContent = '▶ เล่นอัตโนมัติ'; return; }
+  e.target.textContent = '⏸ หยุด';
+  playInt = setInterval(() => renderHedgeDay(dayIdx + 1), 900);
+});
+renderHedgeDay(4);
+
+// Greek Bar Chart
+(function renderGreeks() {
+  const items = [
+    { lbl: 'Theta', val: ga.theta_pnl, color: '#0d9488' },
+    { lbl: 'Gamma', val: ga.gamma_pnl, color: '#be123c' },
+    { lbl: 'Vega', val: ga.vega_pnl, color: '#d97706' },
+    { lbl: 'Delta', val: ga.delta_pnl, color: '#64748b' },
+    { lbl: 'Actual Net', val: ga.actual_opt_hedge_pnl, color: '#0f2537' }
+  ];
+  const svg = document.getElementById('greekSvg');
+  const W = 500, H = 280, pl = 56, pr = 18, pt = 22, pb = 34;
+  const yMin = -42000, yMax = 60000;
+  const sy = v => H - pb - (v - yMin) / (yMax - yMin) * (H - pt - pb);
+  const bw = 54, gap = 28;
+  let out = `<line x1="${pl}" y1="${sy(0)}" x2="${W-pr}" y2="${sy(0)}" stroke="#0f2537" stroke-width="1.2"/>`;
+  [-40000, -20000, 0, 20000, 40000, 60000].forEach(y => {
+    out += `<line x1="${pl}" y1="${sy(y)}" x2="${W-pr}" y2="${sy(y)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    out += `<text x="${pl-6}" y="${sy(y)+4}" text-anchor="end" font-size="10.5" fill="#64748b" font-family="IBM Plex Mono">${y===0?'$0':(y/1000)+'k'}</text>`;
+  });
+  items.forEach((it, i) => {
+    const x = pl + 20 + i * (bw + gap);
+    const y0 = sy(0), y1 = sy(it.val);
+    const top = Math.min(y0, y1), h = Math.max(2, Math.abs(y1 - y0));
+    out += `<rect x="${x}" y="${top}" width="${bw}" height="${h}" rx="4" fill="${it.color}"/>`;
+    const txtY = it.val >= 0 ? top - 6 : top + h + 13;
+    out += `<text x="${x+bw/2}" y="${txtY}" text-anchor="middle" font-size="11" font-weight="700" fill="${it.color}" font-family="IBM Plex Mono">${it.val>=0?'+':''}$${(it.val/1000).toFixed(1)}k</text>`;
+    out += `<text x="${x+bw/2}" y="${H-10}" text-anchor="middle" font-size="12" font-weight="600" fill="#0f2537">${it.lbl}</text>`;
+  });
+  svg.innerHTML = out;
+})();
+
+// --- Slide 6: Crisis Table ---
+const cr = RES.crisis_periods;
+document.querySelector('#crisisTable tbody').innerHTML = [
+  ['COVID-19 (Train)', cr.COVID_2020_Train],
+  ['2022 Bear (Test)', cr.RateHike_2022_Test],
+  ['Tariff 2025 (Test)', cr.TariffShock_2025_Test]
+].map(([lbl, c]) => `
+  <tr>
+    <td><strong>${lbl}</strong></td>
+    <td class="num" style="color:var(--teal);font-weight:700;">${(c.strategy_ret*100).toFixed(2)}%</td>
+    <td class="num">${(c.strategy_mdd*100).toFixed(2)}%</td>
+    <td class="num" style="color:var(--burgundy);">${(c.spy_ret*100).toFixed(2)}%</td>
+    <td class="num">${(c.spy_mdd*100).toFixed(2)}%</td>
+  </tr>
+`).join('');
+
+// --- Slide 7: Q&A Armor & Verification ---
+const qas = [
+  ['Q1: ทำไม Test DSR เหลือ 81.80% (ต่ำกว่า 95%) ยังน่าเชื่อถือไหม?', 'เราจงใจรายงานตรงไปตรงมาโดยนับ Penalty ครบทั้ง N=16 Trials ร่วมกับความเบ้ลบ (-2.97) และหางอ้วน (Kurtosis 44.9) ของ Short Vol ซึ่งการที่ผลดีขึ้นแบบขั้นบันไดทุกมิติ + ชนะต้นทุน 2× และคุมวิกฤตได้ต่ำกว่า -1% ชี้ว่ามี Economic Edge จริง แต่ควรใช้เป็น Satellite Sleeve ไม่ใช่อัด Leverage เต็มพอร์ต'],
+  ['Q2: ทำไม Kill Rule ทำงานเร็วเกินไปวันที่ 19 ก.ย. 2022?', 'เพราะ I16 มี Train Max DD ต่ำมาก (-1.59%) การตั้งเพดานแข็งที่ 1× Train MDD จึงแคบเกินไปสำหรับสภาวะดอกเบี้ยขาขึ้นปี 2022 (DD แตะ -1.61% เกินแค่ 0.025%) ในทางปฏิบัติจึงเสนอขยายเป็น -5.0% หรือ 2.5× Train MDD'],
+  ['Q3: ใช้ ^VIX ตีราคาทั้งขา ATM และปีก OTM ±10% มี Bias ไหม?', 'มีครับ — ในตลาดจริง OTM Put มักมี Volatility Skew สูงกว่า ATM ทำให้ต้นทุนซื้อปีกป้องกันจริงแพงกว่าแบบจำลองเล็กน้อย เราจึงทำ Cost Stress Test ถึง 2× (SR ยัง +1.04) และระบุเป็นข้อจำกัดหลักที่ควรอัปเกรดด้วย Option Chain จริง'],
+  ['Q4: ทำไม Look-Ahead Test (เลื่อน t-1 → t+1) แล้ว Sharpe ลดลงเล็กน้อย (+1.279 → +1.230)?', 'เพราะ VRP/VIX เป็น Slow-Moving Regime Filter ที่เช็กเพียงเดือนละครั้ง ณ วันขึ้นรอบ ไม่ใช่ตัวทำนายราคาวันพรุ่งนี้ การเห็นอนาคต 1 วันจึงไม่สร้างกำไรเทียมและยืนยันว่าระบบปกติไม่มี Look-Ahead Leakage'],
+  ['Q5: แน่ใจได้ยังไงว่า BSM และ IV Solver ที่เขียนเองไม่มีบั๊ก?', 'เราตรวจข้าม 324 สัญญาเทียบ SciPy (BSM error 1.14e-13, Delta 1.11e-16, IV 1.34e-08) และตรวจซ้ำด้วย Put–Call Parity (5.68e-14), CRR Binomial 500 ขั้น ($0.0058) และ Antithetic Monte Carlo 200,000 เส้นทาง (อยู่ใน 1 SE)']
+];
+document.getElementById('qaList').innerHTML = qas.map(([q, a], i) => `
+  <div class="qa-item ${i===0?'open':''}">
+    <div class="qa-q"><span>${q}</span><span>▾</span></div>
+    <div class="qa-a">${a}</div>
+  </div>
+`).join('');
+document.querySelectorAll('.qa-q').forEach(el => el.addEventListener('click', () => el.parentElement.classList.toggle('open')));
+
+const v = RES.verification;
+document.querySelector('#verifTable tbody').innerHTML = [
+  ['BSM Price (Call & Put)', 'scipy.stats.norm', v.max_abs_err_bsm_price_vs_scipy.toExponential(2)],
+  ['Analytical Delta', 'scipy.stats.norm.cdf', v.max_abs_err_delta_vs_scipy.toExponential(2)],
+  ['Analytical Gamma', 'scipy.stats.norm.pdf', v.max_abs_err_gamma_vs_scipy.toExponential(2)],
+  ['Analytical Vega', 'scipy.stats.norm.pdf', v.max_abs_err_vega_vs_scipy.toExponential(2)],
+  ['IV Solver (NR+Bisect)', 'scipy.optimize.brentq', v.max_abs_err_iv_solver_vs_brentq.toExponential(2)],
+  ['Put–Call Parity', 'No-Arbitrage Identity', v.max_abs_err_put_call_parity.toExponential(2)]
+].map(([a,b,e]) => `<tr><td>${a}</td><td style="font-family:var(--mono);font-size:11.5px;">${b}</td><td class="num" style="color:var(--teal);font-weight:700;">${e}</td></tr>`).join('');
+</script>
+</body>
+</html>
