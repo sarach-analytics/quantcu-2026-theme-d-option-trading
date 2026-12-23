@@ -1,0 +1,317 @@
+{
+  "source": {
+    "dataset": "Historical SPY End-of-Day Options Chains (options-dataset-hist by Philipp D. Dubach, mirrored via lambdaclass/options_portfolio_backtester Release data-v1)",
+    "url": "https://github.com/lambdaclass/options_portfolio_backtester/releases/tag/data-v1",
+    "snapshot_time": "4:00 PM ET (End-of-Day)",
+    "coverage_used": "2015-01-02 to 2025-12-12 (2754 trading days, 6,533,362 filtered contract-day rows)",
+    "price_convention": "Mid = (Bid + Ask)/2 for IV inversion & daily MTM; executable Bid (sell) / Ask (buy) for real two-sided entry/exit transaction costs",
+    "time_convention": "T = calendar DTE / 365.0; r = US 13-week T-Bill (^IRX) yield"
+  },
+  "summary_stats_2015_2025": {
+    "n_days": 2733,
+    "corr_iv_mkt_vs_vix": 0.9854607585178133,
+    "mean_iv_mkt": 0.15439440940506685,
+    "mean_iv_vix": 0.1833940359667636,
+    "mean_rv_21d": 0.14952728408576474,
+    "mean_vrp_mkt": 0.004867125319302094,
+    "mean_vrp_vix": 0.033866751880998844,
+    "pct_days_vrp_mkt_pos": 0.6512989388949872,
+    "pct_days_vrp_vix_pos": 0.8426637394804244,
+    "median_atm_full_spread_pct": 0.009798494353325325,
+    "median_atm_half_spread_pct": 0.004899247176662663
+  },
+  "demo_contract_date": "2024-07-19",
+  "demo_expiration": "2024-08-16",
+  "demo_underlying_close": 548.99,
+  "demo_rf_rate": 0.05192999839782715,
+  "demo_vix_pct": 16.520000457763672,
+  "demo_legs": [
+    {
+      "role": "Short ATM Call",
+      "side": -1,
+      "contract_id": "SPY240816C00549000",
+      "date": "2024-07-19",
+      "expiration": "2024-08-16",
+      "dte_calendar": 28,
+      "T_years": 0.076712,
+      "type": "call",
+      "strike": 549.0,
+      "underlying_close": 548.99,
+      "rf_rate": 0.05192999839782715,
+      "bid": 9.39,
+      "ask": 9.44,
+      "mid": 9.415,
+      "last": 9.41,
+      "volume": 2203,
+      "open_interest": 1696,
+      "half_spread_pct": 0.2655337227827878,
+      "iv_solver": 0.13683136472758803,
+      "iv_vendor": 0.1319500058889389,
+      "iv_diff_vs_vendor_vol_pts": 0.48813588386491247,
+      "bsm_reprice_at_iv_solver": 9.414999999999907,
+      "reprice_abs_err": 9.237055564881302e-14,
+      "n_iterations": 3,
+      "greeks": {
+        "delta": 0.5491775041169512,
+        "gamma": 0.019028778970308524,
+        "vega": 60.1991853912458,
+        "theta_annual": -68.85608811858943,
+        "theta_day": -0.2732384449150374
+      },
+      "iteration_trace": [
+        {
+          "iter": 0,
+          "sigma": 0.25,
+          "bsm_price": 16.243272023880422,
+          "diff": 6.828272023880423,
+          "vega": 60.405088743643326
+        },
+        {
+          "iter": 1,
+          "sigma": 0.13695866249184196,
+          "bsm_price": 9.422663259420801,
+          "diff": 0.007663259420802149,
+          "vega": 60.19977758306635
+        },
+        {
+          "iter": 2,
+          "sigma": 0.13683136535340606,
+          "bsm_price": 9.415000037673735,
+          "diff": 3.7673736130727775e-08,
+          "vega": 60.199185394161354
+        },
+        {
+          "iter": 3,
+          "sigma": 0.13683136472758803,
+          "bsm_price": 9.414999999999907,
+          "diff": -9.237055564881302e-14,
+          "vega": 60.1991853912458
+        }
+      ]
+    },
+    {
+      "role": "Short ATM Put",
+      "side": -1,
+      "contract_id": "SPY240816P00549000",
+      "date": "2024-07-19",
+      "expiration": "2024-08-16",
+      "dte_calendar": 28,
+      "T_years": 0.076712,
+      "type": "put",
+      "strike": 549.0,
+      "underlying_close": 548.99,
+      "rf_rate": 0.05192999839782715,
+      "bid": 7.6,
+      "ask": 7.65,
+      "mid": 7.625,
+      "last": 7.65,
+      "volume": 1064,
+      "open_interest": 4674,
+      "half_spread_pct": 0.32786885245902103,
+      "iv_solver": 0.14318685383880472,
+      "iv_vendor": 0.14169999957084656,
+      "iv_diff_vs_vendor_vol_pts": 0.14868542679581653,
+      "bsm_reprice_at_iv_solver": 7.625,
+      "reprice_abs_err": 0.0,
+      "n_iterations": 3,
+      "greeks": {
+        "delta": -0.45231309987281687,
+        "gamma": 0.018192500088962497,
+        "vega": 60.22676923065088,
+        "theta_annual": -42.91694179743401,
+        "theta_day": -0.1703053245929921
+      },
+      "iteration_trace": [
+        {
+          "iter": 0,
+          "sigma": 0.25,
+          "bsm_price": 14.070587020635344,
+          "diff": 6.445587020635344,
+          "vega": 60.405088743643326
+        },
+        {
+          "iter": 1,
+          "sigma": 0.1432939731619277,
+          "bsm_price": 7.631451473913955,
+          "diff": 0.006451473913955397,
+          "vega": 60.227201477869954
+        },
+        {
+          "iter": 2,
+          "sigma": 0.1431868542230488,
+          "bsm_price": 7.62500002314178,
+          "diff": 2.3141780047808425e-08,
+          "vega": 60.22676923220322
+        },
+        {
+          "iter": 3,
+          "sigma": 0.14318685383880472,
+          "bsm_price": 7.625,
+          "diff": 0.0,
+          "vega": 60.22676923065088
+        }
+      ]
+    },
+    {
+      "role": "Long OTM Put Wing (~-10%)",
+      "side": 1,
+      "contract_id": "SPY240816P00494000",
+      "date": "2024-07-19",
+      "expiration": "2024-08-16",
+      "dte_calendar": 28,
+      "T_years": 0.076712,
+      "type": "put",
+      "strike": 494.0,
+      "underlying_close": 548.99,
+      "rf_rate": 0.05192999839782715,
+      "bid": 0.76,
+      "ask": 0.77,
+      "mid": 0.765,
+      "last": 0.78,
+      "volume": 22,
+      "open_interest": 2128,
+      "half_spread_pct": 0.6535947712418306,
+      "iv_solver": 0.24321974570172974,
+      "iv_vendor": 0.2392600029706955,
+      "iv_diff_vs_vendor_vol_pts": 0.3959742731034249,
+      "bsm_reprice_at_iv_solver": 0.7649999999999793,
+      "reprice_abs_err": 2.0761170560490427e-14,
+      "n_iterations": 4,
+      "greeks": {
+        "delta": -0.04849872281530998,
+        "gamma": 0.0027217019178876855,
+        "vega": 15.305003164946461,
+        "theta_annual": -22.840207240471265,
+        "theta_day": -0.09063574301774312
+      },
+      "iteration_trace": [
+        {
+          "iter": 0,
+          "sigma": 0.25,
+          "bsm_price": 0.8725799928062479,
+          "diff": 0.10757999280624786,
+          "vega": 16.42610323866016
+        },
+        {
+          "iter": 1,
+          "sigma": 0.2434506686556645,
+          "bsm_price": 0.7685387094961094,
+          "diff": 0.003538709496109349,
+          "vega": 15.343394338722366
+        },
+        {
+          "iter": 2,
+          "sigma": 0.24322003458487232,
+          "bsm_price": 0.7650044213643241,
+          "diff": 4.421364324103116e-06,
+          "vega": 15.305051200277276
+        },
+        {
+          "iter": 3,
+          "sigma": 0.24321974570218474,
+          "bsm_price": 0.7650000000069639,
+          "diff": 6.963873921961294e-12,
+          "vega": 15.305003165022116
+        },
+        {
+          "iter": 4,
+          "sigma": 0.24321974570172974,
+          "bsm_price": 0.7649999999999793,
+          "diff": -2.0761170560490427e-14,
+          "vega": 15.305003164946461
+        }
+      ]
+    },
+    {
+      "role": "Long OTM Call Wing (~+10%)",
+      "side": 1,
+      "contract_id": "SPY240816C00605000",
+      "date": "2024-07-19",
+      "expiration": "2024-08-16",
+      "dte_calendar": 28,
+      "T_years": 0.076712,
+      "type": "call",
+      "strike": 605.0,
+      "underlying_close": 548.99,
+      "rf_rate": 0.05192999839782715,
+      "bid": 0.04,
+      "ask": 0.05,
+      "mid": 0.045,
+      "last": 0.04,
+      "volume": 40,
+      "open_interest": 1842,
+      "half_spread_pct": 11.111111111111112,
+      "iv_solver": 0.1352701346877102,
+      "iv_vendor": 0.1319500058889389,
+      "iv_diff_vs_vendor_vol_pts": 0.33201287987713046,
+      "bsm_reprice_at_iv_solver": 0.04499999999996307,
+      "reprice_abs_err": 3.692879335659427e-14,
+      "n_iterations": 7,
+      "greeks": {
+        "delta": 0.006794918211908585,
+        "gamma": 0.0009228715434123445,
+        "vega": 2.8862717032004888,
+        "theta_annual": -2.7361230644653656,
+        "theta_day": -0.010857631208195896
+      },
+      "iteration_trace": [
+        {
+          "iter": 0,
+          "sigma": 0.25,
+          "bsm_price": 1.6440875442103078,
+          "diff": 1.5990875442103079,
+          "vega": 25.690371347668012
+        },
+        {
+          "iter": 1,
+          "sigma": 0.18775537447202134,
+          "bsm_price": 0.4360537304149865,
+          "diff": 0.39105373041498653,
+          "vega": 12.765383979637507
+        },
+        {
+          "iter": 2,
+          "sigma": 0.1571214561317059,
+          "bsm_price": 0.14450909057758388,
+          "diff": 0.09950909057758388,
+          "vega": 6.424117247399318
+        },
+        {
+          "iter": 3,
+          "sigma": 0.14163153171946571,
+          "bsm_price": 0.06616046230490902,
+          "diff": 0.02116046230490902,
+          "vega": 3.786503228128465
+        },
+        {
+          "iter": 4,
+          "sigma": 0.13604314025905018,
+          "bsm_price": 0.047270759026377895,
+          "diff": 0.002270759026377897,
+          "vega": 2.9891786428919764
+        },
+        {
+          "iter": 5,
+          "sigma": 0.13528348040005259,
+          "bsm_price": 0.04503853110200495,
+          "diff": 3.8531102004954465e-05,
+          "vega": 2.8880326776264833
+        },
+        {
+          "iter": 6,
+          "sigma": 0.1352701387566898,
+          "bsm_price": 0.04500001174418289,
+          "diff": 1.1744182890072175e-08,
+          "vega": 2.88627224002043
+        },
+        {
+          "iter": 7,
+          "sigma": 0.1352701346877102,
+          "bsm_price": 0.04499999999996307,
+          "diff": -3.692879335659427e-14,
+          "vega": 2.8862717032004888
+        }
+      ]
+    }
+  ]
+}

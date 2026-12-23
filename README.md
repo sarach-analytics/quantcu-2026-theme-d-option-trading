@@ -1,13 +1,44 @@
 # QuantCU BootCamp 2026 — Final Project (Theme D: Option Trading)
 
 **ผู้จัดทำ:** Sarach (Aou) — ทำเดี่ยว (Individual)  
-**หัวข้อ:** การเก็บเกี่ยว Volatility Risk Premium ด้วย Short Iron Butterfly แบบ Adaptive Delta-Band Hedge บนดัชนี S&P 500 (`SPY`, `^GSPC`, `^VIX`, `^IRX`, ปี 2015–2026)  
-**รายงานฉบับสมบูรณ์ (Institutional Research PDF · 12 หน้า):** [`report/QuantCU_2026_Final_Project_Theme_D_Final.pdf`](report/QuantCU_2026_Final_Project_Theme_D_Final.pdf)  
+**รายงานฉบับแก้ไข (Revised · Real Market Option Prices 2015–2025 · 10 หน้า):** [`report/QuantCU_2026_Final_Project_Theme_D_Revised_RealOptions.pdf`](report/QuantCU_2026_Final_Project_Theme_D_Revised_RealOptions.pdf)  
+**รายงานฉบับเดิม (VIX-Proxy 2015–2026 · 12 หน้า):** [`report/QuantCU_2026_Final_Project_Theme_D_Final.pdf`](report/QuantCU_2026_Final_Project_Theme_D_Final.pdf)  
 **สไลด์พรีเซนต์ 10 นาที:** [`report/QuantCU_2026_Theme_D_Presentation_Research.pdf`](report/QuantCU_2026_Theme_D_Presentation_Research.pdf) · [`report/QuantCU_2026_Theme_D_Interactive_Deck.html`](report/QuantCU_2026_Theme_D_Interactive_Deck.html)
 
 ---
 
-## สรุปผลลัพธ์หลัก (Out-of-Sample Test: 2022–2026)
+## Revision Update: การทดสอบบนราคาออปชันจริงของ SPY (2015–2025)
+
+เพิ่มเติมตาม Feedback รอบแรกโดยใช้ชุดข้อมูล **Historical SPY End-of-Day Option Chains (4:00 PM ET, 2015-01-02 ถึง 2025-12-12, 2,754 วันทำการ)** ต้นทาง `options-dataset-hist` (Philipp D. Dubach / [`lambdaclass/options_portfolio_backtester` Release `data-v1`](https://github.com/lambdaclass/options_portfolio_backtester/releases/tag/data-v1)):
+
+| กลยุทธ์ (OOS 2022–2025 ช่วงเดียวกัน) | Test Sharpe | CAGR | Ann. Vol | Max DD | ต้นทุนรวม |
+|---|---:|---:|---:|---:|---:|
+| **`I06_STR_5D_VRP` (ผู้ชนะใหม่ — ราคาตลาดจริง)** | **+0.384** | **+4.87%** | **1.98%** | **-1.58%** | **$855** |
+| `I16_IBF_band15_VRP` (เดิม — รันบนราคาตลาดจริง) | -0.140 | +3.88% | 1.48% | -2.49% | $1,215 |
+| `I16_IBF_band15_VRP` (VIX-Proxy เดิม ช่วงเดียวกัน) | +1.203 | +6.40% | 1.84% | -1.91% | $1,870 |
+| Baseline 1: SPY Buy-and-Hold | +0.443 | +10.95% | 18.09% | -24.50% | $0 |
+| Baseline 2: Unhedged Short ATM Straddle (ราคาตลาดจริง) | -0.386 | +1.67% | 5.71% | -6.13% | — |
+
+- **IV จาก Solver เทียบ VIX และ RV:** 30-Day ATM IV จริงเฉลี่ย **15.44%** (Corr กับ VIX = 0.9855) ต่ำกว่า VIX (18.34%) อยู่ 2.90 vol pts ทำให้ VRP จริงเฉลี่ยลดจาก +3.39% เหลือ **+0.49%** และ Put Wing −10% จริงมี IV สูงถึง ~1.74× ของ ATM (ไม่ใช่ 1.15×)
+- **ต้นทุน 2 ฝั่งจริง (OOS 1×):** Option Bid-Ask Spread จริง `$180` + Commission `$43` + Stock Delta-Hedge `$632` = `$855` (Breakeven vs SR=0 = **4.79×**, `0 / 1,412` fallback quote days)
+- **Greeks P&L Attribution (OOS):** Theta `+$36,940`, Gamma `-$27,602`, Vega `-$8,251`, Delta `+$2,047`, Actual `+$4,055` (Unexplained Daily Abs **22.36%**)
+
+### ไฟล์ที่เพิ่มในรอบแก้ไข
+- `src/prepare_real_options_data.py` — คัดกรองสัญญาจริง SPY (2015–2025), คำนวณ 30D ATM IV รายวันด้วย `implied_vol_scratch()` และสร้างตัวอย่าง Newton–Raphson Trace 4 ขาจริง (`outputs/iv_solver_real_contract_demo.json`)
+- `src/run_real_options_backtest.py` — รัน 16 Iterations บนสัญญาจริงพร้อมต้นทุน Bid-Ask สองฝั่งจริง, ตัวอย่าง Hedge 1 รอบจริง, Greeks P&L Attribution และเทียบ VIX-Proxy เดิม (`outputs/results_summary_real_options.json`)
+- `src/generate_charts_real_options.py` — สร้างกราฟฉบับแก้ไข 6 รูป (`outputs/real_fig1..6.png`)
+- `src/build_report_revised.py` — สร้างรายงาน PDF ฉบับแก้ไข (`report/QuantCU_2026_Final_Project_Theme_D_Revised_RealOptions.pdf`)
+- `run_all_revised.sh` — สคริปต์ดาวน์โหลดข้อมูลต้นฉบับและรันซ้ำครบทุกขั้น
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+bash run_all_revised.sh
+```
+
+---
+
+## สรุปผลลัพธ์ฉบับเดิม (VIX-Proxy · Out-of-Sample Test: 2022–2026)
 
 | กลยุทธ์ / Baseline | Test Sharpe | CAGR | Ann. Vol | Max DD |
 |---|---:|---:|---:|---:|
